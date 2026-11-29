@@ -472,6 +472,13 @@ html.dark .tag-cloud__tag--baixo {
   }
 }
 
+/* Título do post (h1 grande do tema): palavra longa não cabe em 320px ("Relacionamentos" passava 26px
+   da coluna e criava rolagem horizontal). Hifeniza pelo lang da página e, se não der, quebra a palavra. */
+article > header h1 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
 /* ---------- Links dentro de citações (Markdown "> …") ----------
    O tema tira o sublinhado dos links e a citação usa cor de texto parecida com a do link: o Lighthouse aponta
    "Links rely on color to be distinguishable" (link-in-text-block). Sublinhar distingue sem depender da cor,
