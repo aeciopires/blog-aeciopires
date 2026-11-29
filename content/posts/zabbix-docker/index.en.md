@@ -7,7 +7,7 @@ draft: false
 categories: ["docker", "tutoriais", "zabbix-2"]
 tags: ["docker", "mysql", "zabbix"]
 description: "This GitHub repository has a lot of information about using the official Zabbix images on Docker."
-sourceHash: "5dc1f842fb61547a"
+sourceHash: "3aea1c792f8b6cb3"
 ---
 
 {{< alert icon="circle-info" >}}
@@ -256,8 +256,6 @@ docker rm nome-conteiner
 15) For more information about Zabbix, the Docker images and how to customize configuration parameters, see the links below.
 
 [https://scaron.info/blog/improve-your-nginx-ssl-configuration.html](https://scaron.info/blog/improve-your-nginx-ssl-configuration.html)
-
-[http://zabbixbrasil.org/?page\_id=7](http://zabbixbrasil.org/?page_id=7)
 
 [https://blog.zabbix.com/zabbix-docker-containers/7150/](https://blog.zabbix.com/zabbix-docker-containers/7150/)
 

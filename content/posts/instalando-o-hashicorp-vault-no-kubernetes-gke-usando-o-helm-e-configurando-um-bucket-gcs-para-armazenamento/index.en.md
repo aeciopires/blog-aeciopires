@@ -2,13 +2,17 @@
 title: "Installing HashiCorp Vault on Kubernetes (GKE) using Helm and configuring a GCS bucket for storage"
 slug: "instalando-o-hashicorp-vault-no-kubernetes-gke-usando-o-helm-e-configurando-um-bucket-gcs-para-armazenamento"
 date: 2024-09-28T03:30:19-03:00
-lastmod: 2026-11-21T13:11:21-03:00
+lastmod: 2026-11-29T10:30:38-03:00
 draft: false
 categories: ["cluster", "devops", "docker", "kubernetes", "tutoriais", "vault"]
 tags: ["gcp", "helm", "kubernetes", "vault"]
 description: "This is the second post in the series about Vault. Click here to see the first post and learn a bit about this tool."
-sourceHash: "62fd28841a23e705"
+sourceHash: "9b7638b4c79362ac"
 ---
+
+{{< alert icon="circle-info" >}}
+**Updated on November 29, 2026:** vault-k8s injector 1.8.0 (dependency updates). The chart stays at 0.34.1: 0.35.0 was released on GitHub on November 27, 2026, but it is not in the official Helm repository yet. Tested on a kind cluster with 3 workers (Kubernetes 1.37): HA with 3 replicas, gcs storage on a local emulator, init, unseal, and secret injection into a pod by injector 1.8.0.
+{{< /alert >}}
 
 {{< alert icon="circle-info" >}}
 **Updated on November 21, 2026:** in the example values.yaml, the injector anti-affinity rule was outside `injector.affinity` and was ignored by the chart; it now uses the default value from the official values.yaml of chart 0.34.1. On November 20, 2026: `hashicorp/vault` chart 0.34.1, Vault 2.2.2, and vault-k8s 1.7.7. Tested on a kind cluster with 3 workers (Kubernetes 1.37): HA with 3 replicas, `gcs` storage (on a local GCS API emulator), init, unseal, login, and configuration of the `kubernetes` auth method. Auto-unseal through Cloud KMS could not be tested locally. Checking the service account token now uses `kubectl describe secret`, because the current kubectl no longer shows the `Tokens` field. Added a note about `helm upgrade` with Helm 4.
@@ -21,7 +25,7 @@ Thanks to [Filipe Maia](https://www.linkedin.com/in/filipebsmaia/), [André Luis
 ## **Requirements**
 
 - The [Kubernetes](https://kubernetes.io/) cluster must already be created, and you must have permission to install applications. In this case, I am using a [Google Kubernetes Engine (GKE) Standard](https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview?hl=pt-br) cluster. You can adapt the procedure, commands, and settings to your needs. In this case, I am using [Kubernetes version 1.30](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.30.md) **(this step will not be shown in the tutorial)**.
-- kubectl also needs to be installed on your computer and connected to the Kubernetes cluster. In this case, I am using [kubectl version 1.30](https://v1-30.docs.kubernetes.io/pt-br/docs/tasks/tools/install-kubectl-linux/) **(this step will not be shown in the tutorial)**.
+- kubectl also needs to be installed on your computer and connected to the Kubernetes cluster. In this case, I am using [kubectl](https://kubernetes.io/pt-br/docs/tasks/tools/install-kubectl-linux/) version 1.37 **(this step will not be shown in the tutorial)**.
 - The [helm](https://helm.sh/) binary also needs to be installed on your computer. In this case, I am using [helm 3.16](https://helm.sh/docs/intro/install/) **(this step will not be shown in the tutorial)**.
 - You will need the [jq](https://jqlang.org/) package installed on the operating system ( **this step will not be shown in the tutorial**);
 - Create a [GCS bucket](https://cloud.google.com/storage?hl=en) to store the Vault data **(this step will not be shown in the tutorial)**;
@@ -291,7 +295,7 @@ injector:
   # image sets the repo and tag of the vault-k8s image to use for the injector.
   image:
     repository: "hashicorp/vault-k8s"
-    tag: "1.7.7"
+    tag: "1.8.0"
     pullPolicy: IfNotPresent
 
   # agentImage sets the repo and tag of the Vault image to use for the Vault Agent

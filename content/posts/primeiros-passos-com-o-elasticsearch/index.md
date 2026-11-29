@@ -18,7 +18,6 @@ Estou começando a dar os primeiros passos com o [**Elasticsearch**](https://www
 
 - [https://www.elastic.co/guide/en/elasticsearch/reference/current/cluster.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/cluster.html)
 - [https://www.elastic.co/guide/en/elasticsearch/reference/6.5/getting-started-explore.html](https://www.elastic.co/guide/en/elasticsearch/reference/6.5/getting-started-explore.html)
-- [https://sysadmins.co.za/how-to-setup-a-2-node-elasticsearch-cluster-on-centos-7-with-some-example-usage/](https://sysadmins.co.za/how-to-setup-a-2-node-elasticsearch-cluster-on-centos-7-with-some-example-usage/)
 - [https://fdv.github.io/running-elasticsearch-fun-profit/006-operating-daily/006-operating-daily.html](https://fdv.github.io/running-elasticsearch-fun-profit/006-operating-daily/006-operating-daily.html)
 
 **Apostila e livro sobre Elasticsearch para iniciantes:**
@@ -60,16 +59,13 @@ Estou começando a dar os primeiros passos com o [**Elasticsearch**](https://www
 **Links sobre boas práticas de atualização e instalação do cluster Elasticsearch:**
 
 - [https://logz.io/blog/elasticsearch-cluster-setup/](https://logz.io/blog/elasticsearch-cluster-setup/)
-- [https://thoughts.t37.net/designing-the-perfect-elasticsearch-cluster-the-almost-definitive-guide-e614eabc1a87](https://thoughts.t37.net/designing-the-perfect-elasticsearch-cluster-the-almost-definitive-guide-e614eabc1a87)
 
 **Links sobre a instalação e configuração de um cluster Elasticsearch:**
 
 - [https://www.youtube.com/watch?v=lRAS7H09f78](https://www.youtube.com/watch?v=lRAS7H09f78)
-- [https://www.syspanda.com/index.php/2017/02/06/setting-up-elasticsearch-on-centos-7-minimal-part-1/](https://www.syspanda.com/index.php/2017/02/06/setting-up-elasticsearch-on-centos-7-minimal-part-1/)
 - [https://computingforgeeks.com/how-to-deploy-a-three-node-elasticsearch-cluster-on-ubuntu-18-04/](https://computingforgeeks.com/how-to-deploy-a-three-node-elasticsearch-cluster-on-ubuntu-18-04/)
 - [https://logz.io/blog/elasticsearch-cluster-setup/](https://logz.io/blog/elasticsearch-cluster-setup/)
 - [https://logz.io/blog/elasticsearch-performance-monitoring/](https://logz.io/blog/elasticsearch-performance-monitoring/)
-- [https://thoughts.t37.net/designing-the-perfect-elasticsearch-cluster-the-almost-definitive-guide-e614eabc1a87](https://thoughts.t37.net/designing-the-perfect-elasticsearch-cluster-the-almost-definitive-guide-e614eabc1a87)
 - [https://www.digitalocean.com/community/tutorials/how-to-set-up-a-production-elasticsearch-cluster-on-centos-7](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-production-elasticsearch-cluster-on-centos-7)
 
 **Links sobre Logstash:**

@@ -10,7 +10,7 @@ description: "Nesta manhã foi publicado um novo livro pela editora Novatec, esc
 wp_id: 1973
 ---
 
-Nesta manhã foi publicado um novo livro pela editora [Novatec](https://novatec.com.br/livros/jenkins), escrito por mim e Janaína Militão, sobre o uso do Jenkins integrado a ferramentas que apoiam a cultura DevOps, tais como: Gogs, Docker, Sonarqube, Terraform, Nexus.
+Nesta manhã foi publicado um novo livro pela editora [Novatec](https://web.archive.org/web/20260607235341/https://novatec.com.br/livros/jenkins/) (cópia arquivada), escrito por mim e Janaína Militão, sobre o uso do Jenkins integrado a ferramentas que apoiam a cultura DevOps, tais como: Gogs, Docker, Sonarqube, Terraform, Nexus.
 
 O objetivo do livro é ensinar como integrar essas ferramentas para construir um processo automatizado de integração, entrega e deploy contínuo de uma ou mais aplicações.
 

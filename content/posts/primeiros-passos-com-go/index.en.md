@@ -7,7 +7,7 @@ draft: false
 categories: ["devops", "go", "tutoriais"]
 tags: ["golang"]
 description: "I'm taking my first steps with Go and I want to share the links I've studied so far, which can serve as a compass for anyone who wants to start…"
-sourceHash: "bbcc3911ba2a591f"
+sourceHash: "1d4816c7f382192c"
 ---
 
 Hello!
@@ -17,11 +17,9 @@ I'm taking my first steps with the [**Go language**](https://golang.org/) and I 
 - [http://aprendago.com](http://aprendago.com) \- Free Go course in Portuguese (pt-BR) with [Ellen Korbes](https://www.linkedin.com/in/l-k%C3%B6rbes/)
 - [https://golang.org/doc](https://golang.org/doc)
 - [https://www.geeksforgeeks.org/golang/?ref=lbp](https://www.geeksforgeeks.org/golang/?ref=lbp)
-- [https://astaxie.gitbooks.io/build-web-application-with-golang/content/pt-br/](https://astaxie.gitbooks.io/build-web-application-with-golang/content/pt-br/)
+- [https://github.com/astaxie/build-web-application-with-golang/tree/master/pt-br](https://github.com/astaxie/build-web-application-with-golang/tree/master/pt-br)
 - [https://medium.com/@denis\_santos/primeiros-passos-com-golang-c3368f6d707a](https://medium.com/@denis_santos/primeiros-passos-com-golang-c3368f6d707a)
-- [https://sensedia.com/conteudo/introducao-ao-golang/](https://sensedia.com/conteudo/introducao-ao-golang/)
 - [https://sensedia.com/conteudo/motivos-para-utilizar-go](https://sensedia.com/conteudo/motivos-para-utilizar-go)
-- [https://sensedia.com/conteudo/estrutura-da-linguagem-go](https://sensedia.com/conteudo/estrutura-da-linguagem-go)
 - [https://www.linode.com/docs/development/go/install-go-on-ubuntu/](https://www.linode.com/docs/development/go/install-go-on-ubuntu/)
 - [https://tecadmin.net/install-go-on-macos/](https://tecadmin.net/install-go-on-macos/)
 - [https://sourabhbajaj.com/mac-setup/Go/README.html](https://sourabhbajaj.com/mac-setup/Go/README.html)
@@ -50,6 +48,5 @@ I'm taking my first steps with the [**Go language**](https://golang.org/) and I 
 - [https://research.swtch.com/](https://research.swtch.com/)
 - [https://levelup.gitconnected.com/get-a-taste-of-concurrency-in-go-625e4301810f](https://levelup.gitconnected.com/get-a-taste-of-concurrency-in-go-625e4301810f)
 - [https://golang.org/doc/effective\_go.html](https://golang.org/doc/effective_go.html)
-- [https://www.golangprograms.com/go-language.html](https://www.golangprograms.com/go-language.html)
 - [https://golang.org/ref/spec](https://golang.org/ref/spec)
 - [https://golang.org/pkg/fmt/](https://golang.org/pkg/fmt/)

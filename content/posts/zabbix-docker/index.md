@@ -257,8 +257,6 @@ docker rm nome-conteiner
 
 [https://scaron.info/blog/improve-your-nginx-ssl-configuration.html](https://scaron.info/blog/improve-your-nginx-ssl-configuration.html)
 
-[http://zabbixbrasil.org/?page\_id=7](http://zabbixbrasil.org/?page_id=7)
-
 [https://blog.zabbix.com/zabbix-docker-containers/7150/](https://blog.zabbix.com/zabbix-docker-containers/7150/)
 
 [https://www.youtube.com/watch?v=ScKlF0ICVYA](https://www.youtube.com/watch?v=ScKlF0ICVYA)

@@ -25,10 +25,10 @@ bilingue: true
 - Tecnólogo em Redes de Computadores pelo [**IFPB**](https://www.ifpb.edu.br/) (2009);
 - Sou um dos autores de:
   - Apostila [**Descomplicando Kubernetes**](https://github.com/badtuxx/DescomplicandoKubernetes) (2020);
-  - Livro [**Integração Contínua com Jenkins**](https://novatec.com.br/livros/jenkins/) (2019);
+  - Livro [**Integração Contínua com Jenkins**](https://web.archive.org/web/20260607235341/https://novatec.com.br/livros/jenkins/) (2019, cópia arquivada);
   - Livro [**Gerência de Configuração com Puppet**](https://novatec.com.br/livros/puppet/) (2017);
-  - [**Apostila sobre Puppet**](http://apostila.puppet-br.org) (2016);
-  - Livro [**De A a Zabbix**](http://novatec.com.br/livros/zabbix/) (2015);
+  - [**Apostila sobre Puppet**](https://puppet-br.github.io/apostila-puppet/) (2016);
+  - Livro [**De A a Zabbix**](https://web.archive.org/web/20260712153711/https://www.novatec.com.br/livros/zabbix/) (2015, cópia arquivada);
   - Livro [**Plataforma de Intercâmbio de Conteúdos Digitais**](https://www.scribd.com/doc/123206365/Plataforma-de-Intercambio-de-Conteudos-Digitais) (2014);
 - Colaboro com projetos _open source_ no [**GitHub**](https://github.com/aeciopires).
 
@@ -42,10 +42,10 @@ Veja meu currículo no [**LinkedIn**](https://www.linkedin.com/in/aeciopires) e 
 - Computer Network Technologist from [**IFPB**](https://www.ifpb.edu.br/) (2009);
 - I am one of the authors of:
   - Handbook in pt-BR [**Descomplicando Kubernetes**](https://github.com/badtuxx/DescomplicandoKubernetes) (2020);
-  - Book in pt-BR [**Integração Contínua com Jenkins**](https://novatec.com.br/livros/jenkins/) (2019);
+  - Book in pt-BR [**Integração Contínua com Jenkins**](https://web.archive.org/web/20260607235341/https://novatec.com.br/livros/jenkins/) (2019, archived copy);
   - Book in pt-BR [**Gerência de Configuração com Puppet**](https://novatec.com.br/livros/puppet/) (2017);
-  - Handbook in pt-BR [**Apostila sobre Puppet**](http://apostila.puppet-br.org) (2016);
-  - Book in pt-BR [**De A a Zabbix**](http://novatec.com.br/livros/zabbix/) (2015);
+  - Handbook in pt-BR [**Apostila sobre Puppet**](https://puppet-br.github.io/apostila-puppet/) (2016);
+  - Book in pt-BR [**De A a Zabbix**](https://web.archive.org/web/20260712153711/https://www.novatec.com.br/livros/zabbix/) (2015, archived copy);
   - Book in pt-BR [**Plataforma de Intercâmbio de Conteúdos Digitais**](https://www.scribd.com/doc/123206365/Plataforma-de-Intercambio-de-Conteudos-Digitais) (2014);
 - I contribute to open source projects on [**GitHub**](https://github.com/aeciopires).
 

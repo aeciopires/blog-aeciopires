@@ -17,7 +17,7 @@ Olá! Estou começando a dar os primeiros passos com o **[Jenkins](https://www.j
 **Blogs:**
 
 - [https://jenkins.io/doc/book/getting-started/](https://jenkins.io/doc/book/getting-started/)
-- [https://jenkins.io/user-handbook.pdf](https://jenkins.io/user-handbook.pdf)
+- [https://www.jenkins.io/doc/book/](https://www.jenkins.io/doc/book/)
 - [https://www.tutorialspoint.com/jenkins/index.htm](https://www.tutorialspoint.com/jenkins/index.htm)
 - [https://www.tutorialspoint.com/jenkins/jenkins\_tutorial.pdf](https://www.tutorialspoint.com/jenkins/jenkins_tutorial.pdf)
 - [http://www.devopsschool.com/tutorial/jenkins/](http://www.devopsschool.com/tutorial/jenkins/)
@@ -28,7 +28,7 @@ Olá! Estou começando a dar os primeiros passos com o **[Jenkins](https://www.j
 
 **Livros:**
 
-- [https://novatec.com.br/livros/jenkins](https://novatec.com.br/livros/jenkins)
+- [https://web.archive.org/web/20260607235341/https://novatec.com.br/livros/jenkins/](https://web.archive.org/web/20260607235341/https://novatec.com.br/livros/jenkins/) (cópia arquivada)
 - [https://www.packtpub.com/mapt/book/networking\_and\_servers/9781787125230](https://www.packtpub.com/mapt/book/networking_and_servers/9781787125230)
 - [https://www.packtpub.com/virtualization-and-cloud/learning-continuous-integration-jenkins-second-edition](https://www.packtpub.com/virtualization-and-cloud/learning-continuous-integration-jenkins-second-edition)
 - [https://www.packtpub.com/networking-and-servers/jenkins-2x-continuous-integration-cookbook-third-edition](https://www.packtpub.com/networking-and-servers/jenkins-2x-continuous-integration-cookbook-third-edition)

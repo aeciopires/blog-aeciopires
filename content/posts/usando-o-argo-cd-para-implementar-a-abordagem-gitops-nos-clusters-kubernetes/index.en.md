@@ -2,13 +2,17 @@
 title: "Using Argo CD to implement the GitOps approach in Kubernetes clusters"
 slug: "usando-o-argo-cd-para-implementar-a-abordagem-gitops-nos-clusters-kubernetes"
 date: 2021-09-04T21:42:42-03:00
-lastmod: 2026-11-20T12:00:00-03:00
+lastmod: 2026-11-29T10:30:38-03:00
 draft: false
 categories: ["cluster", "devops", "docker", "git", "gitops", "kubernetes", "tutoriais"]
 tags: ["argocd", "docker", "git", "kubernetes", "linux"]
 description: "GitOps is an operational framework that takes DevOps best practices used throughout the application lifecycle, such as version control…"
-sourceHash: "603efb92b82772c6"
+sourceHash: "c5551f7fab9d56f8"
 ---
+
+{{< alert icon="circle-info" >}}
+**Updated on November 29, 2026:** Argo CD 3.6.3, which fixes serious security flaws in 3.6.2 (the stable manifest already uses this version). Tested on a kind cluster (Kubernetes 1.37) with CLI 3.6.3: installation, login, guestbook, sync, history, sync policies, and the Helm chart with --release-name. In 3.6.3, the Helm release name must be a valid name (lowercase letters, digits, - and .).
+{{< /alert >}}
 
 {{< alert icon="circle-info" >}}
 **Updated on November 20, 2026:** Argo CD 3.6.2 (`stable` manifest and CLI), tested on two kind clusters (Kubernetes 1.37 and 1.36): guestbook, sync, rollback, sync policies, deploying the Helm chart to the other cluster, and self-heal. The author's sample repository no longer exists; the guestbook app now comes from the official `argoproj/argocd-example-apps` repository and the kube-pires chart from GitLab (`gitlab.com/aeciopires/kube-pires`, `helm-chart` directory). Added a tip on registering a kind cluster in Argo CD.
@@ -39,9 +43,6 @@ Several tools implement the GitOps approach, including [Flux CD](https://fluxcd.
 - [https://cloudogu.com/en/blog/gitops-tools](https://cloudogu.com/en/blog/gitops-tools)
 - [https://blog.container-solutions.com/fluxcd-argocd-jenkins-x-gitops-tools](https://blog.container-solutions.com/fluxcd-argocd-jenkins-x-gitops-tools)
 - [https://luktom.net/en/e1683-argocd-vs-flux](https://luktom.net/en/e1683-argocd-vs-flux)
-- [https://caylent.com/part-1-gitops-and-useful-gitops-tools](https://caylent.com/part-1-gitops-and-useful-gitops-tools)
-- [https://caylent.com/part-2-getting-started-with-gitops-on-google-cloud-platform](https://caylent.com/part-2-getting-started-with-gitops-on-google-cloud-platform)
-- [https://caylent.com/part-3-optimizing-the-caylent-gitops-accelerator-on-google-cloud-platform](https://caylent.com/part-3-optimizing-the-caylent-gitops-accelerator-on-google-cloud-platform)
 
 If you don't know what Docker, Kubernetes, or even Git is yet, I recommend checking out the following links.
 
@@ -90,13 +91,13 @@ kubectl apply -n argocd --server-side --force-conflicts \
 
 > **Note:**
 >
-> According to the [official documentation](https://argo-cd.readthedocs.io/en/stable/getting_started/), the `--server-side --force-conflicts` options are required because some Argo CD CRDs (such as ApplicationSet) exceed the 262KB limit of the annotation used by `kubectl apply` in client-side mode. The documentation also recommends using a pinned version (for example: `v3.6.2`) instead of the `stable` branch in production environments.
+> According to the [official documentation](https://argo-cd.readthedocs.io/en/stable/getting_started/), the `--server-side --force-conflicts` options are required because some Argo CD CRDs (such as ApplicationSet) exceed the 262KB limit of the annotation used by `kubectl apply` in client-side mode. The documentation also recommends using a pinned version (for example: `v3.6.3`) instead of the `stable` branch in production environments.
 >
 > The installation manifests include ClusterRoleBinding resources that reference the **argocd** namespace. If you are installing Argo CD in a different namespace, make sure to update the namespace reference.
 
 _If you prefer, you can install ArgoCD using Helm by following the instructions on this page:_ [https://artifacthub.io/packages/helm/argo/argo-cd](https://artifacthub.io/packages/helm/argo/argo-cd)
 
-There are several ways to access the Argo CD web interface, described [on this page](https://argoproj.github.io/argo-cd/getting_started/). The simplest one is the following:
+There are several ways to access the Argo CD web interface, described [on this page](https://argo-cd.readthedocs.io/en/stable/getting_started/). The simplest one is the following:
 
 Port-Forward:
 
@@ -141,7 +142,7 @@ Argo CD can also be managed from the command line. To do this, run the following
 **Installing ArgoCD using mise**
 
 ```bash
-mise use -g argocd@3.6.2 # Instala o argocd e define a versão global do argocd-cli a ser utilizada, se não for especificada uma versão diferente no diretório corrente
+mise use -g argocd@3.6.3 # Instala o argocd e define a versão global do argocd-cli a ser utilizada, se não for especificada uma versão diferente no diretório corrente
 
 argocd version --client
 ```
@@ -430,12 +431,12 @@ This tutorial showed only the basics and the simple part of what can be done wit
 - [https://argoproj.github.io/argo-rollouts/FAQ](https://argoproj.github.io/argo-rollouts/FAQ)
 - [https://argo-cd.readthedocs.io/en/stable/understand\_the\_basics](https://argo-cd.readthedocs.io/en/stable/understand_the_basics)
 - [https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture](https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture)
-- [https://argoproj.github.io/argo-cd/getting\_started](https://argoproj.github.io/argo-cd/getting_started)
+- [https://argo-cd.readthedocs.io/en/stable/getting_started/](https://argo-cd.readthedocs.io/en/stable/getting_started/)
 - [https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup)
 - [https://github.com/argoproj/argo-cd/releases](https://github.com/argoproj/argo-cd/releases)
 - [https://argo-cd.readthedocs.io/en/stable/user-guide/helm](https://argo-cd.readthedocs.io/en/stable/user-guide/helm/)
-- [https://argoproj.github.io/argo-cd/user-guide/private-repositories](https://argoproj.github.io/argo-cd/user-guide/private-repositories/)
-- [https://argoproj.github.io/argo-cd/user-guide/commands/argocd\_app\_create](https://argoproj.github.io/argo-cd/user-guide/commands/argocd_app_create/)
+- [https://argo-cd.readthedocs.io/en/stable/user-guide/private-repositories/](https://argo-cd.readthedocs.io/en/stable/user-guide/private-repositories/)
+- [https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_app_create/](https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_app_create/)
 - [https://opensource.com/article/21/7/automating-argo-cd](https://opensource.com/article/21/7/automating-argo-cd)
 - [https://medium.com/devopsturkiye/self-managed-argo-cd-app-of-everything-a226eb100cf0](https://medium.com/devopsturkiye/self-managed-argo-cd-app-of-everything-a226eb100cf0)
 
@@ -447,27 +448,27 @@ This tutorial showed only the basics and the simple part of what can be done wit
 >
 > I created a custom Argo CD Docker image that supports sops + helm secrets + helm plugin, and I added instructions on how to use AWS KMS with sops and create a Kubernetes secret for the AWS credentials file. If you are interested, check out this repository: [https://github.com/aeciopires/custom-argocd](https://github.com/aeciopires/custom-argocd)
 
-- [https://argoproj.github.io/argo-cd/operator-manual/secret-management/](https://argoproj.github.io/argo-cd/operator-manual/secret-management/)
+- [https://argo-cd.readthedocs.io/en/stable/operator-manual/secret-management/](https://argo-cd.readthedocs.io/en/stable/operator-manual/secret-management/)
 - [https://faun.pub/handling-kubernetes-secrets-with-argocd-and-sops-650df91de173](https://faun.pub/handling-kubernetes-secrets-with-argocd-and-sops-650df91de173)
 - [https://rtfm.co.ua/en/argocd-a-helm-chart-deployment-and-working-with-helm-secrets-via-aws-kms/](https://rtfm.co.ua/en/argocd-a-helm-chart-deployment-and-working-with-helm-secrets-via-aws-kms/)
-- [https://argoproj.github.io/argo-cd/user-guide/private-repositories/](https://argoproj.github.io/argo-cd/user-guide/private-repositories/)
+- [https://argo-cd.readthedocs.io/en/stable/user-guide/private-repositories/](https://argo-cd.readthedocs.io/en/stable/user-guide/private-repositories/)
 - [https://github.com/argoproj/argo-cd/issues/1364](https://github.com/argoproj/argo-cd/issues/1364)
 - [https://github.com/argoproj/argo-cd/issues/2789](https://github.com/argoproj/argo-cd/issues/2789)
 - [https://github.com/argoproj/argo-cd/pull/6280](https://github.com/argoproj/argo-cd/pull/6280)
 
 **Sync Policy:**
 
-- [https://argoproj.github.io/argo-cd/user-guide/auto\_sync](https://argoproj.github.io/argo-cd/user-guide/auto_sync)
-- [https://argoproj.github.io/argo-cd/user-guide/sync-options](https://argoproj.github.io/argo-cd/user-guide/sync-options)
+- [https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
+- [https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/)
 - [https://github.com/argoproj/argo-cd/issues/4438](https://github.com/argoproj/argo-cd/issues/4438)
-- [https://argoproj.github.io/argo-cd/user-guide/diffing](https://argoproj.github.io/argo-cd/user-guide/diffing)
-- [https://argoproj.github.io/argo-cd/user-guide/compare-options](https://argoproj.github.io/argo-cd/user-guide/compare-options)
+- [https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/](https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/)
+- [https://argo-cd.readthedocs.io/en/stable/user-guide/compare-options/](https://argo-cd.readthedocs.io/en/stable/user-guide/compare-options/)
 
 **Tracking and Deployment Strategies**:
 
-- [https://argoproj.github.io/argo-cd/user-guide/tracking\_strategies](https://argoproj.github.io/argo-cd/user-guide/tracking_strategies)
-- [https://argoproj.github.io/argo-cd/user-guide/best\_practices](https://argoproj.github.io/argo-cd/user-guide/best_practices)
-- [https://argoproj.github.io/argo-cd/user-guide/parameters](https://argoproj.github.io/argo-cd/user-guide/parameters)
+- [https://argo-cd.readthedocs.io/en/stable/user-guide/tracking_strategies/](https://argo-cd.readthedocs.io/en/stable/user-guide/tracking_strategies/)
+- [https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/](https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/)
+- [https://argo-cd.readthedocs.io/en/stable/user-guide/parameters/](https://argo-cd.readthedocs.io/en/stable/user-guide/parameters/)
 - [https://argoproj.github.io/argo-rollouts](https://argoproj.github.io/argo-rollouts)
 - [https://argoproj.github.io/argo-rollouts/concepts](https://argoproj.github.io/argo-rollouts/concepts)
 - [https://argoproj.github.io/argo-rollouts/installation](https://argoproj.github.io/argo-rollouts/installation)

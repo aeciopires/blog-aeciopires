@@ -7,14 +7,14 @@ draft: false
 categories: ["docker", "tutoriais"]
 tags: ["docker", "prometheus"]
 description: "Prometheus is an open source systems monitoring and alerting toolkit inspired by BorgMon (the monitoring system of Borg,…"
-sourceHash: "03cfddb0b7266611"
+sourceHash: "97262baa049a8f34"
 ---
 
 {{< alert icon="circle-info" >}}
 **Updated on November 20, 2026:** commands tested with the `prom/prometheus` image (Prometheus 3.16.0): this post's `prometheus.yml` passes `promtool check config`, and the `172.17.0.1:9090` target shows up as `up`. No changes were needed.
 {{< /alert >}}
 
-[Prometheus](https://prometheus.io) is an open source systems monitoring and alerting toolkit inspired by [BorgMon](https://landing.google.com/sre/sre-book/chapters/practical-alerting/) (the monitoring system of [Borg](https://ai.google/research/pubs/pub43438), Google's container management platform that inspired the development of [Kubernetes](https://kubernetes.io/)).
+[Prometheus](https://prometheus.io) is an open source systems monitoring and alerting toolkit inspired by [BorgMon](https://landing.google.com/sre/sre-book/chapters/practical-alerting/) (the monitoring system of [Borg](https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/), Google's container management platform that inspired the development of [Kubernetes](https://kubernetes.io/)).
 
 It was originally created by former Google employees who worked at [SoundCloud](https://soundcloud.com) (a music company). Since its creation in 2012, many companies and organizations have adopted Prometheus, and the project has a very active community of developers and users. [[1]](https://prometheus.io/docs/introduction/overview) [[2]](https://www.slideshare.net/brianbrazil/prometheus-and-docker-docker-galway-november-2015)
 

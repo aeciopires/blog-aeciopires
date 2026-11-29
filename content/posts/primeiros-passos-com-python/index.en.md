@@ -7,7 +7,7 @@ draft: false
 categories: ["tutoriais"]
 tags: ["python"]
 description: "After 10 years without writing a \"Hello World\" in Python, I am relearning this language (the last time was between 2008 and 2009, when I was…"
-sourceHash: "511358292b18f9a0"
+sourceHash: "5a9bc5f4b016cbc0"
 ---
 
 After 10 years without writing a "Hello World" in **[Python](https://www.python.org/)**, I am relearning this language (the last time was between 2008 and 2009, when I was part of the [Núcleo Comunicação Digital at IFPB](https://sites.google.com/site/aeciopires/projetos-1/comunicao-digital)).
@@ -39,5 +39,4 @@ In this post, I want to share the study links I am reading or plan to read. I ho
 **Books in English:**
 
 - [https://www.digitalocean.com/community/tutorials/digitalocean-ebook-how-to-code-in-python](https://www.digitalocean.com/community/tutorials/digitalocean-ebook-how-to-code-in-python) (**this one is free**)
-- [https://books.goalkicker.com/PythonBook](https://books.goalkicker.com/PythonBook) (**this one is free**)
 - [https://www.oreilly.com/search/?q=python&rows=50](https://www.oreilly.com/search/?q=python&rows=50)

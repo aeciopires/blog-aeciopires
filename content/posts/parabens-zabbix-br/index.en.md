@@ -7,11 +7,9 @@ draft: false
 categories: ["zabbix-2"]
 description: "Today the Zabbix-BR community is celebrating!"
 tags: ["zabbix"]
-sourceHash: "369dbef62d5a9313"
+sourceHash: "ddb6975019730cce"
 ---
 
 Today the Zabbix-BR community is celebrating!
-
-http://zabbixbrasil.org/?p=2300
 
 Congratulations to everyone who contributes to this growth.

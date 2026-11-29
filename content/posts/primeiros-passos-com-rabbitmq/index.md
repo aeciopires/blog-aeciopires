@@ -51,7 +51,6 @@ Estou começando a dar os primeiros passos com o [**RabbitMQ**](https://www.rabb
 - [http://jakege.blogspot.com/2014/04/centralized-logging-system-based-on.html](http://jakege.blogspot.com/2014/04/centralized-logging-system-based-on.html)
 - [https://www.elastic.co/guide/en/logstash/current/plugins-inputs-rabbitmq.html](https://www.elastic.co/guide/en/logstash/current/plugins-inputs-rabbitmq.html)
 - [https://stackoverflow.com/questions/39620509/sending-rabbitmq-events-to-logstash-and-elastic](https://stackoverflow.com/questions/39620509/sending-rabbitmq-events-to-logstash-and-elastic)
-- [https://medium.com/@anderskmadsen/elk-and-rabbitmq-in-docker-44c6fd501015](https://medium.com/@anderskmadsen/elk-and-rabbitmq-in-docker-44c6fd501015)
 - [http://blog.lusis.org/blog/2012/01/31/load-balancing-logstash-with-amqp/](http://blog.lusis.org/blog/2012/01/31/load-balancing-logstash-with-amqp/)
 - [https://www.youtube.com/watch?v=pnNNLuqWHKk](https://www.youtube.com/watch?v=pnNNLuqWHKk)
 - [http://gago.io/blog/docker-de-z-15-rabbitmq-logstash-elsticseach-e-kibana-com-docker-compose/](http://gago.io/blog/docker-de-z-15-rabbitmq-logstash-elsticseach-e-kibana-com-docker-compose/)

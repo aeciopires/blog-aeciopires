@@ -14,13 +14,10 @@ wp_id: 807
 
 **O que é DevOps? Por que mudar para a cultura DevOps?**
 
-- [http://gutocarvalho.net/octopress/2013/03/16/o-que-e-um-devops-afinal/](http://gutocarvalho.net/octopress/2013/03/16/o-que-e-um-devops-afinal/)
 - [http://instruct.com.br/entenda-cultura-devops/](http://instruct.com.br/entenda-cultura-devops/)
-- [http://gutocarvalho.net/wordpress/2012/05/13/mantenha-suas-configuracoes-nos-trilhos/](http://gutocarvalho.net/wordpress/2012/05/13/mantenha-suas-configuracoes-nos-trilhos/)
 - [https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160217-origens-devops](https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160217-origens-devops)
 - [https://www.youtube.com/watch?v=\_I94-tJlovg](https://www.youtube.com/watch?v=_I94-tJlovg)
 - [https://www.youtube.com/watch?v=j8ImF23jZAg](https://www.youtube.com/watch?v=j8ImF23jZAg)
-- [http://docplayer.com.br/2212780-Devops-chef-puppet-ansible-e-como-vender-milhoes-na-black-friday-com-100-de-uptime.html](http://docplayer.com.br/2212780-Devops-chef-puppet-ansible-e-como-vender-milhoes-na-black-friday-com-100-de-uptime.html)
 - [http://www.bogotobogo.com/DevOps/DevOps\_Jenkins\_Chef\_Puppet\_Graphite\_Logstash.php](http://www.bogotobogo.com/DevOps/DevOps_Jenkins_Chef_Puppet_Graphite_Logstash.php)
 
 **O que é Puppet e qual é a sua história?**
@@ -28,53 +25,36 @@ wp_id: 807
 - [https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160217-introducao-ao-puppet-4](https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160217-introducao-ao-puppet-4)
 - [https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160518-intro-puppet](https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160518-intro-puppet)
 - [https://pt.slideshare.net/aeciopires/gerenciamento-e-automatizao-de-configurao-de-uma-infraestrutura-com-puppet](https://pt.slideshare.net/aeciopires/gerenciamento-e-automatizao-de-configurao-de-uma-infraestrutura-com-puppet)
-- [http://gutocarvalho.net/wordpress/2012/05/22/gerenciando-configuracoes-com-o-puppet/](http://gutocarvalho.net/wordpress/2012/05/22/gerenciando-configuracoes-com-o-puppet/)
 
 **Documentação para começar a usar o Puppet:**
 
 - [https://novatec.com.br/livros/puppet/](https://novatec.com.br/livros/puppet/)
 - [https://github.com/puppet-br/apostila-puppet](https://github.com/puppet-br/apostila-puppet)
-- [https://docs.puppetlabs.com/puppet\_core\_types\_cheatsheet.pdf](https://docs.puppetlabs.com/puppet_core_types_cheatsheet.pdf)
 - [https://www.tutorialspoint.com/puppet/index.htm](https://www.tutorialspoint.com/puppet/index.htm)
 
 **Documentação para desenvolver manifests, classes e módulos no Puppet:**
 
-- [https://docs.puppetlabs.com/pe/latest/quick\_start.html](https://docs.puppetlabs.com/pe/latest/quick_start.html)
-- http://gutocarvalho.net/octopress/2013/04/20/puppet-style-guide/
-- [https://docs.puppetlabs.com/guides/style\_guide.html](https://docs.puppetlabs.com/guides/style_guide.html)
+- [https://help.puppet.com/core/current/Content/PuppetCore/style_guide.htm](https://help.puppet.com/core/current/Content/PuppetCore/style_guide.htm)
 - [https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160518-desenvolvendo-modulos-e-fatos-puppet](https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160518-desenvolvendo-modulos-e-fatos-puppet)
-- [http://gutocarvalho.net/octopress/2013/04/22/puppet-melhores-praticas/](http://gutocarvalho.net/octopress/2013/04/22/puppet-melhores-praticas/)
 - [http://pt.slideshare.net/GutoCarvalho/trabalhando-com-mdulos-no-puppet](http://pt.slideshare.net/GutoCarvalho/trabalhando-com-mdulos-no-puppet)
 - [https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160518-testes-de-codigo-puppet](https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160518-testes-de-codigo-puppet)
-- [https://docs.puppetlabs.com/guides/module\_guides/bgtm.html](https://docs.puppetlabs.com/guides/module_guides/bgtm.html)
-- [https://docs.puppetlabs.com/puppet/latest/reference/modules\_fundamentals.html](https://docs.puppetlabs.com/puppet/latest/reference/modules_fundamentals.html)
-- [https://docs.puppetlabs.com/pe/latest/puppet\_modules\_manifests.html](https://docs.puppetlabs.com/pe/latest/puppet_modules_manifests.html)
+- [https://help.puppet.com/core/current/Content/PuppetCore/bgtm.htm](https://help.puppet.com/core/current/Content/PuppetCore/bgtm.htm)
+- [https://help.puppet.com/core/current/Content/PuppetCore/modules_fundamentals.htm](https://help.puppet.com/core/current/Content/PuppetCore/modules_fundamentals.htm)
 - [https://www.digitalocean.com/community/tutorials/getting-started-with-puppet-code-manifests-and-modules](https://www.digitalocean.com/community/tutorials/getting-started-with-puppet-code-manifests-and-modules)
-- [https://docs.puppetlabs.com/puppet/latest/reference/lang\_classes.html](https://docs.puppetlabs.com/puppet/latest/reference/lang_classes.html)
-- [https://puppetlabs.com/blog/modeling-class-composition-with-parameterized-classes](https://puppetlabs.com/blog/modeling-class-composition-with-parameterized-classes)
-- [https://docs.puppetlabs.com/references/latest/function.html](https://docs.puppetlabs.com/references/latest/function.html)
-- [https://speakerdeck.com/instructbr/precisamos-falar-de-hiera-5](https://speakerdeck.com/instructbr/precisamos-falar-de-hiera-5)
-- [https://speakerdeck.com/instructbr/extraindo-o-maximo-dos-containers](https://speakerdeck.com/instructbr/extraindo-o-maximo-dos-containers)
+- [https://help.puppet.com/core/current/Content/PuppetCore/lang_classes.htm](https://help.puppet.com/core/current/Content/PuppetCore/lang_classes.htm)
 
 **Documentação geral sobre Puppet:**
 
 - [http://docs.puppetlabs.com/](http://docs.puppetlabs.com/ "docs puppetlabs")
-- [http://docs.puppetlabs.com/puppet/latest/reference/](http://docs.puppetlabs.com/puppet/latest/reference/)
-- [http://www.example42.com/tutorials/PuppetTutorial/](http://www.example42.com/tutorials/PuppetTutorial/)
-- [http://puppet-br.org/documentacao/](http://puppet-br.org/documentacao/)
+- [https://help.puppet.com/core/current/Content/PuppetCore/puppet_index.htm](https://help.puppet.com/core/current/Content/PuppetCore/puppet_index.htm)
 - [https://www.youtube.com/user/InstructBR/videos](https://www.youtube.com/user/InstructBR/videos)
 - [http://pt.slideshare.net/PuppetLabs/roles-talk](http://pt.slideshare.net/PuppetLabs/roles-talk)
 - [Emulador Puppet](https://puppet.com/product/emulator#)
 
 **Cursos online e grátis sobre Puppet:**
 
-- [https://learn.puppetlabs.com/category/self-paced-training](https://learn.puppetlabs.com/category/self-paced-training)
 - [https://networkfaculty.com/es/courses/coursedetail/41-curso-introduccion-a-puppet](https://networkfaculty.com/es/courses/coursedetail/41-curso-introduccion-a-puppet)
 - [https://networkfaculty.com/es/courses/coursedetail/42-curso-introduccion-a-la-gestion-de-servicios-con-puppet](https://networkfaculty.com/es/courses/coursedetail/42-curso-introduccion-a-la-gestion-de-servicios-con-puppet)
-
-**Puppet no Windows:**
-
-- [http://docs.puppetlabs.com/windows/](http://docs.puppetlabs.com/windows/)
 
 **Livros sobre Puppet:**
 
@@ -86,9 +66,6 @@ wp_id: 807
 **Puppetboard:**
 
 - [https://github.com/puppet-community/puppetboard](https://github.com/puppet-community/puppetboard)
-- [http://domarques.com.br/blog/2014/08/puppet-e-puppetboard-para-automatizacao-de-servidores](http://domarques.com.br/blog/2014/08/puppet-e-puppetboard-para-automatizacao-de-servidores)
-- [http://www.credativ.de/blog/howto-puppetdb-installation](http://www.credativ.de/blog/howto-puppetdb-installation)
-- [https://ask.puppetlabs.com/question/3557/how-to-refresh-puppet-master-cached-catalog/](https://ask.puppetlabs.com/question/3557/how-to-refresh-puppet-master-cached-catalog/)
 - [https://gitlab.com/puppet-br/pcp](https://gitlab.com/puppet-br/pcp)
 - [https://gitlab.com/puppet-br/pcp-controlrepo](https://gitlab.com/puppet-br/pcp-controlrepo)
 
@@ -99,7 +76,6 @@ wp_id: 807
 - [http://theforeman.org/manuals/1.9/index.html](http://theforeman.org/manuals/1.9/index.html)
 - [http://theforeman.org/media.html](http://theforeman.org/media.html)
 - [http://www.unixmen.com/how-to-install-foreman-with-puppet-in-centos-and-ubuntu/](http://www.unixmen.com/how-to-install-foreman-with-puppet-in-centos-and-ubuntu/)
-- [http://techarena51.com/index.php/using-foreman-opensource-frontend-puppet/](http://techarena51.com/index.php/using-foreman-opensource-frontend-puppet/)
 
 **Ferramentas sugeridas para desenvolver no Puppet:**
 
@@ -111,7 +87,6 @@ wp_id: 807
   - [https://www.visualstudio.com](https://www.visualstudio.com)
   - [https://marketplace.visualstudio.com/items?itemName=jpogran.puppet-vscode](https://marketplace.visualstudio.com/items?itemName=jpogran.puppet-vscode)
 - Vim:
-  - [http://www.openvim.com/tutorial.html](http://www.openvim.com/tutorial.html)
   - [http://i.imgur.com/1tiqn.png](http://i.imgur.com/1tiqn.png)
   - [https://github.com/rodjek/vim-puppet](https://github.com/rodjek/vim-puppet)
 - Notepad++:
@@ -135,23 +110,16 @@ wp_id: 807
 - [https://www.vagrantup.com](https://www.vagrantup.com)
 - [https://www.vagrantup.com/docs/](https://www.vagrantup.com/docs/)
 - [https://fjorgemota.com/vagrant-maquinas-virtuais-automatizadas-para-desenvolvimento/](https://fjorgemota.com/vagrant-maquinas-virtuais-automatizadas-para-desenvolvimento/)
-- [https://howtoprogram.xyz/devops/vagrant-tutorial/](https://howtoprogram.xyz/devops/vagrant-tutorial/)
-- [http://blog.rivendel.com.br/2015/09/18/devops-conhecendo-vagrant/](http://blog.rivendel.com.br/2015/09/18/devops-conhecendo-vagrant/)
-- [http://blog.rivendel.com.br/2014/08/20/vagrant-as-vantagens-da-virtualizacao-em-ambiente-local/](http://blog.rivendel.com.br/2014/08/20/vagrant-as-vantagens-da-virtualizacao-em-ambiente-local/)
 - [https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160518-integracao-entre-puppet-e-vagrant](https://speakerdeck.com/gutocarvalho/meetup-puppet-br-20160518-integracao-entre-puppet-e-vagrant)
 - [http://search.oreilly.com/?q=vagrant&x=0&y=0](http://search.oreilly.com/?q=vagrant&x=0&y=0)
 
 **Comparação entre Puppet, Ansible, Chef e Saltstack:**
 
 - [https://www.tutorialspoint.com/saltstack/saltstack\_competitors.htm](https://www.tutorialspoint.com/saltstack/saltstack_competitors.htm)
-- [https://www.anutanetworks.com/network-automation-with-chef-puppet-ansible/](https://www.anutanetworks.com/network-automation-with-chef-puppet-ansible/)
-- [https://blog.overops.com/deployment-management-tools-chef-vs-puppet-vs-ansible-vs-saltstack-vs-fabric/](https://blog.overops.com/deployment-management-tools-chef-vs-puppet-vs-ansible-vs-saltstack-vs-fabric/)
 - [https://www.infoworld.com/article/2609482/data-center-review-puppet-vs-chef-vs-ansible-vs-salt.html](https://www.infoworld.com/article/2609482/data-center-review-puppet-vs-chef-vs-ansible-vs-salt.html)
 - [http://www.diva-portal.org/smash/get/diva2:1117279/FULLTEXT01.pdf](http://www.diva-portal.org/smash/get/diva2:1117279/FULLTEXT01.pdf)
 - [http://www.diva-portal.org/smash/record.jsf?pid=diva2%3A1117279&dswid=9945](http://www.diva-portal.org/smash/record.jsf?pid=diva2%3A1117279&dswid=9945)
 - [http://www.diva-portal.org/smash/record.jsf?pid=diva2%3A732615&dswid=-2929](http://www.diva-portal.org/smash/record.jsf?pid=diva2%3A732615&dswid=-2929)
-- [https://www.networkworld.com/article/2172097/puppet-vs--chef-vs--ansible-vs--salt.amp.html](https://www.networkworld.com/article/2172097/puppet-vs--chef-vs--ansible-vs--salt.amp.html)
-- [https://www.intigua.com/blog/puppet-vs.-chef-vs.-ansible-vs.-saltstack](https://www.intigua.com/blog/puppet-vs.-chef-vs.-ansible-vs.-saltstack)
 - [https://resources.sei.cmu.edu/asset\_files/WhitePaper/2019\_019\_001\_539335.pdf](https://resources.sei.cmu.edu/asset_files/WhitePaper/2019_019_001_539335.pdf)
 - [https://technology.hcs-company.com/a-short-comparison-of-ansible-chef-puppet-and-saltstack/](https://technology.hcs-company.com/a-short-comparison-of-ansible-chef-puppet-and-saltstack/)
 - [https://www.quora.com/Whats-the-difference-between-Ansible-Puppet-Chef-and-SaltStack](https://www.quora.com/Whats-the-difference-between-Ansible-Puppet-Chef-and-SaltStack)

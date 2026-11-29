@@ -7,7 +7,7 @@ draft: false
 categories: ["cluster", "devops", "docker", "git", "gitops", "kubernetes"]
 tags: ["docker", "helm", "kubernetes", "linux"]
 description: "This is the first post in a series about the Kubernetes Gateway API."
-sourceHash: "a979a5c622df9271"
+sourceHash: "88769127c6771787"
 ---
 
 {{< alert icon="circle-info" >}}
@@ -35,7 +35,7 @@ The _**Ingress**_ object uses rules to route [HTTP](https://pt.wikipedia.org/wik
 
 > _Thanks to [Ricardo Katz](https://www.linkedin.com/in/katzricardo/) and the other code contributors to ingress-nginx_ and also to the Gateway API.
 
-The figure below was taken from this [AWS blog article](https://aws.amazon.com/blogs/containers/exposing-kubernetes-applications-part-3-nginx-ingress-controller/). It broadly describes the flow of a _request_ coming from a client (which can be a person or an application) until it reaches the [Pod](https://kubernetes-io.translate.goog/docs/concepts/workloads/pods) of the target application deployed in Kubernetes.
+The figure below was taken from this [AWS blog article](https://aws.amazon.com/blogs/containers/exposing-kubernetes-applications-part-3-nginx-ingress-controller/). It broadly describes the flow of a _request_ coming from a client (which can be a person or an application) until it reaches the [Pod](https://kubernetes.io/pt-br/docs/concepts/workloads/pods/) of the target application deployed in Kubernetes.
 
 {{< figure src="/wp-content/uploads/2025/11/image.png" alt="image" >}}
 
@@ -169,7 +169,6 @@ The next posts will cover installation and configuration examples for different 
 - [https://aws.amazon.com/blogs/containers/kubernetes-gateway-api-in-action/](https://aws.amazon.com/blogs/containers/kubernetes-gateway-api-in-action/)
 - [https://blog.4linux.com.br/kubernetes-gateway-api-um-adeus-e-obrigado-ao-ingress-controller/](https://blog.4linux.com.br/kubernetes-gateway-api-um-adeus-e-obrigado-ao-ingress-controller/) (in Portuguese)
 - [https://medium.com/@nonickedgr/understanding-kubernetes-gateway-api-0165fe22df66](https://medium.com/@nonickedgr/understanding-kubernetes-gateway-api-0165fe22df66)
-- [https://medium.com/@tolghn/from-nginx-ingress-to-alb-gateway-api-on-amazon-eks-11a0e4128f66](https://medium.com/@tolghn/from-nginx-ingress-to-alb-gateway-api-on-amazon-eks-11a0e4128f66)
 - [https://medium.com/@suleyman.kutukoglu/how-to-migrate-from-ingress-nginx-to-gateway-api-step-by-step-guide-79fec518afbf?sk=3b9ae872f9fc83a71df9a0dad4045a58](https://medium.com/@suleyman.kutukoglu/how-to-migrate-from-ingress-nginx-to-gateway-api-step-by-step-guide-79fec518afbf?sk=3b9ae872f9fc83a71df9a0dad4045a58)
 - [https://www.cncf.io/blog/2025/05/02/understanding-kubernetes-gateway-api-a-modern-approach-to-traffic-management/](https://www.cncf.io/blog/2025/05/02/understanding-kubernetes-gateway-api-a-modern-approach-to-traffic-management/)
 - [https://ngrok.com/blog/introduction-kubernetes-gateway-api/](https://ngrok.com/blog/introduction-kubernetes-gateway-api/)
