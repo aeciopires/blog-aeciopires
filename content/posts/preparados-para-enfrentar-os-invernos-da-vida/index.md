@@ -8,4 +8,4 @@ tags: ["fe"]
 wp_id: 744
 ---
 
-{{< youtubeLite id="Htqigr3PQ6M" >}}
+{{< youtubeLite id="Htqigr3PQ6M" label="Assistir ao vídeo: Preparados para enfrentar os invernos da vida" >}}

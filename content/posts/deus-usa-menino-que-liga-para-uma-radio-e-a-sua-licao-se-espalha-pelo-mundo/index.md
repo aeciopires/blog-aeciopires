@@ -11,11 +11,11 @@ wp_id: 496
 
 Abaixo está o vídeo traduzido:
 
-{{< youtubeLite id="TDx94KfZ9Rw" >}}
+{{< youtubeLite id="TDx94KfZ9Rw" label="Assistir ao vídeo traduzido: Deus usa menino que liga para uma rádio e a sua lição se espalha pelo mundo" >}}
 
 Abaixo está o vídeo original:
 
-{{< youtubeLite id="Qh5Fa6vZuFo" >}}
+{{< youtubeLite id="Qh5Fa6vZuFo" label="Assistir ao vídeo original: Deus usa menino que liga para uma rádio e a sua lição se espalha pelo mundo" >}}
 
 Site com mais informações sobre o menino chamado Logan Henderson de Whitman, Nebraska, EUA.
 
