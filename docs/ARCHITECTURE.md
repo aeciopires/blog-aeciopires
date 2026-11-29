@@ -47,7 +47,7 @@ flowchart LR
 
 | Componente | Responsabilidade | Onde fica a configuração |
 |---|---|---|
-| Hugo *extended* | Gera o site | `mise.toml` (versão), `config/_default/` |
+| Hugo | Gera o site | `mise.toml` (versão), `config/_default/` |
 | Tema Blowfish | Layouts, CSS, busca (Fuse.js), modo claro/escuro | submódulo `themes/blowfish` (tag fixada) |
 | Customizações | Visual T9, banner, nuvem de tags, comentários, analytics | `assets/`, `layouts/`, `data/`, `i18n/` |
 | Versão em inglês | Idioma en-US em `/en/` (seletor de idioma, hreflang e sitemap do tema; redirecionamento da home pelo idioma do navegador); garantia de tradução completa, em dia e com os mesmos comandos/links | `config/_default/languages.en.toml`, `menus.en.toml`, `i18n/en.yaml`, `content/**/index.en.md`, `scripts/i18n.mjs`, skill `traduzir-conteudo` |

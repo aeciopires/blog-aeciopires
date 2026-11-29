@@ -129,7 +129,7 @@ Ferramentas mecânicas já tratam os dois idiomas: `make publish-*`/`unpublish-*
 | Peça | Papel |
 |---|---|
 | `params.toml`, `[languageRedirect]` | `enabled = true`; `browserRedirectHomeOnly = true` (só a home redireciona pelo idioma do navegador); `storedLanguageRedirect = true` (a escolha no seletor fica no `localStorage` do leitor, chave `blowfish_preferred_language`, e vale em todas as páginas); sem `fallbackLanguage`: navegador em outro idioma (ex.: espanhol) fica no pt-BR |
-| `layouts/partials/language-redirect.html` | **Override** do partial do tema (v3.10.0). O tema escreve a configuração num `<script>` inline que muda em cada página: a CSP (sem `'unsafe-inline'`) bloquearia, e uma exceção por hash não é viável (um hash por página). O override passa a mesma configuração no atributo `data-config` |
+| `layouts/partials/language-redirect.html` | **Override** do partial do tema (v3.10.0; sem mudança no tema até a v3.11.0). O tema escreve a configuração num `<script>` inline que muda em cada página: a CSP (sem `'unsafe-inline'`) bloquearia, e uma exceção por hash não é viável (um hash por página). O override passa a mesma configuração no atributo `data-config` |
 | `assets/js/idioma-config.js` | Concatenado **antes** do `assets/js/language-redirect.js` do tema num só arquivo (`js/idioma.<hash>.js`, SRI, `async`: síncrono, como no tema, bloqueava a renderização e o FCP no celular ia de 1,2 s para 1,4 s): lê o `data-config`, entrega ao código do tema e desliga o redirecionamento para robôs (Googlebot, Bingbot…), Lighthouse e navegadores automatizados, para a home `/` continuar indexada em pt-BR. Só aceita caminhos do próprio site |
 | `layouts/partials/extend-head-uncached.html` | `<link rel="alternate" hreflang="x-default">` para a versão pt-BR (recomendado pelo Google quando há redirecionamento por idioma) |
 | `scripts/check-home.mjs` (`make validate`) | Confere no build: nenhum script inline com a configuração, script com SRI, `data-config` JSON válido com caminhos do site, `x-default` |
@@ -222,8 +222,8 @@ O que olhar no navegador:
 
 | Software | Usada | Motivo da limitação |
 |---|---|---|
-| Hugo *extended* | 0.169.0 | Blowfish v3.10.0 declara `hugoVersion` máx. 0.169.0 (0.170.1 já existe) |
-| Blowfish | v3.10.0 | — |
+| Hugo | 0.170.1 | Blowfish v3.11.0 declara `hugoVersion` 0.167.0–0.170.1. Desde a 0.170.0 o Hugo tem uma edição só (no `mise.toml`, a ferramenta é `hugo`, não `hugo-extended`) |
+| Blowfish | v3.11.0 | — |
 | lychee · actionlint · shellcheck · oxipng | 0.24.2 · 1.7.12 · 0.11.0 · 10.2.1 | — |
 | Node.js | 26.13.1 (LTS) | LTS mais novo |
 | markdownlint-cli2 | 0.24.1 | — |
@@ -270,7 +270,7 @@ O Blowfish não tem ordenação escolhida pelo leitor: só `list.orderByWeight`,
 
 | Peça | Papel |
 |---|---|
-| `layouts/partials/recent-articles/cardview.html` | **Override** do tema (v3.10.0). **Home leve:** o HTML traz só os `homepage.showRecentItems` posts mais recentes (cards do tema), os botões e um `<template data-card-molde>` com um card renderizado pelo tema. Os dados de todos os posts vão para `js/posts-home.<hash>.json` (fingerprint + integridade nos atributos `data-json`/`data-json-integridade`). O JSON é extraído da **saída dos partials do tema** (`article-link/card.html` para a imagem, `article-meta/basic.html` para metadados e chips), então acompanha a configuração e as versões do Blowfish; se a extração falhar, o build emite WARN. Mantém o `.Paginate` do tema para não sumir com `/page/N/` |
+| `layouts/partials/recent-articles/cardview.html` | **Override** do tema (v3.10.0; sem mudança no tema até a v3.11.0). **Home leve:** o HTML traz só os `homepage.showRecentItems` posts mais recentes (cards do tema), os botões e um `<template data-card-molde>` com um card renderizado pelo tema. Os dados de todos os posts vão para `js/posts-home.<hash>.json` (fingerprint + integridade nos atributos `data-json`/`data-json-integridade`). O JSON é extraído da **saída dos partials do tema** (`article-link/card.html` para a imagem, `article-meta/basic.html` para metadados e chips), então acompanha a configuração e as versões do Blowfish; se a extração falhar, o build emite WARN. Mantém o `.Paginate` do tema para não sumir com `/page/N/` |
 | `assets/js/ordenar-home.js` | Na ordem padrão não baixa nada. Ao escolher outra ordem, baixa o JSON uma vez (`fetch` com `integrity`), valida e monta os cards que faltam **clonando o molde** e preenchendo só com `textContent` e URLs validadas. Ativa um botão por vez (`aria-pressed`), troca o título da seção e lembra a escolha (`localStorage`). Falha no JSON (rede, integridade, dados inválidos) → volta para "Mais recentes". Sem JavaScript, os botões não aparecem e a home fica como no tema |
 | `scripts/check-home.mjs` + `make check-home` | Roda no `make validate`, no `pr-check` e no deploy: confere os cards da home, o molde, o SRI do JSON, as URLs e compara título, imagem, metadados e chips do JSON com o card do tema em `/posts/` (todos os posts). É o alarme para mudanças do Blowfish |
 | `assets/css/custom.css` (bloco "Ordenação dos posts da home") | Visual dos botões nos modos claro e escuro; o rótulo "Ordenar:" é preto no claro e branco no escuro (contraste máximo, exigido pelo Lighthouse). O título da seção ("Mais recentes") vem de `shortcode.recent_articles` em `i18n/pt-BR.yaml` e acompanha o botão escolhido |

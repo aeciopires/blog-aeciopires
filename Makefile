@@ -12,7 +12,7 @@ HUGO      := $(MISE_EXEC) hugo
 NODE      := $(MISE_EXEC) node
 RUN       := $(MISE_EXEC)
 
-HUGO_VERSION  := $(shell awk -F'"' '/^hugo-extended/{print $$2}' mise.toml)
+HUGO_VERSION  := $(shell awk -F'"' '/^hugo /{print $$2}' mise.toml)
 MERMAID_IMAGE := minlag/mermaid-cli:12.0.1
 MD_DIAGRAMS   := README.md CLAUDE.md $(wildcard docs/*.md)
 MD_LINT       := "content/**/*.md" README.md CLAUDE.md ".claude/agents/*.md" ".claude/skills/*/SKILL.md" "!.claude/skills/blowfish/**" "docs/**/*.md" "PLANS/**/*.md" "!content/**/_index.md" "!content/**/_index.en.md"

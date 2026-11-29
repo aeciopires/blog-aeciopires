@@ -29,7 +29,7 @@ echo
 FAIXA_NOVA="$(faixa)"
 echo "== Faixa de Hugo: antes [$FAIXA_ANTIGA] agora [$FAIXA_NOVA]"
 if [ "$FAIXA_ANTIGA" != "$FAIXA_NOVA" ]; then
-  echo "ATENÇÃO: a faixa mudou. Ajuste hugo-extended no mise.toml NO MESMO PR (a mais nova dentro da faixa) e rode mise install."
+  echo "ATENÇÃO: a faixa mudou. Ajuste o hugo no mise.toml NO MESMO PR (a mais nova dentro da faixa) e rode mise install."
 fi
 echo
 echo "== Overrides do projeto para revisar contra o tema novo"

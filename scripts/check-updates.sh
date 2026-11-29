@@ -34,8 +34,8 @@ estavel() { grep -Ev -- '-(alpha|beta|rc|pre|dev|nightly)|[0-9](a|b|rc)[0-9]' ; 
   echo
   MIN="$(awk -F'"' '/^\[module.hugoVersion\]/{f=1} f && /^min/{print $2; exit}' themes/blowfish/config.toml)"
   MAX="$(awk -F'"' '/^\[module.hugoVersion\]/{f=1} f && /^max/{print $2; exit}' themes/blowfish/config.toml)"
-  EM_USO="$(awk -F'"' '/^hugo-extended/{print $2}' mise.toml)"
-  TODAS="$(mise ls-remote hugo-extended 2>/dev/null | estavel)"
+  EM_USO="$(awk -F'"' '/^hugo /{print $2}' mise.toml)"
+  TODAS="$(mise ls-remote hugo 2>/dev/null | estavel)"
   MAIS_NOVA="$(printf '%s\n' "$TODAS" | tail -1)"
   PERMITIDA="$(printf '%s\n' "$TODAS" | awk -v max="$MAX" '{ split($0,a,"."); split(max,b,"."); if (a[1]*1e6+a[2]*1e3+a[3] <= b[1]*1e6+b[2]*1e3+b[3]) v=$0 } END { print v }')"
   echo "- Em uso: \`$EM_USO\` · mais nova: \`$MAIS_NOVA\` · faixa do Blowfish $ATUAL: \`$MIN\`–\`$MAX\` · **mais nova permitida: \`$PERMITIDA\`**"
