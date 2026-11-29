@@ -33,11 +33,9 @@ Be sure to check out the latest updates and share your feedback:
 👉 [https://github.com/zabbix-community/helm-zabbix/releases](https://github.com/zabbix-community/helm-zabbix/releases)  
 👉 [https://artifacthub.io/packages/helm/zabbix-community/zabbix](https://artifacthub.io/packages/helm/zabbix-community/zabbix)
 
-PS: Presentation video and slides about this helm chart at Zabbix Conference 2022
+PS: Presentation video about this helm chart at Zabbix Conference 2022
 
 [https://www.youtube.com/watch?v=NU3FsXQp\_rE](https://www.youtube.com/watch?v=NU3FsXQp_rE)
-
-[https://assets.zabbix.com/files/events/2022/zabbix\_summit\_2022/Christian\_Anton\_Install\_and\_operate\_Zabbix\_in\_Kubernetes\_and\_OpenShift.pdf](https://assets.zabbix.com/files/events/2022/zabbix_summit_2022/Christian_Anton_Install_and_operate_Zabbix_in_Kubernetes_and_OpenShift.pdf)
 
 [Versão em Português]
 
@@ -55,8 +53,6 @@ Não deixe de conferir as últimas novidades e compartilhar seu feedback:
 👉 [https://github.com/zabbix-community/helm-zabbix/releases](https://github.com/zabbix-community/helm-zabbix/releases)  
 👉 [https://artifacthub.io/packages/helm/zabbix-community/zabbix](https://artifacthub.io/packages/helm/zabbix-community/zabbix)
 
-PS: Vídeo e slides da apresentação sobre este helm chart na Zabbix Conference 2022
+PS: Vídeo da apresentação sobre este helm chart na Zabbix Conference 2022
 
 [https://www.youtube.com/watch?v=NU3FsXQp\_rE](https://www.youtube.com/watch?v=NU3FsXQp_rE)
-
-[https://assets.zabbix.com/files/events/2022/zabbix\_summit\_2022/Christian\_Anton\_Install\_and\_operate\_Zabbix\_in\_Kubernetes\_and\_OpenShift.pdf](https://assets.zabbix.com/files/events/2022/zabbix_summit_2022/Christian_Anton_Install_and_operate_Zabbix_in_Kubernetes_and_OpenShift.pdf)

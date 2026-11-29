@@ -7,10 +7,10 @@ draft: false
 categories: ["devops", "jenkins", "tutoriais"]
 tags: ["jenkins", "ci-cd", "sonarqube", "nexus", "docker"]
 description: "This morning, Novatec published a new book, written by me and Janaína Militão, about using Jenkins integrated with tools that…"
-sourceHash: "577f0e7592a1a1fb"
+sourceHash: "41aade7f3348e113"
 ---
 
-This morning, [Novatec](https://novatec.com.br/livros/jenkins) published a new book (in Portuguese), written by me and Janaína Militão, about using Jenkins integrated with tools that support the DevOps culture, such as Gogs, Docker, Sonarqube, Terraform and Nexus.
+This morning, [Novatec](https://web.archive.org/web/20260607235341/https://novatec.com.br/livros/jenkins/) (archived copy) published a new book (in Portuguese), written by me and Janaína Militão, about using Jenkins integrated with tools that support the DevOps culture, such as Gogs, Docker, Sonarqube, Terraform and Nexus.
 
 The goal of the book is to teach how to integrate these tools to build an automated continuous integration, delivery and deployment process for one or more applications.
 

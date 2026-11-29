@@ -7,7 +7,7 @@ draft: false
 categories: ["puppet"]
 tags: ["puppet"]
 description: "I want to share with you the new book just released by the publisher Novatec."
-sourceHash: "48662717c4cc3fc2"
+sourceHash: "4fe4491744519d01"
 ---
 
 ![capa-ampliada-9788575226247](/wp-content/uploads/2017/10/capa-ampliada-9788575226247.jpg)
@@ -18,16 +18,8 @@ The printed book costs R$ 45, but if you use the discount code PUPPET by Novembe
 
 [https://novatec.com.br/livros/puppet/](https://novatec.com.br/livros/puppet/)
 
-The book is also available as an e-book at the links below for R$ 36.
-
-E-book on Google Play:
-
-[https://goo.gl/oYvNJE](https://goo.gl/oYvNJE)
-
-E-book at Livraria Cultura:
-
-[https://goo.gl/4tU5aW](https://goo.gl/4tU5aW)
+The book is also available as an e-book at the link below for R$ 36.
 
 E-book on Amazon:
 
-[https://goo.gl/TXENWm](https://goo.gl/TXENWm)
+[https://www.amazon.com.br/dp/B076KZGC58](https://www.amazon.com.br/dp/B076KZGC58)

@@ -108,7 +108,7 @@ sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
 kubectl version --client
 ```
 
-Configure o autocomplete do [kubectl](https://github.com/badtuxx/DescomplicandoKubernetes/blob/master/day-1/DescomplicandoKubernetes-Day1.md#kubectl-alias-e-autocomplete) conforme as instruções nessa doc do [badtuxx/Descomplicando o Kubernetes](https://github.com/badtuxx/DescomplicandoKubernetes/).
+Configure o autocomplete do [kubectl](https://github.com/badtuxx/DescomplicandoKubernetes/blob/main/pt/day-1/README.md#auto-complete) conforme as instruções nessa doc do [badtuxx/Descomplicando o Kubernetes](https://github.com/badtuxx/DescomplicandoKubernetes/).
 
 Obtenha as credenciais de acesso ao cluster com o seguinte comando:
 

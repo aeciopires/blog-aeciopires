@@ -39,5 +39,4 @@ Neste post quero compartilhar os links de estudo que estou lendo ou pretendo ler
 **Livro em inglês:**
 
 - [https://www.digitalocean.com/community/tutorials/digitalocean-ebook-how-to-code-in-python](https://www.digitalocean.com/community/tutorials/digitalocean-ebook-how-to-code-in-python) (**este é grátis**)
-- [https://books.goalkicker.com/PythonBook](https://books.goalkicker.com/PythonBook) (**este é grátis**)
 - [https://www.oreilly.com/search/?q=python&rows=50](https://www.oreilly.com/search/?q=python&rows=50)

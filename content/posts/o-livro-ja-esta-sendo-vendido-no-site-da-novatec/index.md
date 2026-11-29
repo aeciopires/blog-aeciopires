@@ -10,4 +10,4 @@ description: "Bom dia, pessoal! Há poucas horas, o livro começou a ser vendido
 wp_id: 610
 ---
 
-Bom dia, pessoal! Há poucas horas, o livro começou a ser vendido na [Novatec](http://www.novatec.com.br/livros/zabbix/) com 25% de desconto até o dia 28/02/2015. Acesse o link abaixo para saber como comprar o livro com o desconto. [http://zabbixone.com/?p=151](http://zabbixone.com/?p=151) Boa leitura!
+Bom dia, pessoal! Há poucas horas, o livro começou a ser vendido na [Novatec](https://web.archive.org/web/20260712153711/https://www.novatec.com.br/livros/zabbix/) (cópia arquivada) com 25% de desconto até o dia 28/02/2015. Acesse o link abaixo para saber como comprar o livro com o desconto. [http://zabbixone.com/?p=151](http://zabbixone.com/?p=151) Boa leitura!

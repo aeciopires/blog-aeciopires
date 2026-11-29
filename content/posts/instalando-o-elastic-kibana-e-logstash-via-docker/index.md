@@ -2,13 +2,17 @@
 title: "Instalando o Elastic, Kibana e LogStash via Docker"
 slug: "instalando-o-elastic-kibana-e-logstash-via-docker"
 date: 2018-07-10T17:30:43-03:00
-lastmod: 2026-11-20T12:00:00-03:00
+lastmod: 2026-11-29T10:30:38-03:00
 draft: false
 categories: ["docker"]
 tags: ["docker", "elasticsearch", "kibana", "logstash"]
 description: "Nesta página do Elastic (também conhecido como ElasticSearch) tem várias informações acerca da instalação do stack ELK (Elastic, LogStash e Kibana)."
 wp_id: 1708
 ---
+
+{{< alert icon="circle-info" >}}
+**Atualizado em 29/11/2026:** Elasticsearch, Kibana e Logstash 9.5.7 (versão de correções). Testado com os comandos do post: redefinição da senha, token de inscrição, código de verificação e inscrição do Kibana, consulta com o certificado da CA, monitoramento do Logstash e stop/start.
+{{< /alert >}}
 
 {{< alert icon="circle-info" >}}
 **Atualizado em 20/11/2026:** testado com a versão 9.5.6 do Elasticsearch, Kibana e Logstash: redefinição da senha, token de inscrição e código de verificação do Kibana, e consulta com o certificado da CA. Correções: a variável de monitoramento do Logstash agora usa o nome que a imagem reconhece (`XPACK_MONITORING_ELASTICSEARCH_HOSTS`; com pontos no nome ela era ignorada), e o `curl` de teste usa `localhost`, o nome que o certificado gerado aceita.
@@ -43,7 +47,7 @@ sudo sysctl -w vm.max_map_count=262144;
 ```bash
 docker network create elastic;
 
-export VERSAO=9.5.6;
+export VERSAO=9.5.7;
 
 docker run -d --name elastic \
  -p 9200:9200 -p 9300:9300 \

@@ -7,7 +7,7 @@ draft: false
 categories: ["cluster", "devops", "kubernetes", "tutoriais"]
 tags: ["containers", "docker", "k0s", "kubernetes", "linux"]
 description: "k0s is a Kubernetes distribution with all the features it needs to work in a single, small binary written in Go, which provides…"
-sourceHash: "3894ab68c2598cd2"
+sourceHash: "247db0574f746c3a"
 ---
 
 {{< alert icon="circle-info" >}}
@@ -108,7 +108,7 @@ sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
 kubectl version --client
 ```
 
-Set up [kubectl](https://github.com/badtuxx/DescomplicandoKubernetes/blob/master/day-1/DescomplicandoKubernetes-Day1.md#kubectl-alias-e-autocomplete) autocompletion following the instructions in this doc from [badtuxx/Descomplicando o Kubernetes](https://github.com/badtuxx/DescomplicandoKubernetes/) (in Portuguese).
+Set up [kubectl](https://github.com/badtuxx/DescomplicandoKubernetes/blob/main/pt/day-1/README.md#auto-complete) autocompletion following the instructions in this doc from [badtuxx/Descomplicando o Kubernetes](https://github.com/badtuxx/DescomplicandoKubernetes/) (in Portuguese).
 
 Get the cluster access credentials with the following command:
 

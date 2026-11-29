@@ -11,4 +11,4 @@ wp_id: 613
 
 Oi, pessoal!
 
-Há poucos minutos foi publicada uma entrevista comigo, [Adail](http://spinola.net.br/blog/) e [André](http://andredeo.blogspot.com.br/) no blog da Novatec. Confiram: [http://novatec.com.br/blog/entrevista-com-os-autores-livro-de-zabbix/](http://novatec.com.br/blog/entrevista-com-os-autores-livro-de-zabbix/)
+Há poucos minutos foi publicada uma entrevista comigo, [Adail](http://spinola.net.br/blog/) e [André](http://andredeo.blogspot.com.br/) no blog da Novatec. Confiram: [https://web.archive.org/web/20160709140018/http://novatec.com.br/blog/entrevista-com-os-autores-livro-de-zabbix/](https://web.archive.org/web/20160709140018/http://novatec.com.br/blog/entrevista-com-os-autores-livro-de-zabbix/) (cópia arquivada)

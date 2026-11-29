@@ -39,12 +39,15 @@ tags:                       # tags permitidas (slug: descrição curta)
   kubernetes: Kubernetes e ecossistema
   langchain: LangChain
   linux: GNU/Linux
+  llm: Modelos de linguagem (LLMs) e agentes
   logstash: Logstash
   maven: Apache Maven
+  mcp: Model Context Protocol (MCP)
   mikrotik: MikroTik
   mysql: MySQL
   nexus: Sonatype Nexus
   observability: Observabilidade e monitoramento
+  ollama: Ollama (modelos de IA locais)
   portainer: Portainer
   prometheus: Prometheus
   puppet: Puppet

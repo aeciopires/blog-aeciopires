@@ -7,7 +7,7 @@ draft: false
 categories: ["zabbix-2"]
 tags: ["zabbix"]
 description: "Good morning, everyone! A few hours ago, the book went on sale at Novatec with a 25% discount until February 28, 2015. Check the link below to learn…"
-sourceHash: "74ce1b21c1d00295"
+sourceHash: "a9e04eec7f58d1d6"
 ---
 
-Good morning, everyone! A few hours ago, the book went on sale at [Novatec](http://www.novatec.com.br/livros/zabbix/) with a 25% discount until February 28, 2015. Check the link below to learn how to buy the book with the discount. [http://zabbixone.com/?p=151](http://zabbixone.com/?p=151) Happy reading!
+Good morning, everyone! A few hours ago, the book went on sale at [Novatec](https://web.archive.org/web/20260712153711/https://www.novatec.com.br/livros/zabbix/) (archived copy) with a 25% discount until February 28, 2015. Check the link below to learn how to buy the book with the discount. [http://zabbixone.com/?p=151](http://zabbixone.com/?p=151) Happy reading!

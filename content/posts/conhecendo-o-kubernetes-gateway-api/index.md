@@ -35,7 +35,7 @@ O objeto _**Ingress**_ utiliza regras para o roteamento do tráfego [HTTP](https
 
 > _Obrigado a [Ricardo Katz](https://www.linkedin.com/in/katzricardo/) e demais contribuidores de código do ingress-nginx_ e também no Gateway API.
 
-A figura abaixo foi extraída desse [artigo do blog da AWS](https://aws.amazon.com/blogs/containers/exposing-kubernetes-applications-part-3-nginx-ingress-controller/). Ela descreve em linhas gerais o fluxo de uma _request_ vinda de um cliente (que pode ser uma pessoa ou uma aplicação) até chegar no [Pod](https://kubernetes-io.translate.goog/docs/concepts/workloads/pods) da aplicação destino implantada no Kubernetes.
+A figura abaixo foi extraída desse [artigo do blog da AWS](https://aws.amazon.com/blogs/containers/exposing-kubernetes-applications-part-3-nginx-ingress-controller/). Ela descreve em linhas gerais o fluxo de uma _request_ vinda de um cliente (que pode ser uma pessoa ou uma aplicação) até chegar no [Pod](https://kubernetes.io/pt-br/docs/concepts/workloads/pods/) da aplicação destino implantada no Kubernetes.
 
 {{< figure src="/wp-content/uploads/2025/11/image.png" alt="image" >}}
 
@@ -169,7 +169,6 @@ Nos próximos posts serão abordadas a instalação e exemplos de configuração
 - [https://aws.amazon.com/blogs/containers/kubernetes-gateway-api-in-action/](https://aws.amazon.com/blogs/containers/kubernetes-gateway-api-in-action/)
 - [https://blog.4linux.com.br/kubernetes-gateway-api-um-adeus-e-obrigado-ao-ingress-controller/](https://blog.4linux.com.br/kubernetes-gateway-api-um-adeus-e-obrigado-ao-ingress-controller/)
 - [https://medium.com/@nonickedgr/understanding-kubernetes-gateway-api-0165fe22df66](https://medium.com/@nonickedgr/understanding-kubernetes-gateway-api-0165fe22df66)
-- [https://medium.com/@tolghn/from-nginx-ingress-to-alb-gateway-api-on-amazon-eks-11a0e4128f66](https://medium.com/@tolghn/from-nginx-ingress-to-alb-gateway-api-on-amazon-eks-11a0e4128f66)
 - [https://medium.com/@suleyman.kutukoglu/how-to-migrate-from-ingress-nginx-to-gateway-api-step-by-step-guide-79fec518afbf?sk=3b9ae872f9fc83a71df9a0dad4045a58](https://medium.com/@suleyman.kutukoglu/how-to-migrate-from-ingress-nginx-to-gateway-api-step-by-step-guide-79fec518afbf?sk=3b9ae872f9fc83a71df9a0dad4045a58)
 - [https://www.cncf.io/blog/2025/05/02/understanding-kubernetes-gateway-api-a-modern-approach-to-traffic-management/](https://www.cncf.io/blog/2025/05/02/understanding-kubernetes-gateway-api-a-modern-approach-to-traffic-management/)
 - [https://ngrok.com/blog/introduction-kubernetes-gateway-api/](https://ngrok.com/blog/introduction-kubernetes-gateway-api/)

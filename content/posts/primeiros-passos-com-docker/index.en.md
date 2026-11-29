@@ -7,7 +7,7 @@ draft: false
 categories: ["docker"]
 tags: ["docker", "kubernetes", "helm", "istio", "swarm"]
 description: "I'm starting to take my first steps with Docker, Kubernetes, Helm, and Istio."
-sourceHash: "9a99356c6ede8e7f"
+sourceHash: "0a10c598d1c67db4"
 ---
 
 {{< alert icon="circle-info" >}}
@@ -97,7 +97,6 @@ I want to share the links I've studied so far, which serve as a compass for anyo
 - [https://docs.google.com/presentation/d/1GEJLhFaks7MDZLV1TvN2tHqHgesZVP3gQ9wDSMUeADo/mobilepresent#slide=id.g714406e38db71814\_1](https://docs.google.com/presentation/d/1GEJLhFaks7MDZLV1TvN2tHqHgesZVP3gQ9wDSMUeADo/mobilepresent#slide=id.g714406e38db71814_1)
 - [https://www.profissionaisti.com.br/2018/07/o-que-e-o-kubernetes-e-sua-importancia/](https://web.archive.org/web/20191112180738/https://www.profissionaisti.com.br/2018/07/o-que-e-o-kubernetes-e-sua-importancia/) (archived copy)
 - [https://blog.marcelocavalcante.net/conhecendo-o-kubernetes-clusters-de-containers/](https://web.archive.org/web/20240618204835/https://blog.marcelocavalcante.net/conhecendo-o-kubernetes-clusters-de-containers/) (archived copy)
-- [https://www.magalix.com/blog/kubernetes-101-concepts-and-why-it-matters](https://www.magalix.com/blog/kubernetes-101-concepts-and-why-it-matters)
 - [http://fabriciosanchez.azurewebsites.net/3/kubernetes-visao-geral/](https://web.archive.org/web/20220926100326/http://fabriciosanchez.azurewebsites.net/3/kubernetes-visao-geral/) (archived copy)
 - [https://imasters.com.br/desenvolvimento/tudo-o-que-voce-precisa-saber-sobre-kubernetes-parte-01](https://imasters.com.br/desenvolvimento/tudo-o-que-voce-precisa-saber-sobre-kubernetes-parte-01)
 - [https://imasters.com.br/desenvolvimento/tudo-o-que-voce-precisa-saber-sobre-o-kubernetes-parte-02](https://imasters.com.br/desenvolvimento/tudo-o-que-voce-precisa-saber-sobre-o-kubernetes-parte-02)
@@ -137,7 +136,6 @@ I want to share the links I've studied so far, which serve as a compass for anyo
 - [https://www.padok.fr/en/blog/kubernetes-secrets](https://www.padok.fr/en/blog/kubernetes-secrets)
 - [https://medium.com/better-programming/awesome-kubernetes-command-line-hacks-8bd3604e394f](https://medium.com/better-programming/awesome-kubernetes-command-line-hacks-8bd3604e394f)
 - [https://medium.com/trendyol-tech/configure-rbac-in-kubernetes-like-a-boss-665e2a8665dd](https://medium.com/trendyol-tech/configure-rbac-in-kubernetes-like-a-boss-665e2a8665dd)
-- [https://medium.com/dev-genius/understanding-yaml-files-in-kubernetes-f0121b40abbc](https://medium.com/dev-genius/understanding-yaml-files-in-kubernetes-f0121b40abbc)
 - [https://medium.com/swlh/deploying-kubernetes-deciding-the-size-of-your-nodes-a115e770e09](https://medium.com/swlh/deploying-kubernetes-deciding-the-size-of-your-nodes-a115e770e09)
 - [https://medium.com/better-programming/tips-for-rightsizing-your-kubernetes-cluster-e0a8f1093d8d](https://medium.com/better-programming/tips-for-rightsizing-your-kubernetes-cluster-e0a8f1093d8d)
 - [https://medium.com/better-programming/how-to-expose-your-services-with-kubernetes-ingress-7f34eb6c9b5a](https://medium.com/better-programming/how-to-expose-your-services-with-kubernetes-ingress-7f34eb6c9b5a)
@@ -180,7 +178,6 @@ I want to share the links I've studied so far, which serve as a compass for anyo
 - [https://architecturecoding.com/series/kubernetes-series.html](https://web.archive.org/web/20200405125337/http://architecturecoding.com:80/series/kubernetes-series.html) (archived copy)
 - [https://linuxacademy.com/site-content/uploads/2019/04/Kubernetes-Cheat-Sheet\_07182019.pdf](https://web.archive.org/web/20201120231057/https://linuxacademy.com/site-content/uploads/2019/04/Kubernetes-Cheat-Sheet_07182019.pdf) (archived copy)
 - [https://developer.sh/posts/kubernetes-client-tools-overview](https://web.archive.org/web/20200926022958/https://developer.sh/posts/kubernetes-client-tools-overview/) (archived copy)
-- [https://medium.com/dev-genius/kubernetes-imperative-commands-every-engineer-should-learn-3b5d8217fa29](https://medium.com/dev-genius/kubernetes-imperative-commands-every-engineer-should-learn-3b5d8217fa29)
 - [https://medium.com/uptime-99/kubernetes-202-making-it-fully-operational-7416e4bb15ab](https://medium.com/uptime-99/kubernetes-202-making-it-fully-operational-7416e4bb15ab)
 - [https://medium.com/swlh/kubernetes-in-a-nutshell-tutorial-for-beginners-caa442dfd6c0](https://medium.com/swlh/kubernetes-in-a-nutshell-tutorial-for-beginners-caa442dfd6c0)
 - [https://learnk8s.io/kubernetes-rollbacks](https://learnk8s.io/kubernetes-rollbacks)
@@ -211,7 +208,6 @@ I want to share the links I've studied so far, which serve as a compass for anyo
 - [https://www.baeldung.com/kubernetes-helm](https://www.baeldung.com/kubernetes-helm)
 - [https://www.ibm.com/cloud/architecture/content/course/helm-fundamentals/helm-def](https://www.ibm.com/cloud/architecture/content/course/helm-fundamentals/helm-def)
 - [https://gist.github.com/tuannvm/4e1bcc993f683ee275ed36e67c30ac49](https://gist.github.com/tuannvm/4e1bcc993f683ee275ed36e67c30ac49)
-- [Digital Ocean - Fernando Pimenta - Tutorials in Brazilian Portuguese](https://www.linkedin.com/pulse/digitalocean-tutoriais-em-portugu%C3%AAs-fernando-pimenta/)
 - [https://www.spinnaker.io/guides/user/kubernetes-v2/deploy-helm/](https://web.archive.org/web/20210514064801/https://spinnaker.io/guides/user/kubernetes-v2/deploy-helm/) (archived copy)
 - [https://medium.com/swlh/helm-chart-development-guide-bbc525d3b448](https://medium.com/swlh/helm-chart-development-guide-bbc525d3b448)
 - [https://medium.com/analytics-vidhya/multi-namespace-helm-deploy-in-kubernetes-26d1baf1ca5c](https://medium.com/analytics-vidhya/multi-namespace-helm-deploy-in-kubernetes-26d1baf1ca5c)

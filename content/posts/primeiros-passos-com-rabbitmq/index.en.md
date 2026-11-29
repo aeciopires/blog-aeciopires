@@ -7,7 +7,7 @@ draft: false
 categories: ["devops", "tutoriais"]
 tags: ["docker", "elasticsearch", "rabbitmq"]
 description: "I am taking my first steps with RabbitMQ and want to share the links I have studied so far, which serve as a compass for anyone who wants…"
-sourceHash: "f2ae117b1659b7c5"
+sourceHash: "24497d08cbe52921"
 ---
 
 {{< alert icon="circle-info" >}}
@@ -51,7 +51,6 @@ I am taking my first steps with [**RabbitMQ**](https://www.rabbitmq.com/) and wa
 - [http://jakege.blogspot.com/2014/04/centralized-logging-system-based-on.html](http://jakege.blogspot.com/2014/04/centralized-logging-system-based-on.html)
 - [https://www.elastic.co/guide/en/logstash/current/plugins-inputs-rabbitmq.html](https://www.elastic.co/guide/en/logstash/current/plugins-inputs-rabbitmq.html)
 - [https://stackoverflow.com/questions/39620509/sending-rabbitmq-events-to-logstash-and-elastic](https://stackoverflow.com/questions/39620509/sending-rabbitmq-events-to-logstash-and-elastic)
-- [https://medium.com/@anderskmadsen/elk-and-rabbitmq-in-docker-44c6fd501015](https://medium.com/@anderskmadsen/elk-and-rabbitmq-in-docker-44c6fd501015)
 - [http://blog.lusis.org/blog/2012/01/31/load-balancing-logstash-with-amqp/](http://blog.lusis.org/blog/2012/01/31/load-balancing-logstash-with-amqp/)
 - [https://www.youtube.com/watch?v=pnNNLuqWHKk](https://www.youtube.com/watch?v=pnNNLuqWHKk)
 - [http://gago.io/blog/docker-de-z-15-rabbitmq-logstash-elsticseach-e-kibana-com-docker-compose/](http://gago.io/blog/docker-de-z-15-rabbitmq-logstash-elsticseach-e-kibana-com-docker-compose/)

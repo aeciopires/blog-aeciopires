@@ -7,7 +7,7 @@ draft: false
 categories: ["jenkins", "tutoriais"]
 tags: ["ci-cd", "jenkins"]
 description: "Links I studied while taking my first steps with Jenkins: blogs, themes, books, and videos."
-sourceHash: "ad8e6ab97f0cd2ac"
+sourceHash: "f60d906810b91a75"
 ---
 
 {{< figure src="jenkins-logo.svg" alt="Jenkins logo" caption="Logo of the [Jenkins project](https://www.jenkins.io/), licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)." >}}
@@ -17,7 +17,7 @@ Hi! I'm taking my first steps with **[Jenkins](https://www.jenkins.io/)** and I 
 **Blogs:**
 
 - [https://jenkins.io/doc/book/getting-started/](https://jenkins.io/doc/book/getting-started/)
-- [https://jenkins.io/user-handbook.pdf](https://jenkins.io/user-handbook.pdf)
+- [https://www.jenkins.io/doc/book/](https://www.jenkins.io/doc/book/)
 - [https://www.tutorialspoint.com/jenkins/index.htm](https://www.tutorialspoint.com/jenkins/index.htm)
 - [https://www.tutorialspoint.com/jenkins/jenkins\_tutorial.pdf](https://www.tutorialspoint.com/jenkins/jenkins_tutorial.pdf)
 - [http://www.devopsschool.com/tutorial/jenkins/](http://www.devopsschool.com/tutorial/jenkins/)
@@ -28,7 +28,7 @@ Hi! I'm taking my first steps with **[Jenkins](https://www.jenkins.io/)** and I 
 
 **Books:**
 
-- [https://novatec.com.br/livros/jenkins](https://novatec.com.br/livros/jenkins)
+- [https://web.archive.org/web/20260607235341/https://novatec.com.br/livros/jenkins/](https://web.archive.org/web/20260607235341/https://novatec.com.br/livros/jenkins/) (archived copy)
 - [https://www.packtpub.com/mapt/book/networking\_and\_servers/9781787125230](https://www.packtpub.com/mapt/book/networking_and_servers/9781787125230)
 - [https://www.packtpub.com/virtualization-and-cloud/learning-continuous-integration-jenkins-second-edition](https://www.packtpub.com/virtualization-and-cloud/learning-continuous-integration-jenkins-second-edition)
 - [https://www.packtpub.com/networking-and-servers/jenkins-2x-continuous-integration-cookbook-third-edition](https://www.packtpub.com/networking-and-servers/jenkins-2x-continuous-integration-cookbook-third-edition)

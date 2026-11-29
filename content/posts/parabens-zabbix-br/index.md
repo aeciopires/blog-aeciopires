@@ -12,6 +12,4 @@ wp_id: 1683
 
 Hoje a comunidade Zabbix-BR está em festa!
 
-http://zabbixbrasil.org/?p=2300
-
 Parabéns a todos que contribuem para esse crescimento.

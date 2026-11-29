@@ -18,16 +18,8 @@ O livro impresso custa R$ 45, mas se usarem o código de desconto PUPPET, até o
 
 [https://novatec.com.br/livros/puppet/](https://novatec.com.br/livros/puppet/)
 
-O livro também está disponível em e-book nos links abaixo pelo preço de R$ 36.
-
-E-book no Google Play:
-
-[https://goo.gl/oYvNJE](https://goo.gl/oYvNJE)
-
-E-book na Livraria Cultura:
-
-[https://goo.gl/4tU5aW](https://goo.gl/4tU5aW)
+O livro também está disponível em e-book no link abaixo pelo preço de R$ 36.
 
 E-book na Amazon:
 
-[https://goo.gl/TXENWm](https://goo.gl/TXENWm)
+[https://www.amazon.com.br/dp/B076KZGC58](https://www.amazon.com.br/dp/B076KZGC58)

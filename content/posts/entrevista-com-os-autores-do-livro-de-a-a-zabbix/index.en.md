@@ -6,9 +6,9 @@ lastmod: 2018-09-17T10:27:28-03:00
 draft: false
 description: "A few minutes ago, an interview with me, Adail, and André was published on the Novatec blog. Check it out:…"
 tags: ["zabbix"]
-sourceHash: "1141f2ea73dda8d7"
+sourceHash: "cc3f360a27e0d126"
 ---
 
 Hi, everyone!
 
-A few minutes ago, an interview with me, [Adail](http://spinola.net.br/blog/), and [André](http://andredeo.blogspot.com.br/) was published on the Novatec blog. Check it out (in Portuguese): [http://novatec.com.br/blog/entrevista-com-os-autores-livro-de-zabbix/](http://novatec.com.br/blog/entrevista-com-os-autores-livro-de-zabbix/)
+A few minutes ago, an interview with me, [Adail](http://spinola.net.br/blog/), and [André](http://andredeo.blogspot.com.br/) was published on the Novatec blog. Check it out (in Portuguese): [https://web.archive.org/web/20160709140018/http://novatec.com.br/blog/entrevista-com-os-autores-livro-de-zabbix/](https://web.archive.org/web/20160709140018/http://novatec.com.br/blog/entrevista-com-os-autores-livro-de-zabbix/) (archived copy)
