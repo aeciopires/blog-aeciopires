@@ -9,4 +9,4 @@ description: "Vídeo da mensagem Edificando Relacionamentos Acima da Média, par
 wp_id: 513
 ---
 
-{{< youtubeLite id="yo--e1qEP6Y" >}}
+{{< youtubeLite id="yo--e1qEP6Y" label="Assistir ao vídeo: Cidade Viva - Edificando Relacionamentos Acima da Média - Parte II" >}}

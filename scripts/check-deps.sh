@@ -72,7 +72,7 @@ HV="$($HUGO version 2>/dev/null || true)"
 if [ -z "$HV" ]; then
   falta "hugo (make install-deps)"
 else
-  case "$HV" in *+extended*) ok "hugo extended" ;; *) falta "hugo não é extended" ;; esac
+  # Desde a 0.170.0 o Hugo tem uma edição só (a extended deixou de existir).
   HNUM="$(printf '%s' "$HV" | sed -E 's/^hugo v([0-9.]+).*/\1/')"
   if [ -f themes/blowfish/config.toml ]; then
     MIN="$(awk -F'"' '/^\[module.hugoVersion\]/{f=1} f && /^min/{print $2; exit}' themes/blowfish/config.toml)"

@@ -2,7 +2,7 @@
 
 Código-fonte do [blog.aeciopires.com](https://blog.aeciopires.com): compartilhando conhecimento sobre DevOps, SRE, Platform Engineering e Cloud.
 
-- **Gerador:** [Hugo](https://gohugo.io/) *extended* + tema [Blowfish](https://blowfish.page/) (git submodule em `themes/blowfish`, tag fixada).
+- **Gerador:** [Hugo](https://gohugo.io/) (edição única desde a 0.170.0; a *extended* deixou de existir) + tema [Blowfish](https://blowfish.page/) (git submodule em `themes/blowfish`, tag fixada).
 - **Hospedagem:** GitHub Pages, publicado pelo GitHub Actions a cada push em `main`.
 - **Borda:** Cloudflare (DNS, proxy, cache, segurança e Web Analytics).
 - **Comentários:** [giscus](https://giscus.app) (GitHub Discussions deste repositório); os do blog antigo ficam somente leitura.

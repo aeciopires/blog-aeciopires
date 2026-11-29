@@ -62,6 +62,8 @@
 - Shortcodes permitidos: do Blowfish `alert`, `button`, `figure`, `github`, `mermaid`, `tabs`, `youtubeLite`;
   próprios `jotform`, `blog-chamada`, `blog-stats`, `tecnologias`, `nuvem-tags`, `licenca-blowfish`, `removido` (arquivo/mídia que sumiu da origem: só nome + tooltip).
   Logo pequeno num post: `figure` com `figureClass="logo-post" nozoom=true` (não usar imagem Markdown, que ocupa a largura toda).
+  Vídeo: `youtubeLite` sempre com `label="Assistir ao vídeo: <título>"` (nome acessível do botão; sem ele, "Play" em inglês),
+  traduzido no `index.en.md` (`label="Watch the video: <title>"`).
 - Links: externos abrem sozinhos em nova aba (Blowfish, `externalLinkForceNewTab`); internos sempre relativos (`/slug/`)
   ou `{{< ref >}}`, nunca `https://blog.aeciopires.com/...`. Não escrever `target` à mão.
 - Textos de layouts/shortcodes próprios: sempre `i18n "blog.…"`, com a chave em `i18n/pt-BR.yaml` E `i18n/en.yaml`
@@ -159,7 +161,7 @@
   no `<head>` com `async`/`defer`; todo botão/link precisa de nome acessível (texto visível contido no `aria-label`).
   Versões do Lighthouse: `scripts/lighthouse.sh` e `docker/lighthouse/Dockerfile` (o `make check-updates` avisa).
   Mudança de layout/conteúdo: comparar pt-BR e en com `make lighthouse-local` antes do commit (notas não podem cair).
-- Acessibilidade: o Blowfish v3.10.0 não traduz as chaves `nav.*` para pt-BR (nome do botão do menu do celular e das
+- Acessibilidade: o Blowfish (até a v3.11.0) não traduz as chaves `nav.*` para pt-BR (nome do botão do menu do celular e das
   áreas de navegação); ficam em `i18n/pt-BR.yaml`. Conferir chaves novas sem tradução a cada atualização do tema.
 - Corrigir avisos de `hugo --logLevel info`; não usar funções deprecated (ex.: `hugo.Data`, não `site.Data`).
 - `make build`/`lighthouse-local` rodam `mise exec -- env HUGO_ENVIRONMENT=production hugo` (o `[env]` do mise venceria).

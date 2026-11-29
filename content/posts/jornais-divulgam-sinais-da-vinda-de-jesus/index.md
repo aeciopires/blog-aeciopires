@@ -8,4 +8,4 @@ tags: ["fe"]
 wp_id: 583
 ---
 
-{{< youtubeLite id="CamETJ8C6z0" >}}
+{{< youtubeLite id="CamETJ8C6z0" label="Assistir ao vídeo: Jornais divulgam sinais da Vinda de Jesus" >}}

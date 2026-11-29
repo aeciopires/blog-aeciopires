@@ -10,4 +10,4 @@ description: "Depoimento em vídeo de Hernandes sobre os 10 anos da Comunidade Z
 wp_id: 1693
 ---
 
-{{< youtubeLite id="goV_9rPVnUo" >}}
+{{< youtubeLite id="goV_9rPVnUo" label="Assistir ao vídeo: Comunidade Zabbix Brasil 10 Anos - Depoimento Hernandes" >}}

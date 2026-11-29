@@ -7,7 +7,7 @@ draft: false
 categories: ["zabbix-2"]
 tags: ["zabbix"]
 description: "Hernandes' video testimonial about the 10 years of the Zabbix Brasil Community."
-sourceHash: "eaf3116e4a55d73b"
+sourceHash: "17bc81b8a792977d"
 ---
 
-{{< youtubeLite id="goV_9rPVnUo" >}}
+{{< youtubeLite id="goV_9rPVnUo" label="Watch the video: Zabbix Brasil Community 10 Years - Hernandes' testimonial" >}}
