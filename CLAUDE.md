@@ -16,8 +16,8 @@
 - Rodar: `make serve` (com rascunhos) | `make serve-prod` (como o leitor vê) | `make serve-docker`
 - "Mais/Menos lidos" localmente: `make visualizacoes` antes do serve (com `CLOUDFLARE_ANALYTICS_TOKEN` e
   `CLOUDFLARE_ACCOUNT_ID` exportados); sem `data/visualizacoes.json` esses botões não aparecem
-- Validar (obrigatório antes de commit): `make lint-md validate` (inclui `check-secrets`, `check-i18n`, `check-correcoes`
-  e `check-home`)
+- Validar (obrigatório antes de commit): `make lint-md validate` (inclui `check-secrets`, `check-i18n`, `check-correcoes`,
+  `check-avisos`, `check-ambiente` e `check-home`)
 - Inglês: `make i18n-status`, `make i18n-diff SLUG=`, `make i18n-sync-fm SLUG=`, `make i18n-ok SLUG= [FORCAR=1]`,
   `make prosa-en SLUG=`, `make check-i18n`, `make check-correcoes`, `make test-idioma [URL=https://blog.aeciopires.com]` (redirecionamento por idioma, Docker; com URL, no site publicado)
 - Repositórios públicos do GitHub (cartão da home): `make github-repos` (o pre-commit já roda; `GITHUB_REPOS_SKIP=1` pula)
@@ -60,7 +60,8 @@
 - Mídias antigas em `static/wp-content/uploads/` — não mover nem renomear.
 - `markup.goldmark.renderer.unsafe = false`: HTML cru no Markdown é omitido. Use shortcodes.
 - Shortcodes permitidos: do Blowfish `alert`, `button`, `figure`, `github`, `mermaid`, `tabs`, `youtubeLite`;
-  próprios `jotform`, `blog-chamada`, `blog-stats`, `tecnologias`, `nuvem-tags`, `licenca-blowfish`, `removido` (arquivo/mídia que sumiu da origem: só nome + tooltip).
+  próprios `jotform`, `blog-chamada`, `blog-stats`, `tecnologias`, `nuvem-tags`, `licenca-blowfish`, `removido` (arquivo/mídia que sumiu da origem: só nome + tooltip),
+  `ambiente-teste` (quadro "Ambiente dos testes" lido de `data/ambiente-teste.json`).
   Logo pequeno num post: `figure` com `figureClass="logo-post" nozoom=true` (não usar imagem Markdown, que ocupa a largura toda).
   Vídeo: `youtubeLite` sempre com `label="Assistir ao vídeo: <título>"` (nome acessível do botão; sem ele, "Play" em inglês),
   traduzido no `index.en.md` (`label="Watch the video: <title>"`).
@@ -76,9 +77,19 @@
   horizontal nem caixa saindo da borda), além de 768 e ≥ 1024 px.
 - Tags e categorias: só as de `data/taxonomia.yaml` (1–5 tags/post). Nunca criar tag sem `make new-tag`;
   trocar sinônimos com `make fix-tags`; `make check-tags` deve passar.
-- Atualizar post: `make aviso-atualizacao SLUG= RESUMO= RESUMO_EN=` (aviso `alert` "Atualizado em DD/MM/AAAA" e
-  "Updated on Month D, YYYY" + `lastmod` nos dois; entra acima dos avisos anteriores, que ficam);
-  preservar o sentido histórico do tutorial. Antes de entregar: `make verificar-texto SLUG=` e `make prosa SLUG=` (gramática).
+- Atualizar post: `make aviso-atualizacao SLUG= RESUMO=` — no início do post, um único `alert` SÓ com a data
+  ("**Atualizado em:** DD/MM/AAAA"; en "**Updated on:** Month D, YYYY") + `lastmod` nos dois; substitui os avisos
+  anteriores. Nada sobre o que mudou no post: o `RESUMO` vai para `reports/atualizacoes-posts-AAAA-MM-DD.md`.
+  `make check-avisos` (validate, pre-commit, CI) recusa aviso com descrição, repetido, fora do início ou com datas
+  diferentes entre pt-BR e en. Preservar o sentido histórico do tutorial.
+- Ambiente dos testes (posts com muitos comandos e versões, ex.: série de IA): data, máquina, versões e modelos ficam
+  SÓ em `data/ambiente-teste.json` (uma entrada por slug, vale para pt-BR e en) e aparecem no quadro
+  `{{< ambiente-teste >}}`, depois da introdução; o texto aponta para o quadro em vez de repetir. Versão que precisa
+  ficar por extenso num comando: uma vez só, numa variável (`LITELLM_VERSION="…"`) ou no `.env`; o padrão dela vai em
+  `verificar` no JSON, e `make check-ambiente` (validate, pre-commit, CI) barra versão diferente da do JSON.
+  Nova versão testada: `make ambiente-versao SLUG= SOFTWARE= VERSAO=` (troca no JSON e nos dois idiomas e grava a data dos testes).
+  Um assunto explicado num post da série (ex.: tamanho do contexto) não se repete nos outros: link com âncora
+  (`/slug/#secao`; no en, `/en/slug/#id-do-titulo-em-ingles`; o `check-i18n` não compara a âncora). Antes de entregar: `make verificar-texto SLUG=` e `make prosa SLUG=` (gramática).
 - Link morto: cópia do Internet Archive marcada "(cópia arquivada)" ou endereço oficial atual; sem cópia útil, remover.
 - Testes em Docker/kind: nunca mexer em containers/clusters/configuração do autor nem usar `sudo`; ao final, remover
   só o que o teste criou e perguntar sobre imagens que podem ser dele (detalhes na skill `revisar-conteudo`).
@@ -144,7 +155,8 @@
   O CSS de leitura no computador sobrescreve as classes `.max-w-prose` e `.lg:px-32` do tema, o dos blocos de código
   (quebra visual de linhas longas) sobrescreve `.chroma .line` e `.chroma > code`, o dos links em avisos usa
   `.article-content div.bg-primary-100 a` (contraste) e o dos links em citações sublinha `.article-content blockquote a`
-  (Lighthouse link-in-text-block): conferir a cada atualização.
+  (Lighthouse link-in-text-block) e o dos rótulos das setas do Mermaid força as cores de `.mermaid .edgeLabel`/`.labelBkg`
+  (contraste no tema "dark" do Mermaid): conferir a cada atualização.
   A busca é ajustada por `assets/js/busca.js` (envolve `window.Fuse` com opções extras e entrega ao `search.js` do
   tema resultados com escape, porque ele usa `innerHTML`; não copiar o `search.js` do tema).
   Links externos em nova aba dependem de `render-link.html` do tema (`article.externalLinkForceNewTab`).

@@ -11,11 +11,7 @@ wp_id: 1498
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 21/11/2026:** corrigido o texto do `openssl dhparam`: o comando gera parâmetros Diffie-Hellman, não um par de chaves.
-{{< /alert >}}
-
-{{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** testado com as imagens `ubuntu-8.0-latest` (Zabbix 8.0.0) e o MySQL 9.7 (o Zabbix 8.0 suporta MySQL 8.4 a 9.7): banco, SNMP traps, server, frontend com HTTP e HTTPS, agent e proxy. Corrigido o texto sobre a validade do certificado (o comando gera 10 anos, não 1000) e a permissão da chave privada passou para `644` (o frontend roda como usuário não-root e só precisa ler o arquivo).
+**Atualizado em:** 21/11/2026
 {{< /alert >}}
 
 Neste [repositório do GitHub](https://github.com/zabbix/zabbix-docker/) tem várias informações sobre o uso das imagens oficiais do [Zabbix](http://zabbix.com) no Docker.

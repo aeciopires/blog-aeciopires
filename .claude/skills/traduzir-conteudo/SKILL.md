@@ -60,21 +60,26 @@ paralelo); depois rode `make check-i18n` e `make validate` uma vez só (vários 
   (o Lighthouse derruba o SEO das páginas em inglês e o `make i18n-ok` recusa). Ex.: `described [here](url)` →
   `described in the [Prometheus overview](url)`; `[Go](https://go.dev/)` → `the [Go language](https://go.dev/)`.
 - **Âncoras na mesma página** (`#instalacao`): o id muda com o título traduzido; ajuste para o id do título
-  em inglês (minúsculas, hífens: `## Installing Docker` → `#installing-docker`).
+  em inglês (minúsculas, hífens: `## Installing Docker` → `#installing-docker`). Link para a seção de outro post
+  (`/slug/#tamanho-do-contexto`) vira `/en/slug/#context-size`, com o id do título traduzido daquele post (o
+  `check-i18n` compara só o caminho; confira o id no `index.en.md` de destino).
+- **Quadro `{{< ambiente-teste >}}`:** fica igual, sem parâmetros; os textos dele vêm do `i18n/en.yaml` e os dados
+  de `data/ambiente-teste.json`. Não repita no texto em inglês a máquina e as versões que estão no quadro.
 - ✔ **Shortcodes na mesma sequência** e com os mesmos parâmetros técnicos (`src`, `href`, `repo`, `id`,
   `icon`...). Traduza só textos: `caption`, `alt`, `title`, `label` e o conteúdo entre abertura e fechamento
   (`alert`, rótulos de `mermaid`, `tabs`). `{{< removido nome="..." >}}` fica igual (é um nome de arquivo).
 - ✔ **Imagens** com o mesmo arquivo; traduza o texto alternativo.
 - ✔ **Mesma estrutura de títulos** (quantidade de `#`, `##`, `###`...).
-- **Aviso de atualização:** `**Atualizado em 21/11/2026:** ...` vira `**Updated on November 21, 2026:** ...`.
-  Ao usar `make aviso-atualizacao`, passe também `RESUMO_EN="..."` (mesmo `lastmod` nos dois arquivos).
+- **Aviso de atualização:** só a data, no início: `**Atualizado em:** 21/11/2026` vira `**Updated on:** November 21, 2026`
+  (mesma data e mesmo `lastmod` nos dois arquivos; o `make aviso-atualizacao` já grava os dois). Nada de descrição
+  do que mudou no aviso: ela fica em `reports/atualizacoes-posts-AAAA-MM-DD.md` (`make check-avisos` recusa).
 - **Conteúdo que já é bilíngue no original** (o mesmo arquivo traz o texto em pt-BR e em inglês: seções
   "[English Version]"/"[Versão em Português]", blocos 🇺🇸/🇧🇷, "## English"/"## Português"): **não tem tradução**.
   Marque `bilingue: true` no front matter do `index.md` e não crie `index.en.md` (o `check-i18n` recusa). A página
   existe só na URL original (`/slug/`, sem `/en/`); links nas páginas em inglês e itens de menu em inglês apontam
   para ela sem `/en/` (`menus.en.toml`: `url = "/slug/"` no lugar de `pageRef`). Hoje: `sobre`, `helm-chart-zabbix-7-0-0`,
-  `helm-chart-zabbix-8-0-0`, `helm-chart-kubernetes-watchdog-pod-restart-delete`, `imagem-docker-para-troubleshooting`
-  e os dois resumos de incidente (GCP e AWS). Na versão em inglês, ela aparece na home, no total de posts e na busca
+  `helm-chart-zabbix-8-0-0`, `helm-chart-kubernetes-watchdog-pod-restart-delete` e `imagem-docker-para-troubleshooting`.
+  Na versão em inglês, ela aparece na home, no total de posts e na busca
   (com a URL original), mas não em `/en/posts/` nem nas páginas de tag/categoria em inglês.
 - **Sentido histórico** preservado como no original (anúncios, "na época, usei a versão X").
 - **Nada de conteúdo novo** que não esteja no pt-BR (nem cortes).
@@ -95,7 +100,8 @@ para o autor conferir antes do commit:
   versões/URLs que você não conferiu, links de vídeo/arquivo cujo destino certo só o autor sabe, cortes de
   conteúdo, slugs e URLs (imutáveis) e o sentido histórico de anúncios.
 - Correção de comando, versão ou fato técnico vira aviso no post:
-  `make aviso-atualizacao SLUG=<slug> RESUMO="..." RESUMO_EN="..."`. Gramática e digitação não precisam de aviso.
+  `make aviso-atualizacao SLUG=<slug> RESUMO="..."` (o post mostra só a data; o resumo vai para `reports/`).
+  Gramática e digitação não precisam de aviso.
 - **Registre** cada item em `reports/correcoes-conteudo-AAAA-MM-DD.md` (pasta ignorada pelo Git), um por linha:
 
   ```markdown

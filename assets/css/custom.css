@@ -501,6 +501,51 @@ html.dark .article-content div.bg-primary-100 a {
   color: rgb(var(--color-primary-200));
 }
 
+/* ---------- Rótulos das setas nos diagramas Mermaid ----------
+   No modo escuro, o tema "dark" do Mermaid (assets/js/mermaid.js do Blowfish) põe texto #ccc sobre #585858
+   (contraste 4.43; mínimo 4.5, Lighthouse color-contrast). O Mermaid grava esse CSS dentro do SVG com seletor
+   de id, por isso o !important. Cores do esquema (neutral-100 × neutral-800, contraste ~14) nos dois modos.
+   Revisar se o Blowfish ou o Mermaid mudarem as classes edgeLabel/labelBkg. */
+.mermaid .edgeLabel,
+.mermaid .edgeLabel p,
+.mermaid .edgeLabel span,
+.mermaid .labelBkg {
+  background-color: rgb(var(--color-neutral-100)) !important;
+  color: rgb(var(--color-neutral-800)) !important;
+}
+
+.mermaid .edgeLabel rect {
+  fill: rgb(var(--color-neutral-100)) !important;
+}
+
+html.dark .mermaid .edgeLabel,
+html.dark .mermaid .edgeLabel p,
+html.dark .mermaid .edgeLabel span,
+html.dark .mermaid .labelBkg {
+  background-color: rgb(var(--color-neutral-800)) !important;
+  color: rgb(var(--color-neutral-100)) !important;
+}
+
+html.dark .mermaid .edgeLabel rect {
+  fill: rgb(var(--color-neutral-800)) !important;
+}
+
+/* ---------- Quadro "Ambiente dos testes" (shortcode ambiente-teste) ----------
+   Usa as classes do alert do tema; aqui só o espaçamento do texto e da lista dentro dele. */
+.article-content .ambiente-teste p {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+
+.article-content .ambiente-teste ul {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.article-content .ambiente-teste code {
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Mídia/arquivo removido na origem (shortcode removido) ---------- */
 .midia-removida {
   color: var(--t9-texto-sec);

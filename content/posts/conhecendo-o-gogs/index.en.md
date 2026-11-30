@@ -7,11 +7,11 @@ draft: false
 categories: ["tutoriais"]
 tags: ["docker", "gogs"]
 description: "Gogs is open source software that provides a web interface for managing git repositories, similar to GitHub, GitLab and Bitbucket,…"
-sourceHash: "d7dc8663c4df8785"
+sourceHash: "0f684f062990398d"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** commands tested with `gogs/gogs:0.14` (0.14.4) and the `postgres` image without a pinned tag, which currently installs PostgreSQL 19: installation through the browser, login, repository creation and clone. No changes were needed.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 [Gogs](https://gogs.io/) is open source software that provides a web interface for managing git repositories, similar to [GitHub](http://github.com), [GitLab](http://gitlab.com) and [Bitbucket](http://www.bitbucket.org), but much simpler and lighter than those three. The impressive part is that a Gogs Docker container was using only 50 MB of RAM. That's great when you want to host git repositories without much complexity.

@@ -28,7 +28,8 @@ COMPOSE := $(shell docker compose version >/dev/null 2>&1 && echo "docker compos
 	check-tags fix-tags new-tag merge-tag rm-tag tags-report install-hooks normalize-tags optimize-images \
 	lint-md lint-md-fix validate validate-links actionlint shellcheck compare-urls validate-diagrams \
 	check-links-online audit-content check-updates update-theme skill-sync outdated migrate-install github-repos check-home lighthouse lighthouse-local test-idioma \
-	i18n-status check-i18n check-correcoes i18n-diff i18n-ok i18n-sync-fm prosa-en
+	i18n-status check-i18n check-correcoes i18n-diff i18n-ok i18n-sync-fm prosa-en \
+	aviso-atualizacao check-avisos check-ambiente ambiente-versao prosa verificar-texto
 
 help: ## Lista os alvos
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / { printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2 } /^## / { printf "\n%s\n", substr($$0, 4) }' $(MAKEFILE_LIST)
@@ -149,7 +150,7 @@ lint-md-fix: ## Corrige o que for seguro no Markdown e mostra o diff
 	-$(RUN) markdownlint-cli2 --fix $(MD_LINT)
 	git --no-pager diff --stat
 
-validate: check-secrets lint-md check-tags check-i18n check-correcoes build validate-links check-home actionlint shellcheck compare-urls ## O mesmo que a CI
+validate: check-secrets lint-md check-tags check-i18n check-correcoes check-avisos check-ambiente build validate-links check-home actionlint shellcheck compare-urls ## O mesmo que a CI
 	@echo "validate: OK"
 
 validate-links: ## Links internos e imagens (lychee offline sobre public/)
@@ -194,8 +195,17 @@ check-links-online: ## lychee online nos links externos (não bloqueante; report
 	-$(RUN) lychee --no-progress --format markdown --output reports/links.md 'content/**/*.md'
 	@echo "relatório: reports/links.md"
 
-aviso-atualizacao: ## Aviso "Atualizado em" + lastmod: SLUG=… RESUMO="o que mudou" [RESUMO_EN="what changed"]
-	@$(NODE) scripts/conteudo.mjs aviso "$(SLUG)" $(call q,$(RESUMO)) $(call q,$(RESUMO_EN))
+aviso-atualizacao: ## Aviso "Atualizado em: DATA" (só a data, pt-BR e en) + lastmod: SLUG=… RESUMO="o que mudou" (vai para reports/)
+	@$(NODE) scripts/conteudo.mjs aviso "$(SLUG)" $(call q,$(RESUMO))
+
+check-ambiente: ## Versões dos posts = data/ambiente-teste.json (quadro ambiente-teste; validate, pre-commit, CI)
+	@$(NODE) scripts/ambiente-teste.mjs check
+
+ambiente-versao: ## Troca uma versão no JSON e no post (pt-BR e en), depois de testar: SLUG=… SOFTWARE="…" VERSAO=…
+	@$(NODE) scripts/ambiente-teste.mjs versao "$(SLUG)" $(call q,$(SOFTWARE)) "$(VERSAO)"
+
+check-avisos: ## Aviso de atualização só com a data, um só, no início, mesma data no pt-BR e no en (validate, pre-commit, CI)
+	@$(NODE) scripts/conteudo.mjs check-avisos
 
 prosa: ## Texto corrido de posts (sem código), para revisão gramatical: SLUG="slug1 slug2"
 	@$(NODE) scripts/conteudo.mjs prosa $(SLUG)

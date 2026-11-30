@@ -7,11 +7,11 @@ draft: false
 categories: ["cluster", "devops", "docker", "git", "gitops", "kubernetes"]
 tags: ["argocd", "gitops", "helm", "sops", "kms"]
 description: "In another tutorial, I talked about the GitOps approach and using Argo CD to deploy applications to Kubernetes clusters… I recommend reading it to…"
-sourceHash: "961f06e975dddc14"
+sourceHash: "d7930d494f338f14"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** the *Multiple Sources* feature, announced here in version 2.6.0-rc1, is now part of the stable release of Argo CD (3.6.2). See the [official documentation](https://argo-cd.readthedocs.io/en/stable/user-guide/multiple_sources/). The text below was kept as a historical record.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 In another [tutorial](/en/usando-o-argo-cd-para-implementar-a-abordagem-gitops-nos-clusters-kubernetes/), I talked about the [GitOps](https://www.gitops.tech/) approach and using [Argo CD](https://argoproj.github.io/argo-cd/) to deploy applications to [Kubernetes](https://kubernetes.io/) clusters… I recommend reading it to understand a few concepts before moving on to the subject explained here.

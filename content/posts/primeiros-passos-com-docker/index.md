@@ -11,7 +11,7 @@ wp_id: 1010
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** links conferidos. Os que deixaram de funcionar foram trocados por cópias arquivadas no [Internet Archive](https://web.archive.org/) (marcadas como "cópia arquivada") ou pelo endereço atual. Foram removidos os cursos do Katacoda, serviço encerrado, e dois links sem cópia útil.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 {{< figure src="/wp-content/uploads/2016/05/thumbnail2253.png" alt="Logo do Docker" figureClass="logo-post" nozoom=true >}}

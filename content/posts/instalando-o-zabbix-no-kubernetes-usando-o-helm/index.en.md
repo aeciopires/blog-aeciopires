@@ -6,11 +6,11 @@ lastmod: 2026-11-20T12:00:00-03:00
 draft: false
 tags: ["zabbix", "helm", "kubernetes", "gitops"]
 description: "Update: there is a new post about this helm chart here: /en/helm-chart-zabbix-7-0-0/"
-sourceHash: "473c92624233496f"
+sourceHash: "40cf862475d2ba2f"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** there are more recent posts about this helm chart: [version 7.0.0](/helm-chart-zabbix-7-0-0/) and [version 8.0.0](/helm-chart-zabbix-8-0-0/). The `zabbix-community/zabbix` 8.0.1 chart was installed on a kind cluster (Kubernetes 1.37) with the default values, and the web interface responded. The installation tutorial is still on [Artifact Hub](https://artifacthub.io/packages/helm/zabbix-community/zabbix).
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 **Introduction**

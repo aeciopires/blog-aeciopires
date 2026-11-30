@@ -24,6 +24,7 @@
 //  - blocos de código: iguais, linha a linha, exceto linhas que são só comentário (#, //), que podem ser traduzidas;
 //  - código em linha (`...`), URLs externas, imagens, src de figuras e a sequência de shortcodes: iguais;
 //  - links internos: /slug/ no pt vira /en/slug/ no en (arquivos com extensão, como /wp-content/..., ficam iguais);
+//    a âncora (/slug/#secao) não é comparada, porque o id vem do título, que é traduzido;
 //  - títulos (#, ##...): mesma quantidade por nível;
 //  - sourceHash: hash do pt (título, descrição e corpo) quando a tradução foi feita/revisada. Mudou o pt,
 //    a tradução fica "desatualizada" e o commit é bloqueado até ser atualizada e carimbada de novo.
@@ -279,7 +280,8 @@ function verificarPar(pt) {
   };
   comparar("códigos em linha (`...`)", ea.codigoLinha, eb.codigoLinha);
   comparar("links externos", ea.urls, eb.urls);
-  comparar("links internos (/slug/ no pt = /en/slug/ no en)", ea.internos.map(internoEn), eb.internos);
+  const semAncora = (u) => u.replace(/#.*$/, "");
+  comparar("links internos (/slug/ no pt = /en/slug/ no en)", ea.internos.map(internoEn).map(semAncora), eb.internos.map(semAncora));
   comparar("imagens", ea.imagens, eb.imagens);
   comparar("src de shortcodes", ea.srcs, eb.srcs);
   comparar("refs ({{< ref >}})", ea.refs, eb.refs);

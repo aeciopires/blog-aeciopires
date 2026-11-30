@@ -11,7 +11,7 @@ wp_id: 3468
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** testado com o girus-cli 0.6.1 (a versão mais recente), inclusive pela interface web: `repo add`, `repo list`, `lab list`, `create cluster`, `create lab -f`, execução de todas as tarefas do laboratório `gateway-api-install` e remoção. O laboratório foi atualizado no [repositório](https://github.com/aeciopires/mylabs-for-girus-cli) para o NGINX Gateway Fabric 2.9.0 (Gateway API v1.7.0), ganhou validação automática em cada tarefa, e o índice do repositório passou a usar o formato que o `girus lab list` desta versão reconhece.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 Há alguns meses eu comecei a estudar e publiquei o [primeiro post da série sobre o Kubernetes Gateway API](/conhecendo-o-kubernetes-gateway-api/).

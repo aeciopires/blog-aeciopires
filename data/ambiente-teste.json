@@ -1,0 +1,142 @@
+{
+  "_leia": "Ambiente em que cada post foi testado (shortcode ambiente-teste). Uma entrada por slug, vale para pt-BR e en. 'verificar': padrões (regex, grupo 1 = versão) que, nos arquivos do post, devem ter a mesma versão daqui (make check-ambiente). Troque versões com make ambiente-versao, só depois de testar de novo.",
+  "primeiros-passos-com-ollama": {
+    "data": "2026-11-29",
+    "sistema": "Ubuntu 26.04",
+    "computador": "Dell G15",
+    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
+    "ram": "32 GB",
+    "modelos": [
+      "qwen3.5:4b"
+    ],
+    "software": [
+      {
+        "nome": "Ollama",
+        "versao": "0.40.19",
+        "verificar": [
+          "ollama version is ([0-9.]+)",
+          "OLLAMA_VERSION=([0-9.]+)"
+        ]
+      }
+    ]
+  },
+  "llms-e-harness-para-iniciantes": {
+    "data": "2026-11-29",
+    "sistema": "Ubuntu 26.04",
+    "computador": "Dell G15",
+    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
+    "ram": "32 GB",
+    "modelos": [
+      "qwen3.5:0.8b",
+      "qwen3.5:4b"
+    ],
+    "software": [
+      {
+        "nome": "Ollama",
+        "versao": "0.40.19",
+        "verificar": []
+      },
+      {
+        "nome": "promptfoo",
+        "versao": "0.126.0",
+        "verificar": [
+          "promptfoo@([0-9.]+)"
+        ]
+      },
+      {
+        "nome": "mcp-server-time",
+        "versao": "2026.11.27",
+        "verificar": [
+          "mcp-server-time==([0-9.]+)"
+        ]
+      },
+      {
+        "nome": "Spec Kit",
+        "versao": "1.4.5",
+        "verificar": []
+      },
+      {
+        "nome": "OpenSpec",
+        "versao": "2.2.0",
+        "verificar": [
+          "openspec@([0-9.]+)"
+        ]
+      }
+    ]
+  },
+  "primeiros-passos-com-opencode": {
+    "data": "2026-11-29",
+    "sistema": "Ubuntu 26.04",
+    "computador": "Dell G15",
+    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
+    "ram": "32 GB",
+    "modelos": [
+      "qwen3.5:4b"
+    ],
+    "software": [
+      {
+        "nome": "OpenCode",
+        "versao": "2.4.2",
+        "verificar": [
+          "OPENCODE_VERSION=\"([0-9.]+)\"",
+          "# opencode v([0-9.]+)",
+          "OpenCode ([0-9]+\\.[0-9]+\\.[0-9]+)"
+        ]
+      },
+      {
+        "nome": "Ollama",
+        "versao": "0.40.19",
+        "verificar": []
+      },
+      {
+        "nome": "mcp-server-time",
+        "versao": "2026.11.27",
+        "verificar": [
+          "mcp-server-time==([0-9.]+)"
+        ]
+      }
+    ]
+  },
+  "primeiros-passos-com-litellm": {
+    "data": "2026-11-29",
+    "sistema": "Ubuntu 26.04",
+    "computador": "Dell G15",
+    "gpu": "NVIDIA GeForce RTX 3050 (6 GB)",
+    "ram": "32 GB",
+    "modelos": [
+      "qwen3.5:4b",
+      "qwen3.5:0.8b"
+    ],
+    "software": [
+      {
+        "nome": "LiteLLM",
+        "versao": "1.111.1",
+        "verificar": [
+          "LITELLM_VERSION=\"([0-9.]+)\"",
+          "Current Version = ([0-9.]+)",
+          "berriai/litellm:v([0-9.]+)",
+          "LiteLLM ([0-9]+\\.[0-9]+\\.[0-9]+)"
+        ]
+      },
+      {
+        "nome": "Ollama",
+        "versao": "0.40.19",
+        "verificar": []
+      },
+      {
+        "nome": "PostgreSQL",
+        "versao": "19.0",
+        "verificar": [
+          "postgres:([0-9.]+)"
+        ]
+      },
+      {
+        "nome": "cosign",
+        "versao": "3.1.6",
+        "verificar": [
+          "cosign/cosign:v([0-9.]+)"
+        ]
+      }
+    ]
+  }
+}

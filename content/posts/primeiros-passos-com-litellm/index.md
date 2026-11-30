@@ -2,12 +2,16 @@
 title: "LiteLLM: um só endereço para o Ollama, a nuvem e os seus agentes"
 slug: "primeiros-passos-com-litellm"
 date: 2026-11-29T11:55:30-03:00
-lastmod: 2026-11-29T11:55:30-03:00
+lastmod: 2026-11-30T02:37:47-03:00
 draft: false
 categories: ["ia", "tutoriais"]
 tags: ["ia", "llm", "ollama", "docker"]
 description: "Como usar o LiteLLM como gateway de IA: um endereço para o Ollama e a nuvem, troca automática de modelo, chaves com orçamento, Claude Code e OpenCode."
 ---
+
+{{< alert icon="circle-info" >}}
+**Atualizado em:** 30/11/2026
+{{< /alert >}}
 
 {{< figure src="feature.png" alt="Terminal do Ubuntu 26.04 com três comandos. litellm --version mostra a versão 1.111.1. Um curl para o modelo local-rapido responde, em uma frase, o que é um proxy. Um curl para o modelo nuvem responde o que é um fallback, e o cabeçalho x-litellm-attempted-fallbacks: 1 mostra que o modelo da nuvem falhou e o modelo local respondeu no lugar dele" caption="O LiteLLM recebeu um pedido para o modelo da nuvem, que estava indisponível, e entregou a resposta do modelo local." >}}
 
@@ -17,7 +21,9 @@ Nos últimos posts, montei um ambiente de IA no meu computador: o [Ollama](/prim
 
 O [LiteLLM](https://www.litellm.ai/) resolve isso. Ele é um *gateway* de IA de código aberto (licença MIT): um servidor que fica entre as suas ferramentas e os provedores de modelos (Ollama, OpenAI, Anthropic, Google e mais de cem outros) e oferece **um só endereço**, no formato da API da OpenAI e também no da Anthropic. Por esse endereço, ele troca de modelo automaticamente quando um falha, controla quem pode usar o quê, limita gastos e registra o uso.
 
-Neste post, mostro como instalar o LiteLLM no Ubuntu e no macOS, ligar os modelos do Ollama, configurar a troca automática entre a nuvem e o modelo local, usar o Claude Code e o OpenCode pelo mesmo endereço, e criar chaves com orçamento e um painel web com o Docker Compose. Os comandos foram testados no Ubuntu 26.04 com o LiteLLM 1.111.1, o Ollama 0.40.19 e o modelo `qwen3.5:4b`, numa GPU NVIDIA RTX 3050 de 6 GB.
+Neste post, mostro como instalar o LiteLLM no Ubuntu e no macOS, ligar os modelos do Ollama, configurar a troca automática entre a nuvem e o modelo local, usar o Claude Code e o OpenCode pelo mesmo endereço, e criar chaves com orçamento e um painel web com o Docker Compose.
+
+{{< ambiente-teste >}}
 
 ## Entendendo com analogias
 
@@ -60,7 +66,7 @@ Em 21/10/2026, a versão **1.107.0** do LiteLLM foi publicada com código malici
 
 O caso é um bom lembrete para qualquer ferramenta que guarda as suas chaves de API:
 
-- instale sempre uma **versão exata** (neste post, `1.111.1`), nunca `latest`;
+- instale sempre uma **versão exata** (neste post, a do quadro "Ambiente dos testes"), nunca `latest`;
 - acompanhe as [notas de versão](https://docs.litellm.ai/release_notes) antes de atualizar;
 - confira a assinatura das imagens Docker, como mostro mais abaixo.
 
@@ -75,7 +81,8 @@ O caso é um bom lembrete para qualquer ferramenta que guarda as suas chaves de 
 A documentação recomenda o `uv tool install`, que instala o LiteLLM num ambiente isolado, sem mexer no Python do sistema:
 
 ```bash
-uv tool install 'litellm[proxy]==1.111.1'
+LITELLM_VERSION="1.111.1"
+uv tool install "litellm[proxy]==${LITELLM_VERSION}"
 litellm --version
 # LiteLLM: Current Version = 1.111.1
 ```
@@ -192,21 +199,17 @@ O mesmo vale para qualquer provedor: troque o `ollama_chat/gpt-oss:120b-cloud` p
 
 ## Claude Code pelo LiteLLM
 
-No post de [LLMs e harness](/llms-e-harness-para-iniciantes/), criei a função `claude-local`, que aponta o Claude Code direto para o Ollama. Esta é a versão que passa pelo LiteLLM (adicione ao `~/.bashrc` ou ao `~/.zshrc`):
+No post de [LLMs e harness](/llms-e-harness-para-iniciantes/#usando-um-harness-com-o-ollama), criei a função `claude-local`, que aponta o Claude Code direto para o Ollama. Para passar pelo LiteLLM, não é preciso repetir a função: esta outra reaproveita a `claude-local` e só troca o endereço, a chave e o modelo (adicione ao `~/.bashrc` ou ao `~/.zshrc`, depois da `claude-local`):
 
 ```bash
-# Claude Code usando os modelos do LiteLLM
+# Claude Code usando os modelos do LiteLLM (precisa da função claude-local)
 claude-litellm() {
-  local modelo="${LITELLM_AGENT_MODEL:-local-rapido}"
-  ANTHROPIC_BASE_URL="http://127.0.0.1:4000" \
-  ANTHROPIC_AUTH_TOKEN="$LITELLM_MASTER_KEY" \
-  ANTHROPIC_API_KEY="" \
-  ANTHROPIC_DEFAULT_OPUS_MODEL="$modelo" \
-  ANTHROPIC_DEFAULT_SONNET_MODEL="$modelo" \
-  ANTHROPIC_DEFAULT_HAIKU_MODEL="$modelo" \
-  CLAUDE_CODE_SUBAGENT_MODEL="$modelo" \
-  CLAUDE_CODE_MAX_CONTEXT_TOKENS="${OLLAMA_CONTEXT_LENGTH:-65536}" \
-  claude --model "$modelo" "$@"
+  (
+    export CLAUDE_LOCAL_URL="http://127.0.0.1:4000"
+    export CLAUDE_LOCAL_TOKEN="$LITELLM_MASTER_KEY"
+    export OLLAMA_AGENT_MODEL="${LITELLM_AGENT_MODEL:-local-rapido}"
+    claude-local "$@"
+  )
 }
 ```
 
@@ -270,12 +273,14 @@ Para essa parte, uso a imagem Docker oficial. Primeiro, pare o LiteLLM do uv (`C
 As imagens são assinadas com o [cosign](https://docs.sigstore.dev/) desde a versão 1.83.0, e a [documentação](https://docs.litellm.ai/docs/proxy/docker_image_security) mostra como conferir a assinatura. Sem instalar nada, usando a imagem oficial do cosign:
 
 ```bash
-docker pull ghcr.io/berriai/litellm:v1.111.1
+# a mesma versão instalada com o uv
+LITELLM_VERSION="1.111.1"
+docker pull "ghcr.io/berriai/litellm:v${LITELLM_VERSION}"
 
 docker run --rm ghcr.io/sigstore/cosign/cosign:v3.1.6 verify \
   --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/berriai/litellm:v1.111.1 > /dev/null
+  "ghcr.io/berriai/litellm:v${LITELLM_VERSION}" > /dev/null
 ```
 
 A saída precisa conter `Verification for ghcr.io/berriai/litellm:v1.111.1` e a lista de verificações feitas (assinatura, registro de transparência e certificado). Se o comando der erro, não use a imagem.
@@ -304,7 +309,7 @@ services:
       retries: 10
 
   litellm:
-    image: ghcr.io/berriai/litellm:v1.111.1
+    image: ghcr.io/berriai/litellm:v${LITELLM_VERSION:?defina no .env}
     # Linux: enxerga o Ollama e o Postgres em 127.0.0.1
     network_mode: host
     command: ["--config", "/app/config.yaml", "--host", "127.0.0.1", "--port", "4000"]
@@ -321,10 +326,10 @@ volumes:
   dados:
 ```
 
-As senhas ficam num arquivo `.env`, lido pelo Docker Compose, com permissão só para o seu usuário (se a pasta for um repositório Git, coloque o `.env` no `.gitignore`):
+A versão e as senhas ficam num arquivo `.env`, lido pelo Docker Compose, com permissão só para o seu usuário (se a pasta for um repositório Git, coloque o `.env` no `.gitignore`). Rode no mesmo terminal em que conferiu a imagem, onde a variável `LITELLM_VERSION` já está definida:
 
 ```bash
-printf 'LITELLM_MASTER_KEY=sk-%s\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 16)" > .env
+printf 'LITELLM_VERSION=%s\nLITELLM_MASTER_KEY=sk-%s\nPOSTGRES_PASSWORD=%s\n' "$LITELLM_VERSION" "$(openssl rand -hex 16)" "$(openssl rand -hex 16)" > .env
 chmod 600 .env
 
 docker compose up -d

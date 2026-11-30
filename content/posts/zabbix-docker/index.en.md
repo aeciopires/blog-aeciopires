@@ -7,15 +7,11 @@ draft: false
 categories: ["docker", "tutoriais", "zabbix-2"]
 tags: ["docker", "mysql", "zabbix"]
 description: "This GitHub repository has a lot of information about using the official Zabbix images on Docker."
-sourceHash: "3aea1c792f8b6cb3"
+sourceHash: "28aef3312ed5cec0"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 21, 2026:** fixed the text about `openssl dhparam`: the command generates Diffie-Hellman parameters, not a key pair.
-{{< /alert >}}
-
-{{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** tested with the `ubuntu-8.0-latest` images (Zabbix 8.0.0) and MySQL 9.7 (Zabbix 8.0 supports MySQL 8.4 to 9.7): database, SNMP traps, server, frontend with HTTP and HTTPS, agent and proxy. Fixed the text about the certificate validity (the command generates 10 years, not 1000), and the private key permission changed to `644` (the frontend runs as a non-root user and only needs to read the file).
+**Updated on:** November 21, 2026
 {{< /alert >}}
 
 This [GitHub repository](https://github.com/zabbix/zabbix-docker/) has a lot of information about using the official [Zabbix](http://zabbix.com) images on Docker.

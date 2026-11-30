@@ -5,6 +5,8 @@
 # 2) Só se houver .md alterado: check-tags e lint-md nesses arquivos.
 # 3) Conteúdo, i18n/ ou menus alterados: versão em inglês completa e em dia (scripts/i18n.mjs check).
 # 4) Conteúdo alterado com correções da IA ainda não conferidas em reports/correcoes-conteudo-*.md: bloqueia.
+#    Também: aviso de atualização só com a data ("Atualizado em: DD/MM/AAAA"), um só, no início (check-avisos),
+#    e versões dos posts iguais às de data/ambiente-teste.json (check-ambiente).
 #    pt-BR mudou e a tradução não acompanhou? O commit para: traduza (skill traduzir-conteudo) e carimbe.
 # 0) Antes de tudo: atualiza data/github.json (repositórios públicos no GitHub, home) e o inclui
 #    no commit se o número mudou. Sem rede, segue sem mudar nada. Pular: GITHUB_REPOS_SKIP=1
@@ -81,6 +83,19 @@ if [ -n "$conteudo_alterado" ]; then
   # shellcheck disable=SC2086
   if ! $RUN node scripts/i18n.mjs correcoes $conteudo_alterado; then
     echo "pre-commit: BLOQUEADO — há correções da IA não conferidas nesses conteúdos (acima)." >&2
+    exit 1
+  fi
+  # shellcheck disable=SC2086
+  if ! $RUN node scripts/conteudo.mjs check-avisos $conteudo_alterado; then
+    echo "pre-commit: BLOQUEADO — aviso de atualização fora do padrão (acima): só a data, no início do post." >&2
+    exit 1
+  fi
+fi
+ambiente="$(git diff --cached --name-only --diff-filter=ACMR -- 'content/posts/*' data/ambiente-teste.json || true)"
+if [ -n "$ambiente" ]; then
+  # shellcheck disable=SC2086
+  if ! $RUN node scripts/ambiente-teste.mjs check $ambiente; then
+    echo "pre-commit: BLOQUEADO — versão no post diferente de data/ambiente-teste.json (acima). Veja: make ambiente-versao" >&2
     exit 1
   fi
 fi

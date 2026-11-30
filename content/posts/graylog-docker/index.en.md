@@ -7,11 +7,11 @@ draft: false
 categories: ["docker", "tutoriais"]
 tags: ["docker", "graylog"]
 description: "This Graylog page has a lot of information about installing Graylog using Docker images. The example file used in this tutorial (…"
-sourceHash: "c6691613f58c2d5b"
+sourceHash: "b0af9f3a5664a85d"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** tested with the official `open-core` compose file, which now uses Graylog 7.2 (7.2.2), Data Node 7.2, and MongoDB 7.0: initial setup, login with the password from `.env`, receiving and searching for a GELF message, `stop`, and `start`. Fixed the file name in the `docker compose -f` commands (the downloaded file is `docker-compose.yml`, not `.yaml`).
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 This [Graylog](https://go2docs.graylog.org/7-2/downloading_and_installing_graylog/docker_installation.htm) page has a lot of information about installing Graylog using Docker images. The example file used in this tutorial (**open-core**) uses Docker images for Graylog, Graylog Data Node, and MongoDB.

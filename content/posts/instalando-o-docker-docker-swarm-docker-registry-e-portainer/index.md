@@ -11,7 +11,7 @@ wp_id: 1507
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** comandos testados: Docker Registry com a imagem `registry:3` (3.1.2), envio de uma imagem para o registry local, e Portainer CE `lts` (2.45.4) com o `setup_token` exibido no log. Nenhuma alteração foi necessária.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 ## Instalando o Docker

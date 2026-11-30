@@ -11,7 +11,7 @@ wp_id: 2504
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** versão atualizada para o Go 1.27.4 (a estável mais recente), com os comandos testados num Ubuntu 24.04: download, instalação em `/usr/local/go` e configuração do `PATH` no `.bashrc`.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 Se você ainda não sabe o que é [**Go**](https://golang.org/), recomendo ver os links que estão [neste tutorial](/primeiros-passos-com-go/).

@@ -7,11 +7,11 @@ draft: false
 categories: ["devops", "go", "tutoriais"]
 tags: ["golang"]
 description: "If you don't know what Go is yet, I recommend checking out the links in this tutorial."
-sourceHash: "e7321e3bcd073224"
+sourceHash: "b45fdf4e3144e9f3"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** updated to Go 1.27.4 (the latest stable release), with the commands tested on Ubuntu 24.04: download, installation in `/usr/local/go` and `PATH` setup in `.bashrc`.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 If you don't know what the [**Go language**](https://golang.org/) is yet, I recommend checking out the links in [this tutorial](/en/primeiros-passos-com-go/).

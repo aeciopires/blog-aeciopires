@@ -11,7 +11,7 @@ wp_id: 3456
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** a referência da especificação foi atualizada para a Gateway API v1.7.0 (lançada em 29/10/2026). Os conceitos descritos aqui continuam válidos; as novidades estão nas [notas da versão](https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.7.0).
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 Este é o primeiro post de uma série sobre o [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io).

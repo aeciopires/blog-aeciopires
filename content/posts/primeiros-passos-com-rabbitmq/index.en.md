@@ -7,11 +7,11 @@ draft: false
 categories: ["devops", "tutoriais"]
 tags: ["docker", "elasticsearch", "rabbitmq"]
 description: "I am taking my first steps with RabbitMQ and want to share the links I have studied so far, which serve as a compass for anyone who wants…"
-sourceHash: "24497d08cbe52921"
+sourceHash: "a3cebdb75fdd6e95"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** the high availability page cited below (`ha.html`) covers classic queue mirroring, a feature [removed in RabbitMQ 4.0](https://www.rabbitmq.com/docs/3.13/ha). Today the official documentation recommends using [quorum queues](https://www.rabbitmq.com/docs/quorum-queues). The list of links was kept as a historical record; the links that stopped working point to archived copies on the [Internet Archive](https://web.archive.org/).
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 Hello!

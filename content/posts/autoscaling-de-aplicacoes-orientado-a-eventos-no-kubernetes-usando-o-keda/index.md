@@ -11,7 +11,7 @@ wp_id: 3395
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** KEDA 2.21.1 (suporta Kubernetes 1.34 a 1.36), testado num cluster kind 1.36 com o metrics-server 0.9.0: o ScaledObject escalou de 2 para 30 réplicas na janela do cron. O erro de permissão da instalação não ocorre mais nesta versão. Desinstalação na ordem recomendada pela documentação oficial.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 [Keda](https://keda.sh/) é um _Event Driven Autoscaler_ baseado em [Kubernetes](https://kubernetes.io/). Com o KEDA, você pode controlar o dimensionamento de qualquer pod no Kubernetes com base no número de eventos que precisam ser processados.

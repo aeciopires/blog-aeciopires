@@ -2,13 +2,17 @@
 title: "Getting started with Ollama: AI on your own computer (Ubuntu and macOS)"
 slug: "primeiros-passos-com-ollama"
 date: 2026-11-29T09:31:25-03:00
-lastmod: 2026-11-29T09:31:25-03:00
+lastmod: 2026-11-30T02:37:47-03:00
 draft: false
 categories: ["ia", "tutoriais"]
 tags: ["ia", "ollama", "llm", "linux"]
 description: "How to install, configure, and use Ollama to run AI models on Ubuntu and macOS, pick the right model, and when Ollama Cloud is worth it."
-sourceHash: "907dbed9d82d1dab"
+sourceHash: "3950215248d098fa"
 ---
+
+{{< alert icon="circle-info" >}}
+**Updated on:** November 30, 2026
+{{< /alert >}}
 
 {{< figure src="feature.png" alt="Ubuntu 26.04 terminal with three commands: ollama -v, which answers ollama version is 0.40.19; ollama run qwen3.5:4b with the --think=false option, which explains in one sentence, in Portuguese, what a container is; and ollama ps, which shows the qwen3.5:4b model using 3.1 GB and running 100% on the GPU" caption="A conversation with a model running on my laptop, with no Internet connection and without paying anything for it." >}}
 
@@ -19,6 +23,8 @@ Since I started my MBA in Software Engineering with AI (I mentioned it in the po
 That is how I started using [Ollama](https://ollama.com), an open source tool (MIT license) that downloads and runs open large language models (LLMs) **on your own computer**. In this post, I show how to install, configure, and use Ollama on Ubuntu (22.04, 24.04, and 26.04, amd64) and on macOS (Apple Silicon and Intel), how to choose a model that fits your machine, and when the paid cloud service is worth it.
 
 This post is for beginners. If you already know what an LLM is, you can jump straight to the [installation](#installing-on-ubuntu-2204-2404-and-2604).
+
+{{< ambiente-teste >}}
 
 ## Understanding the concepts through analogies
 
@@ -79,7 +85,7 @@ It also works without a GPU, just slower. To check the NVIDIA GPU and the driver
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 ```
 
-On my laptop (Dell G15, 6 GB RTX 3050, 32 GB of RAM, Ubuntu 26.04), the output was:
+On my laptop (the machine is in the "Test environment" box at the beginning of the post), the output was:
 
 ```text
 name, memory.total [MiB], driver_version
@@ -129,7 +135,7 @@ ollama -v
 systemctl status ollama --no-pager
 ```
 
-The expected output of the first command looks like `ollama version is 0.40.19` (the latest version when I wrote this post, released on November 26, 2026). The second command should show the service as `active (running)`.
+The expected output of the first command looks like `ollama version is 0.40.19` (the tested version, shown in the box at the beginning of the post). The second command should show the service as `active (running)`.
 
 To pin a specific version (useful to repeat the same installation on several machines), use the `OLLAMA_VERSION` variable:
 
@@ -261,7 +267,15 @@ Finally, the best model is the one that solves **your** problem. Test two or thr
 
 This is the setting that makes the biggest difference. According to the [context length documentation](https://docs.ollama.com/context-length), Ollama picks the default context based on VRAM: **4 thousand tokens** with less than 24 GB, 32 thousand from 24 to 48 GB, and 256 thousand with 48 GB or more. On my laptop, the log confirmed it: `default_num_ctx=4096`.
 
-Four thousand tokens are enough for short questions, but too little to paste a large file or to use agents, which need **64 thousand tokens or more**. A larger context uses more memory, as the `ollama ps` image above showed. These are the most useful server variables (*flash attention* and context quantization help save memory):
+Which context to use (this table is the reference for the other posts in this series):
+
+| Use | Context (tokens) | On my laptop, with `qwen3.5:4b` |
+|---|---|---|
+| Short questions and chat | `4096` (the default with less than 24 GB of VRAM) | 100% on the GPU |
+| Pasting large files, long conversations | `32768` | 100% on the GPU |
+| Coding agents (Claude Code, OpenCode) | `65536` or more, as the [Ollama documentation](https://docs.ollama.com/integrations/opencode) recommends | 4% on the CPU and 96% on the GPU, slower |
+
+Four thousand tokens are enough for short questions, but too little to paste a large file or to use agents. A larger context uses more memory, as the `ollama ps` image above showed. These are the most useful server variables (*flash attention* and context quantization help save memory):
 
 | Variable | Example | What it does |
 |---|---|---|
@@ -369,7 +383,7 @@ ollama launch
 ollama launch --help
 ```
 
-Agents need a model with the `tools` capability and a **context of 64 thousand tokens or more**. What an agent (and a *harness*) is, how to choose one, and how to use skills and MCP with local models are covered in the post [LLMs and harnesses for beginners](/en/llms-e-harness-para-iniciantes/), where I show the tests I ran with Claude Code and Ollama. Later, I wrote a step-by-step guide to [OpenCode](/en/primeiros-passos-com-opencode/), an open source coding agent that finds the Ollama models by itself.
+Agents need a model with the `tools` capability and much more context than the default (see the table in [Context size](#context-size)). What an agent (and a *harness*) is, how to choose one, and how to use skills and MCP with local models are covered in the post [LLMs and harnesses for beginners](/en/llms-e-harness-para-iniciantes/), where I show the tests I ran with Claude Code and Ollama. Later, I wrote a step-by-step guide to [OpenCode](/en/primeiros-passos-com-opencode/), an open source coding agent that finds the Ollama models by itself.
 
 ## Ollama Cloud: when your computer cannot handle it
 
@@ -457,7 +471,7 @@ What's new in each version is in the [Ollama releases on GitHub](https://github.
 | `Error: could not connect to ollama server` | The server is not running: `sudo systemctl start ollama` (Ubuntu) or open the app (macOS) |
 | Very slow answers | The model did not fit on the GPU (see `PROCESSOR` in `ollama ps`), the context is too large, or reasoning is on. Use a smaller model, reduce the context, or use `--think=false` |
 | The model "forgets" the beginning of the conversation or of a file | The default context (4 thousand tokens) is small. Increase `OLLAMA_CONTEXT_LENGTH` |
-| The agent does not edit files or run commands | The model lacks the `tools` capability or the context is smaller than 64 thousand tokens |
+| The agent does not edit files or run commands | The model lacks the `tools` capability or the context is too small for agents (see [Context size](#context-size)) |
 
 ## Uninstalling
 

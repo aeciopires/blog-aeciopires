@@ -7,15 +7,11 @@ draft: false
 categories: ["cluster", "devops", "docker", "kubernetes", "tutoriais", "vault"]
 tags: ["gcp", "helm", "kubernetes", "vault"]
 description: "This is the second post in the series about Vault. Click here to see the first post and learn a bit about this tool."
-sourceHash: "9b7638b4c79362ac"
+sourceHash: "3129dc5eb8301f70"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 29, 2026:** vault-k8s injector 1.8.0 (dependency updates). The chart stays at 0.34.1: 0.35.0 was released on GitHub on November 27, 2026, but it is not in the official Helm repository yet. Tested on a kind cluster with 3 workers (Kubernetes 1.37): HA with 3 replicas, gcs storage on a local emulator, init, unseal, and secret injection into a pod by injector 1.8.0.
-{{< /alert >}}
-
-{{< alert icon="circle-info" >}}
-**Updated on November 21, 2026:** in the example values.yaml, the injector anti-affinity rule was outside `injector.affinity` and was ignored by the chart; it now uses the default value from the official values.yaml of chart 0.34.1. On November 20, 2026: `hashicorp/vault` chart 0.34.1, Vault 2.2.2, and vault-k8s 1.7.7. Tested on a kind cluster with 3 workers (Kubernetes 1.37): HA with 3 replicas, `gcs` storage (on a local GCS API emulator), init, unseal, login, and configuration of the `kubernetes` auth method. Auto-unseal through Cloud KMS could not be tested locally. Checking the service account token now uses `kubectl describe secret`, because the current kubectl no longer shows the `Tokens` field. Added a note about `helm upgrade` with Helm 4.
+**Updated on:** November 29, 2026
 {{< /alert >}}
 
 This is the second post in the series about Vault. [Click here to see the first post](/en/conhecendo-o-hashicorp-vault/) and learn a bit about this tool.

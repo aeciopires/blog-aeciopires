@@ -7,11 +7,11 @@ draft: false
 categories: ["docker", "tutoriais"]
 tags: ["docker", "maven", "nexus"]
 description: "This GitHub repository has a tutorial for running Sonatype Nexus (a repository for artifacts built by Apache Maven)."
-sourceHash: "ee4b1f7c04692ee4"
+sourceHash: "7111e32ee0c8cde8"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** commands tested with the `sonatype/nexus3` image (Nexus 3.98.3 Community Edition): startup, log, `admin.password` file and administrator login. No changes were needed.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 {{< figure src="/wp-content/uploads/2017/08/nexus.jpg" alt="nexus" >}}

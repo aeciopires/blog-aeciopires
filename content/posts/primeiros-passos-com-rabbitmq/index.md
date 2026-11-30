@@ -11,7 +11,7 @@ wp_id: 2030
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** a página de alta disponibilidade citada abaixo (`ha.html`) trata do espelhamento de filas clássicas, recurso [removido no RabbitMQ 4.0](https://www.rabbitmq.com/docs/3.13/ha). Hoje a documentação oficial recomenda usar [quorum queues](https://www.rabbitmq.com/docs/quorum-queues). A lista de links foi mantida como registro histórico; os links que deixaram de funcionar apontam para cópias arquivadas no [Internet Archive](https://web.archive.org/).
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 Olá!

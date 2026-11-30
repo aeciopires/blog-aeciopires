@@ -20,15 +20,16 @@ Revisa posts em `content/posts/<slug>/index.md` contra **fontes oficiais**, test
 5. **Teste** (seção "Como testar com segurança"). Teste o comando exatamente como está no post; só depois proponha a correção e teste de novo.
 6. **Edite numa branch** (`revisao/<assunto>`), nunca na `main`:
    - atualize versões e comandos; corrija o que o teste mostrou estar errado;
-   - `make aviso-atualizacao SLUG=<slug> RESUMO="..."`: insere ou substitui o aviso `{{< alert icon="circle-info" >}}**Atualizado em DD/MM/AAAA:** ...{{< /alert >}}` e atualiza o `lastmod` (troca também o formato antigo `**Atualizado em: 7 de outubro de 2026**`). O resumo diz **o que foi testado e com que versões** e o que mudou;
-   - **preserve o sentido histórico**: anúncios e posts sobre uma versão específica ganham aviso, não reescrita; frases como "durante a elaboração foi usada a versão X" ficam;
+   - `make aviso-atualizacao SLUG=<slug> RESUMO="..."`: põe no início do post (pt-BR e en) um único aviso **só com a data**, `{{< alert icon="circle-info" >}}**Atualizado em:** DD/MM/AAAA{{< /alert >}}` (en: `**Updated on:** Month D, YYYY`), substituindo os avisos anteriores (de qualquer formato), e atualiza o `lastmod` nos dois. O aviso **não descreve** o que mudou: o `RESUMO` (**o que foi testado, com que versões, e o que mudou**) vai para `reports/atualizacoes-posts-AAAA-MM-DD.md`, além do relatório da revisão. O `make check-avisos` (validate, pre-commit, CI) recusa aviso com descrição, repetido ou fora do início;
+   - post com o quadro `{{< ambiente-teste >}}`: depois de testar a versão nova, `make ambiente-versao SLUG=<slug> SOFTWARE="…" VERSAO=…` (troca no `data/ambiente-teste.json` e nos comandos dos dois idiomas, e grava a data de hoje como data dos testes);
+   - **preserve o sentido histórico**: anúncios e posts sobre uma versão específica não são reescritos; frases como "durante a elaboração foi usada a versão X" ficam;
    - não mude `slug`, `date` nem URLs; tags só as de `data/taxonomia.yaml`;
    - links para o próprio blog com domínio (`https://blog.aeciopires.com/x/`) viram relativos (`/x/`): com domínio, o tema os abre em nova aba como se fossem externos;
    - revise a gramática (seção "Gramática") de todo o post, não só do trecho alterado.
 7. **Links:** link morto (404/410/DNS) → cópia do Internet Archive (`https://archive.org/wayback/available?url=...`), marcada `(cópia arquivada)`, ou endereço atual oficial; sem cópia útil (cursos interativos, serviços encerrados) → remover a linha. 403/429 costumam ser bloqueio de robô: não conclua nada. Repositórios do autor que deram 404: pergunte antes de trocar.
 8. **Versão em inglês:** toda correção do pt-BR vai também para o `index.en.md` (mesmos comandos, versões e
    links; o `make check-i18n` exige comandos idênticos e bloqueia o commit com a tradução desatualizada).
-   Use `make aviso-atualizacao SLUG=<slug> RESUMO="..." RESUMO_EN="..."`, depois a skill `traduzir-conteudo`
+   Use `make aviso-atualizacao SLUG=<slug> RESUMO="..."` (o aviso só com a data entra nos dois idiomas), depois a skill `traduzir-conteudo`
    (`make i18n-diff SLUG=<slug>` mostra o que mudou) e `make i18n-ok SLUG=<slug>`. Teste o pt-BR; a tradução
    herda os mesmos comandos.
    Correções de gramática e de texto feitas na revisão também vão para `reports/correcoes-conteudo-AAAA-MM-DD.md`

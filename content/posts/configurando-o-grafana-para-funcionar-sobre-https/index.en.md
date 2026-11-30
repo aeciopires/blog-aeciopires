@@ -7,14 +7,14 @@ draft: false
 categories: ["grafana", "tutoriais", "zabbix-2"]
 tags: ["grafana", "zabbix"]
 description: "This tutorial shows how to configure Grafana to run over HTTPS using a self-signed certificate."
-sourceHash: "49dfbbba9eaf15d5"
+sourceHash: "4b7e4e45ffd8e84b"
 ---
 
-{{< figure src="/wp-content/uploads/2016/05/Captura-de-tela-de-2016-05-26-171923-1024x500.png" alt="Screenshot from 2016-05-26 17:19:23" caption="Screenshot from 2016-05-26 17:19:23" >}}
-
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** tested with Grafana 13.3.1 installed from the official APT repository on Ubuntu 24.04. Following the original post, the service would not start because the `grafana` user could not read the key; I added the ownership and permissions adjustment from the official documentation. It is also now clear that the `grafana.ini` change applies only to the `[server]` section.
+**Updated on:** November 20, 2026
 {{< /alert >}}
+
+{{< figure src="/wp-content/uploads/2016/05/Captura-de-tela-de-2016-05-26-171923-1024x500.png" alt="Screenshot from 2016-05-26 17:19:23" caption="Screenshot from 2016-05-26 17:19:23" >}}
 
 This tutorial shows how to configure Grafana to run over HTTPS using a self-signed certificate.
 

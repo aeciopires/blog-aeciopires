@@ -10,7 +10,7 @@ wp_id: 2829
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** há posts mais recentes sobre este helm chart: [versão 7.0.0](/helm-chart-zabbix-7-0-0/) e [versão 8.0.0](/helm-chart-zabbix-8-0-0/). O chart `zabbix-community/zabbix` 8.0.1 foi instalado num cluster kind (Kubernetes 1.37) com os valores padrão, e a interface web respondeu. O tutorial de instalação continua no [Artifact Hub](https://artifacthub.io/packages/helm/zabbix-community/zabbix).
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 **Introdução**

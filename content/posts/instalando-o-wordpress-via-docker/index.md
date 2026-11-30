@@ -11,7 +11,7 @@ wp_id: 1552
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** comandos testados com `mysql:9.7` e `wordpress:7.1` (WordPress 7.1.5): instalação, backup com `mysqldump` e restauração. Nenhuma alteração foi necessária.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 Nesta página do [Docker Hub](https://hub.docker.com/_/wordpress) tem várias informações acerca das imagens oficiais do [WordPress](https://br.wordpress.com) no Docker.

@@ -7,12 +7,14 @@ draft: false
 categories: ["tutoriais"]
 tags: ["aws", "docker", "gcp", "terraform"]
 description: "Terraform is a tool for building, changing, and configuring network infrastructure safely and efficiently. With it, you can manage…"
-sourceHash: "96e4df8358ad167e"
+sourceHash: "b002082c2174952c"
 ---
 
-Illustration from the HashiCorp blog: [see the image at the source](https://www.datocms-assets.com/2885/1506457071-blog-terraform-list.svg).
+{{< alert icon="circle-info" >}}
+**Updated on:** October 3, 2026
+{{< /alert >}}
 
-**Updated on**: **October 3, 2026**
+Illustration from the HashiCorp blog: [see the image at the source](https://www.datocms-assets.com/2885/1506457071-blog-terraform-list.svg).
 
 [Terraform](https://www.terraform.io) is a tool for building, changing, and configuring network infrastructure safely and efficiently. With it, you can manage well-known cloud services as well as custom in-house solutions. See the full list of supported cloud infrastructure services at: [https://www.terraform.io/docs/providers/index.html](https://www.terraform.io/docs/providers/index.html).
 

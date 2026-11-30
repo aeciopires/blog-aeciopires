@@ -7,11 +7,11 @@ draft: false
 categories: ["cluster", "devops", "docker", "kubernetes", "tutoriais", "vault"]
 tags: ["vault", "kubernetes", "helm", "gcp"]
 description: "This is the fourth post in the Vault series. You can see the previous posts by clicking the links below:"
-sourceHash: "2d4ec637ee4f8039"
+sourceHash: "0134fb473768b188"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** tested with Vault 2.2.2, chart 0.34.1, and kind (Kubernetes 1.37): both applications receive their secrets through the Vault Agent. Fixes: the deployment files are now created with `<<'EOF'` (without the quotes, the shell erased `$k` and `$v` from the Vault Agent template); a note about allowing the application's namespace in the injector; the `hello-kubernetes` 1.11.0 image, which starts with `node server.js` (it no longer ships `npm`).
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 This is the fourth post in the Vault series. You can see the previous posts by clicking the links below:

@@ -7,11 +7,11 @@ draft: false
 categories: ["docker"]
 tags: ["docker", "kubernetes", "helm", "istio", "swarm"]
 description: "I'm starting to take my first steps with Docker, Kubernetes, Helm, and Istio."
-sourceHash: "0a10c598d1c67db4"
+sourceHash: "3563100f3564f217"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** links checked. The ones that stopped working were replaced by archived copies on the [Internet Archive](https://web.archive.org/) (marked as "archived copy") or by the current address. The Katacoda courses (a discontinued service) and two links with no useful copy were removed.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 {{< figure src="/wp-content/uploads/2016/05/thumbnail2253.png" alt="Docker logo" figureClass="logo-post" nozoom=true >}}

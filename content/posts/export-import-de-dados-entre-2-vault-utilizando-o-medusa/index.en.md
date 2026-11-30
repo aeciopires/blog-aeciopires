@@ -7,11 +7,11 @@ draft: false
 categories: ["devops", "gitops", "kubernetes", "tutoriais", "vault"]
 tags: ["docker", "kubernetes", "vault"]
 description: "This is the third post in the Vault series. You can read the previous posts by clicking the links below:"
-sourceHash: "1bfec7eb3c0713d8"
+sourceHash: "63f2c33008676851"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 21, 2026:** the users' policy name (`CHANGE_USER`) now matches the one passed in `policies=` when creating the user. In the November 20, 2026 review: tested with Medusa 0.7.3 (Linux amd64) and Vault 2.2.2: export from a Vault on Kubernetes (kind) and import into a second Vault, plus the section on users and policies. Fixed the address in the Medusa commands (the `<` and `>` signs around the URL made the command fail), fixed the explanation of the KV version limit, and added the command-line equivalent for creating the path. Starting with Vault 2.1.2, prefer lowercase names for users and policies ([important changes](https://developer.hashicorp.com/vault/docs/updates/important-changes)).
+**Updated on:** November 21, 2026
 {{< /alert >}}
 
 This is the third post in the Vault series. You can read the previous posts by clicking the links below:

@@ -50,6 +50,10 @@ docker context use colima
 | `make lighthouse` | Lighthouse em Docker no site publicado (`URL=` para outra página) |
 | `make test-idioma` | Testa o redirecionamento pelo idioma do navegador e o seletor com a CSP oficial (Docker) |
 | `make check-correcoes` | Correções feitas pela IA no conteúdo ainda não conferidas (`reports/correcoes-conteudo-*.md`) |
+| `make aviso-atualizacao SLUG= RESUMO=` | Aviso "Atualizado em: DD/MM/AAAA" (só a data, pt-BR e en) + `lastmod`; o resumo vai para `reports/atualizacoes-posts-*.md` |
+| `make check-avisos` | Aviso de atualização só com a data, um só, no início do post, mesma data nos dois idiomas |
+| `make check-ambiente` | Versões dos posts iguais às de `data/ambiente-teste.json` (quadro "Ambiente dos testes") |
+| `make ambiente-versao SLUG= SOFTWARE= VERSAO=` | Troca uma versão testada no JSON e no post (pt-BR e en) |
 | `make lighthouse-local` | Lighthouse em Docker no build local de produção (`PAGINAS="/ /en/"`), antes do commit |
 | `make update-theme TAG=vX.Y.Z` | Atualiza o Blowfish para uma release |
 

@@ -7,11 +7,11 @@ draft: false
 categories: ["grafana", "tutoriais"]
 tags: ["elasticsearch", "grafana", "kibana", "logstash"]
 description: "Image description: Grafana's home dashboard with some sample graphs for different metrics."
-sourceHash: "fe3f8345f5f4d32c"
+sourceHash: "ed524cb351e62d47"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** the access test was checked against Elasticsearch 9.5.6: the original command (HTTP, no password) no longer connects, and the command with HTTPS, the CA certificate, and a password works when using `localhost`, the name the generated certificate accepts. Current Grafana supports Elasticsearch 7.17 or later, 8.x, and 9.x, as already noted in the remark in step 3.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 {{< figure src="/wp-content/uploads/2016/05/Captura-de-tela-de-2016-05-26-171923-1024x500.png" alt="Screenshot from 2016-05-26 17:19:23" >}}
@@ -73,7 +73,7 @@ Image description: The image has the following fields and values filled in:
   - **Max concurrent Shard Requests**: set to 256, which is the number of simultaneous requests that can be made to each Elasticsearch shard.
   - **Min time interval**: set to 10s, which is the interval in seconds between each request Grafana makes to Elasticsearch to fetch the data.
 
-**Note:** This tutorial was written using version 6.x and Elasticsearch 5.6. The names, positions, and values of the fields may be different in newer versions of the software. But, in principle, the idea of this tutorial can help with the setup. As of the October 2026 review, the [Grafana documentation](https://grafana.com/docs/grafana/latest/datasources/elasticsearch/) stated that the data source supports Elasticsearch 7.17 or later, 8.x, 9.x, and Elastic Cloud Serverless. With Elasticsearch 8.x or later, use the **https** address in the **URL** field and provide the credentials and the certificate authority's certificate in the **Auth** section.
+**Note:** As of the October 2026 review, the [Grafana documentation](https://grafana.com/docs/grafana/latest/datasources/elasticsearch/) stated that the data source supports Elasticsearch 7.17 or later, 8.x, 9.x, and Elastic Cloud Serverless. With Elasticsearch 8.x or later, use the **https** address in the **URL** field and provide the credentials and the certificate authority's certificate in the **Auth** section.
 
 Each field's configuration is explained in detail in the Grafana documentation: [https://grafana.com/docs/grafana/latest/datasources/elasticsearch/](https://grafana.com/docs/grafana/latest/datasources/elasticsearch/)
 

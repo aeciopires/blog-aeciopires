@@ -11,7 +11,7 @@ wp_id: 3372
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 21/11/2026:** corrigida a descrição do parâmetro `--headless` na tabela de parâmetros: ele desativa a interface web e inicia o teste imediatamente (conforme a documentação oficial do Locust). Em 20/11/2026: Locust 2.47.0 com o chart `deliveryhero/locust` 0.35.0, testado num cluster kind (Kubernetes 1.37); corrigida a opção `--csv` da execução por linha de comando, que gerava arquivos com nome diferente do usado no `kubectl cp`.
+**Atualizado em:** 21/11/2026
 {{< /alert >}}
 
 [Locust](https://locust.io/) é uma ferramenta de código-fonte aberto usada para fazer testes de desempenho/carga no protocolo HTTP e outros.

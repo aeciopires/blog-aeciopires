@@ -11,11 +11,7 @@ wp_id: 1708
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 29/11/2026:** Elasticsearch, Kibana e Logstash 9.5.7 (versão de correções). Testado com os comandos do post: redefinição da senha, token de inscrição, código de verificação e inscrição do Kibana, consulta com o certificado da CA, monitoramento do Logstash e stop/start.
-{{< /alert >}}
-
-{{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** testado com a versão 9.5.6 do Elasticsearch, Kibana e Logstash: redefinição da senha, token de inscrição e código de verificação do Kibana, e consulta com o certificado da CA. Correções: a variável de monitoramento do Logstash agora usa o nome que a imagem reconhece (`XPACK_MONITORING_ELASTICSEARCH_HOSTS`; com pontos no nome ela era ignorada), e o `curl` de teste usa `localhost`, o nome que o certificado gerado aceita.
+**Atualizado em:** 29/11/2026
 {{< /alert >}}
 
 Nesta página do [Elastic (também conhecido como ElasticSearch)](https://www.elastic.co/guide/en/elastic-stack/current/installing-elastic-stack.html) tem várias informações acerca da instalação do stack ELK (Elastic, LogStash e Kibana).
