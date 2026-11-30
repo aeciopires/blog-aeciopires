@@ -31,10 +31,27 @@ COMPOSE := $(shell docker compose version >/dev/null 2>&1 && echo "docker compos
 	i18n-status check-i18n check-correcoes i18n-diff i18n-ok i18n-sync-fm prosa-en \
 	aviso-atualizacao check-avisos check-ambiente ambiente-versao prosa verificar-texto
 
-help: ## Lista os alvos
-	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / { printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2 } /^## / { printf "\n%s\n", substr($$0, 4) }' $(MAKEFILE_LIST)
+##@ Geral
 
-## Ambiente e dependências
+# Help autodocumentado. Para um novo alvo aparecer no help, coloque um
+# comentário iniciado por "##" na linha do alvo ("alvo: ## Descrição").
+# "##@ Nome" inicia uma nova seção. Variáveis que podem ser sobrescritas na
+# linha de comando são documentadas com uma linha "## Descrição" logo acima
+# da linha "VAR ?= valor" (um comentário na mesma linha adicionaria espaços
+# ao valor). Explicações comuns usam um único "#".
+help: ## Lista os alvos
+	@awk 'BEGIN { FS = ":.*## " } \
+		/^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5); next } \
+		/^[a-zA-Z0-9_.-]+:.*## / { printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@awk '/^## / { desc = substr($$0, 4); next } \
+		/^[A-Z_][A-Z0-9_]* *[?]=/ && desc != "" { n = split($$0, kv, / *[?]= */); def = (n > 1 && kv[2] != "") ? kv[2] : "vazio"; \
+			if (def ~ /[$$][(](shell|if) /) def = "calculado, veja o Makefile"; \
+			if (!found++) printf "\n\033[1mVariáveis (sobrescreva com make ALVO VAR=valor)\033[0m\n"; \
+			printf "  \033[36m%-20s\033[0m %s (padrão: %s)\n", kv[1], desc, def } \
+		{ desc = "" }' $(MAKEFILE_LIST)
+	@printf "\nUso: make \033[36mALVO\033[0m [VAR=valor]\n"
+
+##@ Ambiente e dependências
 
 check-deps: ## Diagnóstico do ambiente (não altera nada)
 	@bash scripts/check-deps.sh
@@ -58,7 +75,7 @@ build: ## Build de produção em public/
 clean: ## Remove public/, resources/_gen/, .hugo_build.lock, reports/, .mermaid-out/
 	rm -rf public resources/_gen .hugo_build.lock reports .mermaid-out
 
-## Conteúdo
+##@ Conteúdo
 
 new: new-post ## Atalho de new-post
 
@@ -118,7 +135,7 @@ optimize-images: ## oxipng nos PNGs novos ou alterados
 	@files="$$( { git diff --name-only --diff-filter=AM HEAD; git ls-files --others --exclude-standard; } | grep -Ei '\.png$$' | sort -u)"; \
 	if [ -z "$$files" ]; then echo "nenhum PNG novo ou alterado"; else $(RUN) oxipng -o 4 --strip safe $$files; fi
 
-## Versão em inglês (en-US): tradução local, antes do commit (skill traduzir-conteudo)
+##@ Versão em inglês (en-US): tradução local, antes do commit (skill traduzir-conteudo)
 
 i18n-status: ## Situação das traduções (falta, desatualizada, rascunho, órfã)
 	@$(NODE) scripts/i18n.mjs status
@@ -141,7 +158,7 @@ i18n-sync-fm: ## Copia do pt-BR os campos não traduzíveis do front matter (tag
 prosa-en: ## Texto corrido da tradução, para revisão gramatical em inglês: SLUG="slug1 slug2"
 	@$(NODE) scripts/i18n.mjs prosa $(SLUG)
 
-## Qualidade e manutenção
+##@ Qualidade e manutenção
 
 lint-md: ## Lint de Markdown (markdownlint-cli2)
 	$(RUN) markdownlint-cli2 $(MD_LINT)

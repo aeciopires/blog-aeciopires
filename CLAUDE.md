@@ -185,3 +185,5 @@
 - Search Console da versão em inglês: `docs/cloudflare.md`, seção 10
 - `PLANS/blog-migration/PLAN.md` (decisões da migração) · `PLANS/blog-migration/IMPLEMENTACAO.md` (desvios e status)
 - Diagramas: sempre Mermaid; validar com `make validate-diagrams` antes do commit.
+
+**Help do Makefile:** o `make help` (alvo padrão) do Makefile é autodocumentado: lista os alvos por seção e as variáveis que podem ser sobrescritas, lidos dos comentários `## Descrição`. Coloque `## Descrição` na linha de um alvo novo (`##@ Nome` inicia uma seção) e na linha acima de uma nova variável `VAR ?= valor` (na mesma linha o comentário adiciona espaços ao valor); explicações comuns usam um único `#`.
