@@ -46,7 +46,7 @@
 - Versão em inglês (obrigatória para tudo que é publicado): `index.en.md`/`_index.en.md` no mesmo diretório, mesmo slug
   (`/en/<slug>/`). Traduz só `title`/`description`/texto; código, comandos, código em linha, URLs e parâmetros técnicos
   de shortcodes IDÊNTICOS ao pt-BR (só linhas inteiras de comentário podem ser traduzidas); links internos `/slug/` →
-  `/en/slug/`; `aliases`/`wp_id` só no pt-BR; demais campos do front matter iguais (`make i18n-sync-fm`).
+  `/en/slug/`; versículo da Bíblia Online na NVI (`bibliaonline.com.br/nvi/…`) → NIV no en (`/niv/…`, mesmo livro/capítulo/versículos); `aliases`/`wp_id` só no pt-BR; demais campos do front matter iguais (`make i18n-sync-fm`).
   Mudou o pt-BR → atualize e carimbe a tradução no mesmo commit (pre-commit e CI bloqueiam; nunca `--no-verify`).
   Corrigiu um comando no pt-BR → mesma correção no en (o check exige). Nunca edite o pt-BR para passar no check.
 - Erros achados ao traduzir/revisar (gramática, digitação, Markdown quebrado, texto que contradiz o código do post,

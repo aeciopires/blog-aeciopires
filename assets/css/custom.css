@@ -632,6 +632,19 @@ figure.logo-post img {
   max-width: 100%;
 }
 
+/* Prévia de uma imagem para baixar (ex.: a-carta-de-amor-do-pai): miniatura centralizada, sem ocupar
+   a largura toda; o clique abre a imagem inteira (zoom do tema).
+   Uso: {{< figure src="feature.png" alt="..." figureClass="previa-imagem" >}} */
+figure.previa-imagem {
+  margin: 1rem auto;
+  max-width: min(20rem, 100%);
+}
+
+figure.previa-imagem img {
+  width: 100%;
+  height: auto;
+}
+
 /* Ordenação dos posts da home (layouts/partials/recent-articles/cardview.html +
    assets/js/ordenar-home.js): botões em grupo, só um ativo por vez. */
 .ordenar-home {
