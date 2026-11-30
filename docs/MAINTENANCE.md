@@ -106,7 +106,7 @@ Imagens do bundle são compartilhadas (não duplique). Nome, foto e perfis do au
 
 - uma página publicada não tem tradução, ou uma tradução não tem original;
 - a tradução está **desatualizada**: o `sourceHash` gravado no `index.en.md` não bate com o hash do pt-BR (título, descrição e corpo). Qualquer mudança no texto pt-BR exige atualizar e carimbar a tradução;
-- comandos e links divergem: blocos de código (só linhas que são inteiramente comentário podem ser traduzidas), código em linha, URLs externas, imagens, `src` de shortcodes e `ref` têm de ser **idênticos**; links internos `/slug/` têm de virar `/en/slug/`; mesma sequência de shortcodes e mesma estrutura de títulos;
+- comandos e links divergem: blocos de código (só linhas que são inteiramente comentário podem ser traduzidas), código em linha, URLs externas, imagens, `src` de shortcodes e `ref` têm de ser **idênticos** (exceção: versículo da Bíblia Online na NVI, `bibliaonline.com.br/nvi/…`, vira a NIV no en, `/niv/…`, com o mesmo livro, capítulo e versículos); links internos `/slug/` têm de virar `/en/slug/`; mesma sequência de shortcodes e mesma estrutura de títulos;
 - o front matter difere nos campos não traduzíveis (slug, date, lastmod, draft, tags, categories, show*); `aliases` e `wp_id` são só do pt-BR;
 - `i18n/en.yaml` não tem as mesmas chaves `blog.*` de `i18n/pt-BR.yaml`, os menus divergem, ou um layout (do tema ou próprio) usa uma chave de i18n sem texto em pt-BR ou en (pega chave nova do Blowfish após atualizar).
 

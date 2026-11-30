@@ -52,6 +52,8 @@ paralelo); depois rode `make check-i18n` e `make validate` uma vez só (vários 
 - ✔ **Código em linha** (`` `...` ``) idêntico.
 - ✔ **Links externos idênticos** (mesmas URLs, mesma quantidade), inclusive "(cópia arquivada)", que vira
   "(archived copy)". Recurso só em português? Pode acrescentar "(in Portuguese)" ao texto do link.
+  Única exceção: versículo da Bíblia Online na NVI (`https://www.bibliaonline.com.br/nvi/sl/139/1`) vira a NIV
+  no en (`https://www.bibliaonline.com.br/niv/sl/139/1`), com o mesmo livro, capítulo e versículos (o check confere).
 - ✔ **Links internos:** `/slug/` no pt-BR vira `/en/slug/` (a tradução existe, o check garante), exceto para
   conteúdo `bilingue: true`, que continua `/slug/`; arquivos
   (`/wp-content/uploads/...`, qualquer caminho com extensão) ficam iguais; `{{< ref >}}` fica igual (o Hugo já

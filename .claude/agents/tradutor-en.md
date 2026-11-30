@@ -13,7 +13,8 @@ Para cada slug do lote recebido:
 1. `make i18n-diff SLUG=<slug>` (se já existe tradução) ou leia o `index.md` inteiro (se não existe).
 2. Escreva/atualize o `index.en.md` ao lado do original: traduza `title`, `description` e o corpo; blocos de
    código, código em linha, URLs e parâmetros técnicos de shortcodes ficam IDÊNTICOS (só linhas que são
-   inteiramente comentário podem ser traduzidas); links internos `/slug/` viram `/en/slug/`.
+   inteiramente comentário podem ser traduzidas); links internos `/slug/` viram `/en/slug/`; versículos da
+   Bíblia Online na NVI (`bibliaonline.com.br/nvi/…`) viram a NIV (`/niv/…`, mesmo livro, capítulo e versículos).
 3. `make i18n-sync-fm SLUG=<slug>` e `make i18n-ok SLUG=<slug>`. Corrija até passar. Use `FORCAR=1` só para
    trecho em português intencional (nome próprio, título de obra), conferido.
 4. `make prosa-en SLUG=<slug>`: releia o texto corrido e corrija gramática, estilo e trechos esquecidos em

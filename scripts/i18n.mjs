@@ -23,6 +23,8 @@
 //    (URLs herdadas do WordPress); todo o resto (slug, date, lastmod, draft, tags, categories, show*...) igual;
 //  - blocos de código: iguais, linha a linha, exceto linhas que são só comentário (#, //), que podem ser traduzidas;
 //  - código em linha (`...`), URLs externas, imagens, src de figuras e a sequência de shortcodes: iguais;
+//    exceção: versículos da Bíblia Online na NVI (bibliaonline.com.br/nvi/...) apontam no en para a NIV
+//    (/niv/...), a mesma tradução em inglês, com o mesmo livro, capítulo e versículos (externoEn);
 //  - links internos: /slug/ no pt vira /en/slug/ no en (arquivos com extensão, como /wp-content/..., ficam iguais);
 //    a âncora (/slug/#secao) não é comparada, porque o id vem do título, que é traduzido;
 //  - títulos (#, ##...): mesma quantidade por nível;
@@ -177,6 +179,9 @@ function caminhosBilingues() {
   return _bilingues;
 }
 
+// Link externo do pt como deve aparecer no en: só a NVI da Bíblia Online muda (para a NIV, em inglês).
+const externoEn = (u) => u.replace(/^https:\/\/www\.bibliaonline\.com\.br\/nvi\//, "https://www.bibliaonline.com.br/niv/");
+
 function internoEn(u) {
   const [caminho] = u.split(/[?#]/);
   if (/\.[a-z0-9]{2,5}$/i.test(caminho)) return u;
@@ -279,7 +284,7 @@ function verificarPar(pt) {
     }
   };
   comparar("códigos em linha (`...`)", ea.codigoLinha, eb.codigoLinha);
-  comparar("links externos", ea.urls, eb.urls);
+  comparar("links externos", ea.urls.map(externoEn), eb.urls);
   const semAncora = (u) => u.replace(/#.*$/, "");
   comparar("links internos (/slug/ no pt = /en/slug/ no en)", ea.internos.map(internoEn).map(semAncora), eb.internos.map(semAncora));
   comparar("imagens", ea.imagens, eb.imagens);
