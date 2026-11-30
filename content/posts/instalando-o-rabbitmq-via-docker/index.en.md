@@ -7,11 +7,11 @@ draft: false
 categories: ["devops", "docker", "tutoriais"]
 tags: ["docker", "rabbitmq"]
 description: "RabbitMQ is a queue management service for receiving and delivering messages between applications, even if they were developed in…"
-sourceHash: "1ea43f184a99173c"
+sourceHash: "c5d5b6073ec86316"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** commands tested with the `rabbitmq:4-management` image (RabbitMQ 4.4.1 and `rabbitmqadmin` 2.35.0): listings, creating an exchange, a queue, and a binding, users and permissions, exporting and importing definitions, and reading messages. No changes were needed.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 [RabbitMQ](https://www.rabbitmq.com/) is a queue management service for receiving and delivering messages between applications, even if they were developed in different programming languages. It is free, and its source code is open and available at: [https://github.com/rabbitmq](https://github.com/rabbitmq).

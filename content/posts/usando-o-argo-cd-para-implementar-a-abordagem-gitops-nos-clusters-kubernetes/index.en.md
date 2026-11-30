@@ -7,15 +7,11 @@ draft: false
 categories: ["cluster", "devops", "docker", "git", "gitops", "kubernetes", "tutoriais"]
 tags: ["argocd", "docker", "git", "kubernetes", "linux"]
 description: "GitOps is an operational framework that takes DevOps best practices used throughout the application lifecycle, such as version control…"
-sourceHash: "c5551f7fab9d56f8"
+sourceHash: "f598c71f30f5f579"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 29, 2026:** Argo CD 3.6.3, which fixes serious security flaws in 3.6.2 (the stable manifest already uses this version). Tested on a kind cluster (Kubernetes 1.37) with CLI 3.6.3: installation, login, guestbook, sync, history, sync policies, and the Helm chart with --release-name. In 3.6.3, the Helm release name must be a valid name (lowercase letters, digits, - and .).
-{{< /alert >}}
-
-{{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** Argo CD 3.6.2 (`stable` manifest and CLI), tested on two kind clusters (Kubernetes 1.37 and 1.36): guestbook, sync, rollback, sync policies, deploying the Helm chart to the other cluster, and self-heal. The author's sample repository no longer exists; the guestbook app now comes from the official `argoproj/argocd-example-apps` repository and the kube-pires chart from GitLab (`gitlab.com/aeciopires/kube-pires`, `helm-chart` directory). Added a tip on registering a kind cluster in Argo CD.
+**Updated on:** November 29, 2026
 {{< /alert >}}
 
 ## **About GitOps**

@@ -7,15 +7,11 @@ draft: false
 categories: ["cluster", "devops", "docker", "git", "gitops", "tutoriais"]
 tags: ["docker", "fluxcd", "git", "kubernetes", "linux"]
 description: "In another tutorial, I talked about the GitOps approach and using ArgoCD... I recommend reading it to understand some concepts before moving on to using…"
-sourceHash: "1d0966671aadafb7"
+sourceHash: "c45253d9b6c96357"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 21, 2026:** fixed the `GITHUB_REPO` variable example (`flux bootstrap github --repository` takes the repository name, not the URL), and Flux is now described as a CNCF graduated project (since November 2022).
-{{< /alert >}}
-
-{{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** tested with Flux 2.10.1 on a kind cluster (Kubernetes 1.37), using the official example repository: cert-manager 1.21.3, Envoy Gateway and podinfo 6.17.0 installed, and `curl` through the Gateway responding. The GitHub bootstrap was not tested because it requires a real token and repository. Updated the Kubernetes version requirement (Flux 2.10 supports 1.35 to 1.37), the links now point to the official example repository (the author's fork no longer exists), and the removal now deletes the Gateway before the namespaces.
+**Updated on:** November 21, 2026
 {{< /alert >}}
 
 In another [tutorial](/en/usando-o-argo-cd-para-implementar-a-abordagem-gitops-nos-clusters-kubernetes/), I talked about the [GitOps](https://www.gitops.tech/) approach and using [ArgoCD](https://argoproj.github.io/argo-cd/)... I recommend reading it to understand some concepts before moving on to the tool that will be explained here.

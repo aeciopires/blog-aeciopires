@@ -11,7 +11,7 @@ wp_id: 2929
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 08/10/2026:** incluído o aviso sobre a licença do Vault, que a partir da versão 1.15.0 passou a ser a Business Source License (BSL) 1.1, e não mais uma licença de código aberto.
+**Atualizado em:** 08/10/2026
 {{< /alert >}}
 
 Este é o primeiro post de uma série sobre o [Hashicorp Vault](https://www.hashicorp.com/products/vault). Confira os próximos posts nos links abaixo.

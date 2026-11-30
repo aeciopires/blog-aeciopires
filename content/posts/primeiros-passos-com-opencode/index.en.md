@@ -2,13 +2,17 @@
 title: "OpenCode with Ollama: an open source coding agent running on your computer"
 slug: "primeiros-passos-com-opencode"
 date: 2026-11-29T11:54:30-03:00
-lastmod: 2026-11-29T11:54:30-03:00
+lastmod: 2026-11-30T02:37:47-03:00
 draft: false
 categories: ["ia", "tutoriais"]
 tags: ["ia", "llm", "ollama", "mcp"]
 description: "How to install OpenCode 2 on Ubuntu and macOS, use local Ollama models, set up agents, permissions, skills, and MCP, and avoid sending code to the cloud."
-sourceHash: "75153003bdef4d92"
+sourceHash: "643cc6d78a7ee2e4"
 ---
+
+{{< alert icon="circle-info" >}}
+**Updated on:** November 30, 2026
+{{< /alert >}}
 
 {{< figure src="feature.png" alt="OpenCode 2.4.2 web interface with a session called correction media in calculadora.py. The agent explains that the media function adds 1 too many, uses the Edit, Execute, and Shell tools, and concludes that the fix worked, showing media([2, 4, 6]) equal to 4.0. The footer shows the Build agent, the Ollama qwen3.5:4b model, the Rapido variant, 13 seconds, and 54.6 tokens per second" caption="OpenCode fixed a bug and ran the test using an Ollama model on my laptop, in 13 seconds." >}}
 
@@ -18,7 +22,9 @@ In the post [Getting started with Ollama](/en/primeiros-passos-com-ollama/), I g
 
 That car is [OpenCode](https://opencode.ai), an open source coding agent (MIT license) that runs in the terminal, in the browser, and as a desktop app. It reads your project, edits files, runs commands and tests, and works with several model providers, including local Ollama, which it **finds by itself**.
 
-In this post, I show how to install OpenCode 2 on Ubuntu and macOS, use it with Ollama models, make the answers fast on an ordinary computer, and set up rules, permissions, skills, and MCP. The commands were tested on Ubuntu 26.04 with OpenCode 2.4.2, Ollama 0.40.19, and the `qwen3.5:4b` model, on a 6 GB NVIDIA RTX 3050 GPU. I also share the gotchas I ran into: one of them would send your code to the cloud without you noticing, and another shows how an agent can get around a badly configured permission.
+In this post, I show how to install OpenCode 2 on Ubuntu and macOS, use it with Ollama models, make the answers fast on an ordinary computer, and set up rules, permissions, skills, and MCP. I also share the gotchas I ran into: one of them would send your code to the cloud without you noticing, and another shows how an agent can get around a badly configured permission.
+
+{{< ambiente-teste >}}
 
 ## Understanding it through analogies
 
@@ -58,19 +64,20 @@ OpenCode talks to Ollama through the OpenAI-compatible API, at `127.0.0.1:11434`
 ## What you need
 
 - Ollama installed and a model with the `tools` capability (for example, `qwen3.5:4b`), as I showed in the [Ollama post](/en/primeiros-passos-com-ollama/).
-- Enough context for the agent's system prompt, which is about 7 thousand tokens. The [OpenCode page in the Ollama documentation](https://docs.ollama.com/integrations/opencode) recommends **64 thousand tokens or more**. On my 6 GB GPU, I used `OLLAMA_CONTEXT_LENGTH=32768`, which keeps `qwen3.5:4b` 100% on the GPU and was enough for the small tasks in this post. For larger projects, increase the context (see the "Context size" section of the Ollama post).
+- Enough context for the agent's system prompt, which is about 7 thousand tokens. For agents, use the value recommended in the [context size](/en/primeiros-passos-com-ollama/#context-size) table of the Ollama post. In this post, I used `OLLAMA_CONTEXT_LENGTH=32768`, which keeps `qwen3.5:4b` 100% on my laptop's GPU and was enough for the small tasks; for larger projects, increase the context.
 - A project versioned with Git. Agents edit files; with Git, any damage can be undone with `git diff` and `git checkout`.
 
 ## Installing on Ubuntu and macOS
 
 In November 2026, OpenCode has two lines: 1.x and 2.x. The [official documentation](https://opencode.ai/docs/) already teaches how to install **2.x**, which changed the configuration format (see the [migration guide](https://opencode.ai/docs/migrate-v1)). Watch out: the old npm package (`opencode-ai`) and some tutorials, including the "Manual setup" section of the Ollama page, are still for version 1, and their configuration examples do not work with 2.x.
 
-The official installer is a script. As I always do, I download it, read it, and only then run it. The `--version` option pins the version tested in this post:
+The official installer is a script. As I always do, I download it, read it, and only then run it. The `OPENCODE_VERSION` variable holds the tested version (the one in the box at the beginning of the post), and the `--version` option installs that version:
 
 ```bash
+OPENCODE_VERSION="2.4.2"
 curl -fsSL https://opencode.ai/v2/install -o install-opencode.sh
 less install-opencode.sh
-bash install-opencode.sh --version 2.4.2
+bash install-opencode.sh --version "$OPENCODE_VERSION"
 ```
 
 The script does not use `sudo`: it installs the binary in `~/.opencode/bin` and adds that folder to the `PATH` in your shell configuration file (`~/.bashrc` or `~/.zshrc`). Open a new terminal and check:
@@ -165,7 +172,7 @@ opencode run -m ollama/qwen3.5:4b "Leia o arquivo calculadora.py e diga, em uma 
 The answer was right ("The `media` function is wrong because it adds 1 to the final result..."), but it took **4 minutes**. The culprit is reasoning, which `qwen3.5` leaves on by default, as I explained in the Ollama post.
 
 {{< alert >}}
-**The Ollama shortcut.** `ollama launch opencode --model qwen3.5:4b` also works with OpenCode 2.4.2: it opens the interface with the chosen model, without writing configuration files. But the no-reasoning variant I show next only exists in `opencode.json`.
+**The Ollama shortcut.** `ollama launch opencode --model qwen3.5:4b` also works with the tested version: it opens the interface with the chosen model, without writing configuration files. But the no-reasoning variant I show next only exists in `opencode.json`.
 {{< /alert >}}
 
 ## Making the local model fast
@@ -261,18 +268,7 @@ git diff
 **Gotcha 2: in version 2, the default is to allow everything.** According to the [permissions documentation](https://opencode.ai/docs/permissions/), the default policy allows edits and shell commands without asking (only `.env` files ask for confirmation). In one of my tests, the model tried to **edit a file I had only asked it to read**. Set up permissions before using the agent on a real project.
 {{< /alert >}}
 
-Permissions live in `opencode.json`, in a list of rules where **the last matching rule wins**. I added to the file:
-
-```json
-  "permissions": [
-    { "action": "edit", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "python3 test_calculadora.py", "effect": "allow" },
-    { "action": "shell", "resource": "git status*", "effect": "allow" },
-    { "action": "shell", "resource": "git diff*", "effect": "allow" },
-    { "action": "shell", "resource": "git push*", "effect": "deny" }
-  ]
-```
+Permissions live in `opencode.json`, in the `permissions` list, where **the last matching rule wins**. Add the `permissions` part of the [complete file](#the-complete-file), at the end of the post, to your file. In the rules I used, editing and running commands ask for confirmation (`ask`), except the project test, `git status`, and `git diff` (`allow`); `git push` is forbidden (`deny`).
 
 | Effect | Meaning |
 |---|---|
@@ -300,20 +296,7 @@ The model ignored `AGENTS.md` and tried to push. The `deny` rule blocked it, and
 
 ## Skills
 
-OpenCode follows the [open Agent Skills standard](https://agentskills.io/home) and looks for skills in `.opencode/skills/` (project) and `~/.config/opencode/skills/` (yours). To make life easier for those who use more than one agent, it also reads the `.claude/skills/` and `.agents/skills/` folders. I reused the `explicar-comando` skill (explain a command) from the [LLMs and harnesses](/en/llms-e-harness-para-iniciantes/) post, in `.opencode/skills/explicar-comando/SKILL.md`:
-
-```markdown
----
-name: explicar-comando
-description: Explica um comando de terminal (Linux, Docker, Kubernetes) para iniciantes. Use quando pedirem para explicar o que um comando faz.
----
-
-# Explicar comando
-
-1. Mostre o comando em um bloco de código.
-2. Explique cada parte (programa, subcomando, opções) em uma lista, em português do Brasil.
-3. Termine com uma linha "Cuidado:" se o comando apagar, sobrescrever ou expor algo; senão, escreva "Comando seguro para testar."
-```
+OpenCode follows the [open Agent Skills standard](https://agentskills.io/home) and looks for skills in `.opencode/skills/` (project) and `~/.config/opencode/skills/` (yours). To make life easier for those who use more than one agent, it also reads the `.claude/skills/` and `.agents/skills/` folders. I reused the `explicar-comando` skill (explain a command) from the [LLMs and harnesses](/en/llms-e-harness-para-iniciantes/#skills-the-manual-in-the-glove-box) post: the same `SKILL.md` from there, copied to `.opencode/skills/explicar-comando/SKILL.md`.
 
 ```bash
 opencode run "Explique o comando: docker run --rm -p 8080:80 nginx"
@@ -323,19 +306,7 @@ Even without naming the skill, the agent loaded it based on its description (the
 
 ## MCP: connecting external tools
 
-For MCP, I repeated the time server test from the previous post (it requires [uv](https://docs.astral.sh/uv/) to be installed). In OpenCode 2, servers go under `mcp.servers` in `opencode.json`:
-
-```json
-  "mcp": {
-    "servers": {
-      "time": {
-        "type": "local",
-        "command": ["uvx", "mcp-server-time==2026.11.27", "--local-timezone=America/Sao_Paulo"],
-        "codemode": false
-      }
-    }
-  }
-```
+For MCP, I repeated the time server test from the previous post (it requires [uv](https://docs.astral.sh/uv/) to be installed). In OpenCode 2, servers go under `mcp.servers` in `opencode.json`. Add the `mcp` part of the [complete file](#the-complete-file) to your file: the `time` server, with a pinned version, and `"codemode": false`, which I explain below.
 
 ```bash
 opencode run "Que horas são agora em São Paulo? Use a ferramenta de horário."
@@ -355,7 +326,15 @@ The security precautions for MCP servers I listed in the [LLMs and harnesses](/e
 
 ## The complete file
 
-The `opencode.json` I used in the final tests, putting it all together:
+The `opencode.json` I used in the final tests, putting it all together. Its parts, and the sections that explain each one:
+
+| Part | What it does | Section |
+|---|---|---|
+| `model` | The default model, without a variant | Making the local model fast |
+| `agents` | Each agent's model (Build and Plan), with the `#rapido` variant | Making the local model fast |
+| `providers.ollama.models` | Creates the `rapido` variant, without reasoning | Making the local model fast |
+| `permissions` | What the agent may do without asking; the last matching rule wins | Permissions |
+| `mcp.servers.time` | The time MCP server, with a pinned version and Code Mode turned off | MCP |
 
 ```json
 {
@@ -419,7 +398,7 @@ If you use several providers, several tools (OpenCode, Claude Code...), or want 
 ## Updating and uninstalling
 
 ```bash
-# Update to the newest version (or pass the version: opencode upgrade 2.4.2)
+# Update to the newest version (or pin one: opencode upgrade "$OPENCODE_VERSION")
 opencode upgrade
 
 # Show what would be removed, without removing anything

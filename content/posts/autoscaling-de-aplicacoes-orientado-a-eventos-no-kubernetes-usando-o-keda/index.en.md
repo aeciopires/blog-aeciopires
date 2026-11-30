@@ -7,11 +7,11 @@ draft: false
 categories: ["cluster", "devops", "docker", "git", "gitops", "kubernetes", "prometheus", "tutoriais"]
 tags: ["docker", "git", "helm", "kubernetes", "linux"]
 description: "Keda is a Kubernetes-based Event Driven Autoscaler. With KEDA, you can drive the scaling of any pod in Kubernetes based on the…"
-sourceHash: "11885b416a0c8f4e"
+sourceHash: "6672b3712326ff4c"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** KEDA 2.21.1 (supports Kubernetes 1.34 to 1.36), tested on a kind 1.36 cluster with metrics-server 0.9.0: the ScaledObject scaled from 2 to 30 replicas during the cron window. The permission error during installation no longer occurs in this version. Uninstallation follows the order recommended by the official documentation.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 [Keda](https://keda.sh/) is a [Kubernetes](https://kubernetes.io/)-based _Event Driven Autoscaler_. With KEDA, you can drive the scaling of any pod in Kubernetes based on the number of events that need to be processed.

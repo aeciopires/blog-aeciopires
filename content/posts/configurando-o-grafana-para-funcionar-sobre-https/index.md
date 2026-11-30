@@ -10,11 +10,11 @@ description: "Neste tutorial será mostrado como configurar o Grafana para funci
 wp_id: 999
 ---
 
-{{< figure src="/wp-content/uploads/2016/05/Captura-de-tela-de-2016-05-26-171923-1024x500.png" alt="Captura de tela de 2016-05-26 17:19:23" caption="Captura de tela de 2016-05-26 17:19:23" >}}
-
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** testado com o Grafana 13.3.1 instalado pelo repositório APT oficial no Ubuntu 24.04. Seguindo o post original, o serviço não subia porque o usuário `grafana` não conseguia ler a chave; foi incluído o ajuste de dono e permissões da documentação oficial. Também ficou claro que a alteração do `grafana.ini` é só na seção `[server]`.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
+
+{{< figure src="/wp-content/uploads/2016/05/Captura-de-tela-de-2016-05-26-171923-1024x500.png" alt="Captura de tela de 2016-05-26 17:19:23" caption="Captura de tela de 2016-05-26 17:19:23" >}}
 
 Neste tutorial será mostrado como configurar o Grafana para funcionar sobre HTTPS, usando um certificado autoassinado.
 

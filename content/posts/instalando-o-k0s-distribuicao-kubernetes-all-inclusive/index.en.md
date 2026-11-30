@@ -7,11 +7,11 @@ draft: false
 categories: ["cluster", "devops", "kubernetes", "tutoriais"]
 tags: ["containers", "docker", "k0s", "kubernetes", "linux"]
 description: "k0s is a Kubernetes distribution with all the features it needs to work in a single, small binary written in Go, which provides…"
-sourceHash: "247db0574f746c3a"
+sourceHash: "b30ae0c05161cb5a"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** commands tested with k0s v1.37.2+k0s.1 (installed via `get.k0s.sh`) on two Ubuntu 24.04 machines with systemd, simulated in containers with the IPs used in this post: controller, kubectl, `admin.conf`, token, worker join, a test pod running on the worker, and `stop`/`reset`. No changes were needed.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 [k0s](https://k0sproject.io/) is a [Kubernetes](https://kubernetes.io/) distribution with all the features it needs to work in a single, small binary written in the [Go language](https://golang.org/), which makes installing and maintaining the cluster simple. The correct pronunciation is [_kay-zero-ess_](https://docs.k0sproject.io/v0.11.1/FAQ/), and it aims to reduce the technical effort and hassle of installing a Kubernetes cluster, which is why its name alludes to " **Zero** **Friction**".

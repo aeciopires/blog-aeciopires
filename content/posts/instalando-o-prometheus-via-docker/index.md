@@ -11,7 +11,7 @@ wp_id: 2198
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** comandos testados com a imagem `prom/prometheus` (Prometheus 3.16.0): o `prometheus.yml` deste post passa no `promtool check config`, e o alvo `172.17.0.1:9090` aparece como `up`. Nenhuma alteração foi necessária.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 O [Prometheus](https://prometheus.io) é um kit de ferramentas de monitoramento e alerta de sistemas de código aberto inspirado no [BorgMon](https://landing.google.com/sre/sre-book/chapters/practical-alerting/) (o sistema de monitoramento do [Borg](https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/), plataforma de gerenciamento de conteiners do Google que inspirou o desenvolvimento do [Kubernetes](https://kubernetes.io/)).

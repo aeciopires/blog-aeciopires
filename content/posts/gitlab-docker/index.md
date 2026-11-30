@@ -11,7 +11,7 @@ wp_id: 1516
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** comando testado com a imagem `gitlab/gitlab-ce:latest` (GitLab CE 19.6.1): inicialização, mensagem "Thank you for using GitLab Docker Image!" no log, tela de login e senha inicial do root no arquivo `initial_root_password`. Nenhuma alteração foi necessária.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 Na página [https://docs.gitlab.com/install/docker/](https://docs.gitlab.com/install/docker/) tem várias informações acerca das imagens [Docker](http://docker.com) oficiais do [GitLab](https://gitlab.com) (ferramenta web para versionamento usando o Git).

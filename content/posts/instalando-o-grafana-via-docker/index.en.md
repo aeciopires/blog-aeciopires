@@ -7,11 +7,11 @@ draft: false
 categories: ["docker", "grafana"]
 tags: ["docker", "grafana"]
 description: "Based on the pages below from the Grafana documentation on installing with Docker, I put together the following tutorial to install it."
-sourceHash: "e4da4fef52bf9227"
+sourceHash: "1ac9be0bfeb45bed"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** commands tested with the `grafana/grafana` image (Grafana 13.3.1) over HTTP and HTTPS, using a certificate generated as in the post [Configuring Grafana to run over HTTPS](/en/configurando-o-grafana-para-funcionar-sobre-https/). No changes were needed: the `chown 472:472` in this post already ensures that Grafana can read the files.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 Based on the pages below from the Grafana documentation on installing with Docker, I put together the following tutorial to install it.

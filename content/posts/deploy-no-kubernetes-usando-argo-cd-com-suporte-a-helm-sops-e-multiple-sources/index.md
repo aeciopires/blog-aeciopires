@@ -11,7 +11,7 @@ wp_id: 2826
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** o recurso *Multiple Sources*, anunciado aqui na versão 2.6.0-rc1, hoje faz parte da versão estável do Argo CD (3.6.2). Veja a [documentação oficial](https://argo-cd.readthedocs.io/en/stable/user-guide/multiple_sources/). O texto abaixo foi mantido como registro histórico.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 Em outro [tutorial](/usando-o-argo-cd-para-implementar-a-abordagem-gitops-nos-clusters-kubernetes/), eu falei sobre a abordagem [GitOps](https://www.gitops.tech/) e uso do [Argo CD](https://argoproj.github.io/argo-cd/) para deploy de aplicações em clusters [Kubernetes](https://kubernetes.io/)… Recomendo a leitura para entender alguns conceitos antes de partir para o assunto que será explicado aqui.

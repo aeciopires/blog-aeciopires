@@ -10,9 +10,11 @@ description: "O Terraform é uma ferramenta para construir, alterar e configurar
 wp_id: 1726
 ---
 
-Ilustração do blog da HashiCorp: [ver a imagem na fonte](https://www.datocms-assets.com/2885/1506457071-blog-terraform-list.svg).
+{{< alert icon="circle-info" >}}
+**Atualizado em:** 03/10/2026
+{{< /alert >}}
 
-**Atualizado em**:**03 de outubro de 2026**
+Ilustração do blog da HashiCorp: [ver a imagem na fonte](https://www.datocms-assets.com/2885/1506457071-blog-terraform-list.svg).
 
 O [Terraform](https://www.terraform.io) é uma ferramenta para construir, alterar e configurar uma infraestrutura de rede de forma segura e eficiente. Com ele é possível gerenciar serviços de nuvem bem conhecidos, bem como soluções internas personalizadas. Veja a lista completa de serviços de infraestrutura de nuvem suportados em: [https://www.terraform.io/docs/providers/index.html](https://www.terraform.io/docs/providers/index.html).
 

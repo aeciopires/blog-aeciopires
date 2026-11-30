@@ -7,11 +7,11 @@ draft: false
 categories: ["cluster", "devops", "docker", "git", "kubernetes", "tutoriais"]
 tags: ["docker", "git", "helm", "kubernetes"]
 description: "A few months ago, I started studying and published the first post of the series about the Kubernetes Gateway API."
-sourceHash: "b5f152e14f7a2739"
+sourceHash: "e3529dbb2cd6c4d2"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** tested with girus-cli 0.6.1 (the latest release), including through the web interface: `repo add`, `repo list`, `lab list`, `create cluster`, `create lab -f`, running all the tasks of the `gateway-api-install` lab, and removal. The lab was updated in the [repository](https://github.com/aeciopires/mylabs-for-girus-cli) to NGINX Gateway Fabric 2.9.0 (Gateway API v1.7.0), gained automatic validation in each task, and the repository index now uses the format that `girus lab list` in this release recognizes.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 A few months ago, I started studying and published the [first post of the series about the Kubernetes Gateway API](/en/conhecendo-o-kubernetes-gateway-api/).

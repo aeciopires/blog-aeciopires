@@ -7,11 +7,11 @@ draft: false
 categories: ["cluster", "devops", "docker", "git", "gitops", "kubernetes", "prometheus", "tutoriais"]
 tags: ["victoriametrics", "homelab", "observability", "kubernetes", "argocd"]
 description: "VictoriaMetrics is a fast, cost-effective, and scalable time series database. It can be used as long-term remote storage for…"
-sourceHash: "8bf6423fa63823d9"
+sourceHash: "421ef552731601db"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** the versions listed below are the ones from when this post was published. The [learning-victoriametrics](https://github.com/aeciopires/learning-victoriametrics) repository is still being updated (Helm 4, Gateway API instead of ingress-nginx, VictoriaLogs, and VictoriaTraces), and the current versions are in its `mise.toml` and `CHANGELOG.md`. The repository's `make up` was tested on this date on Ubuntu 22.04: VictoriaMetrics 1.156.0 in cluster mode, VictoriaLogs 1.54.0, VictoriaTraces 0.13.0, Grafana 13.3.1, and Kubernetes 1.37, with writing and reading metrics, logs, and traces through `vmauth` working.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 [VictoriaMetrics](https://victoriametrics.com/) is a fast, cost-effective, and scalable time series database. It can be used as long-term remote storage for [Prometheus](https://prometheus.io/).
@@ -30,21 +30,6 @@ Details about this use case can be found at the following links:
 
 But testing VictoriaMetrics in cluster mode is neither easy nor cheap...
 
-To help with that, I just published the [https://github.com/aeciopires/learning-victoriametrics](https://github.com/aeciopires/learning-victoriametrics) repository, which contains automation and documentation on how to create a HomeLab using the following software:
-
-- Kind: 0.27.0
-- Kubernetes: 1.32.0
-- MetalLB: 0.14.9
-- ArgoCD: 3.0.0
-- VictoriaMetrics Cluster (all components): 1.116.0
-- Grafana: 12.0.0
-- AlertManager: 0.28.1
-- Prometheus: 3.3.1
-- Prometheus-Operator: v0.82.0
-- kube-pires: 1.1.0
-- Ingress-Nginx: 1.12.2
-- Cert-manager: 1.17.2
-
-I tested it on Ubuntu 22.04 64-bit, but I also added support for macOS ARM64.
+To help with that, I just published the [https://github.com/aeciopires/learning-victoriametrics](https://github.com/aeciopires/learning-victoriametrics) repository, which contains automation and documentation on how to create a HomeLab.
 
 I hope this helps you learn VictoriaMetrics.

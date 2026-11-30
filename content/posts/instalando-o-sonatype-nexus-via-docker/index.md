@@ -11,7 +11,7 @@ wp_id: 1482
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** comandos testados com a imagem `sonatype/nexus3` (Nexus 3.98.3 Community Edition): inicialização, log, arquivo `admin.password` e login de administrador. Nenhuma alteração foi necessária.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 {{< figure src="/wp-content/uploads/2017/08/nexus.jpg" alt="nexus" >}}

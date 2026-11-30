@@ -11,11 +11,7 @@ wp_id: 2932
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 29/11/2026:** injector vault-k8s 1.8.0 (atualizações de dependências). O chart continua no 0.34.1: o 0.35.0 saiu no GitHub em 27/11/2026, mas ainda não está no repositório Helm oficial. Testado num cluster kind com 3 workers (Kubernetes 1.37): HA com 3 réplicas, armazenamento gcs num emulador local, init, unseal e injeção de um segredo num pod pelo injector 1.8.0.
-{{< /alert >}}
-
-{{< alert icon="circle-info" >}}
-**Atualizado em 21/11/2026:** no values.yaml de exemplo, a regra de anti-afinidade do injector estava fora de `injector.affinity` e era ignorada pelo chart; agora usa o valor padrão do values.yaml oficial do chart 0.34.1. Em 20/11/2026: chart `hashicorp/vault` 0.34.1, Vault 2.2.2 e vault-k8s 1.7.7. Testado num cluster kind com 3 workers (Kubernetes 1.37): HA com 3 réplicas, armazenamento `gcs` (num emulador local da API do GCS), init, unseal, login e configuração do método de autenticação `kubernetes`. O auto-unseal pelo Cloud KMS não pôde ser testado localmente. A conferência do token da service account passou a usar `kubectl describe secret`, porque o kubectl atual não mostra mais o campo `Tokens`. Incluído um aviso sobre o `helm upgrade` com o Helm 4.
+**Atualizado em:** 29/11/2026
 {{< /alert >}}
 
 Este é o segundo post da série sobre o Vault. [Clique aqui para ver o primeiro post](/conhecendo-o-hashicorp-vault/) e conhecer um pouco sobre essa ferramenta.

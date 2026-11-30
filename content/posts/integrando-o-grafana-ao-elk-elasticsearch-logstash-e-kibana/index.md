@@ -11,7 +11,7 @@ wp_id: 1749
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** o teste de acesso foi conferido contra o Elasticsearch 9.5.6: o comando original (HTTP, sem senha) não conecta mais, e o comando com HTTPS, certificado da CA e senha funciona usando `localhost`, o nome que o certificado gerado aceita. O Grafana atual suporta o Elasticsearch 7.17 ou superior, 8.x e 9.x, como já indicado na observação do passo 3.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 {{< figure src="/wp-content/uploads/2016/05/Captura-de-tela-de-2016-05-26-171923-1024x500.png" alt="Captura de tela de 2016-05-26 17:19:23" >}}
@@ -73,7 +73,7 @@ Descrição da imagem: A imagem possui os seguintes campos e valores preenchidos
   - **Max concurrent Shard Requests**: foi preenchido o valor 256, que significa o número de requisições simultâneas que pode ser feita em cada shard do ElasticSearch.
   - **Min time interval**: foi preenchido o valor 10s, que significa o intervalo em segundos entre cada requisição que o Grafana fará ao ElasticSearch para obter os dados.
 
-**Observação:** Este tutorial foi escrito usando a versão 6.x e ElasticSearch 5.6. Os nomes, posição e valores dos campos podem ser diferentes nas versões mais recentes do software. Mas, a princípio, a ideia deste tutorial pode ajudar na configuração. Na revisão de outubro de 2026, a [documentação do Grafana](https://grafana.com/docs/grafana/latest/datasources/elasticsearch/) informava que o data source suporta o Elasticsearch 7.17 ou superior, 8.x, 9.x e o Elastic Cloud Serverless. Com o Elasticsearch 8.x ou superior, use o endereço com **https** no campo **URL** e informe as credenciais e o certificado da autoridade certificadora na seção **Auth**.
+**Observação:** Na revisão de outubro de 2026, a [documentação do Grafana](https://grafana.com/docs/grafana/latest/datasources/elasticsearch/) informava que o data source suporta o Elasticsearch 7.17 ou superior, 8.x, 9.x e o Elastic Cloud Serverless. Com o Elasticsearch 8.x ou superior, use o endereço com **https** no campo **URL** e informe as credenciais e o certificado da autoridade certificadora na seção **Auth**.
 
 A configuração de cada campo é explicada em detalhes na documentação do Grafana: [https://grafana.com/docs/grafana/latest/datasources/elasticsearch/](https://grafana.com/docs/grafana/latest/datasources/elasticsearch/)
 

@@ -7,11 +7,11 @@ draft: false
 categories: ["devops", "kubernetes", "tutoriais", "vault"]
 tags: ["docker", "helm", "kubernetes", "vault"]
 description: "This is the first post in a series about HashiCorp Vault. Check out the next posts at the links below."
-sourceHash: "2532dbeaaac25321"
+sourceHash: "00dd5ac2ee63d1e1"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on October 8, 2026:** added the note about the Vault license, which since version 1.15.0 has been the Business Source License (BSL) 1.1 instead of an open source license.
+**Updated on:** October 8, 2026
 {{< /alert >}}
 
 This is the first post in a series about [HashiCorp Vault](https://www.hashicorp.com/products/vault). Check out the next posts at the links below.

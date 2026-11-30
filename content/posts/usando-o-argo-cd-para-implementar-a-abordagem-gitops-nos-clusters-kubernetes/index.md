@@ -11,11 +11,7 @@ wp_id: 2653
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 29/11/2026:** Argo CD 3.6.3, que corrige falhas de segurança graves da 3.6.2 (o manifesto stable já usa essa versão). Testado num cluster kind (Kubernetes 1.37) com a CLI 3.6.3: instalação, login, guestbook, sync, histórico, políticas de sync e o chart Helm com --release-name. Na 3.6.3, o nome da release Helm precisa ser um nome válido (minúsculas, números, - e .).
-{{< /alert >}}
-
-{{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** Argo CD 3.6.2 (manifesto `stable` e CLI), testado em dois clusters kind (Kubernetes 1.37 e 1.36): guestbook, sync, rollback, políticas de sync, deploy do chart Helm no outro cluster e self-heal. O repositório de exemplo do autor não existe mais; a guestbook agora vem do repositório oficial `argoproj/argocd-example-apps` e o chart kube-pires do GitLab (`gitlab.com/aeciopires/kube-pires`, diretório `helm-chart`). Incluída dica para registrar um cluster kind no Argo CD.
+**Atualizado em:** 29/11/2026
 {{< /alert >}}
 
 ## **Sobre o GitOps**

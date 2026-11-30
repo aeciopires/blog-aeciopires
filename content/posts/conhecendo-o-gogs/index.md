@@ -11,7 +11,7 @@ wp_id: 1780
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** comandos testados com `gogs/gogs:0.14` (0.14.4) e a imagem `postgres` sem tag fixa, que hoje instala o PostgreSQL 19: instalação pelo navegador, login, criação de repositório e clone. Nenhuma alteração foi necessária.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 O [Gogs](https://gogs.io/) é um software de código-fonte aberto que oferece uma interface web para o gerenciamento de repositórios git similar ao [GitHub](http://github.com), [GitLab](http://gitlab.com) e [Bitbucket](http://www.bitbucket.org), só que muito mais simples e leve que os três anteriores. O impressionante é que um conteiner Docker do Gogs estava consumindo apenas 50 MB de memória RAM. Isso é muito bom quando você quiser hospedar repositórios git sem muita complexidade.

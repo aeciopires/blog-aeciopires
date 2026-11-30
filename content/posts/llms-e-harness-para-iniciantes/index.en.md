@@ -2,13 +2,17 @@
 title: "LLMs and harnesses for beginners: prompts, skills, MCP, and model comparison with Ollama"
 slug: "llms-e-harness-para-iniciantes"
 date: 2026-11-29T09:31:29-03:00
-lastmod: 2026-11-29T09:31:29-03:00
+lastmod: 2026-11-30T02:37:47-03:00
 draft: false
 categories: ["ia", "tutoriais"]
 tags: ["ia", "llm", "ollama", "mcp"]
 description: "A beginner's guide to prompts, skills, MCP, RPI, SDD, harnesses, and LLM model comparison, with examples tested on local Ollama."
-sourceHash: "212d33bcb1c67c9f"
+sourceHash: "789a5da22eb9f50e"
 ---
+
+{{< alert icon="circle-info" >}}
+**Updated on:** November 30, 2026
+{{< /alert >}}
 
 {{< figure src="feature.png" alt="promptfoo results comparing the local models qwen3.5:0.8b and qwen3.5:4b on Ollama with three command requests. qwen3.5:0.8b got only docker ps right and missed the Kubernetes and disk space commands; qwen3.5:4b got all three right: docker ps, kubectl get pods --all-namespaces, and df -h. Total: 4 tests passed and 2 failed" caption="Comparing two local models with the same requests: the smaller model got 2 of 3 wrong." >}}
 
@@ -16,7 +20,9 @@ Hello!
 
 In the post [Getting started with Ollama](/en/primeiros-passos-com-ollama/), I showed how to run AI models on your own computer. Right after installing it, you run into an alphabet soup: LLM, harness, prompt, skill, MCP, RPI, SDD, benchmark... And then comes the question everyone asks: **which model (and which tool) should I use?**
 
-In this post, I organize what I learned while studying these topics, in beginner-friendly language and with analogies. And, since I like to see things working, I tested each concept with Ollama on my laptop (Ubuntu 26.04, 6 GB RTX 3050), using free models.
+In this post, I organize what I learned while studying these topics, in beginner-friendly language and with analogies. And, since I like to see things working, I tested each concept with Ollama on my laptop, using free models.
+
+{{< ambiente-teste >}}
 
 ## The big picture (with analogies)
 
@@ -215,7 +221,7 @@ Chat apps ([ChatGPT](https://help.openai.com/en/articles/6825453-chatgpt-release
 
 ### Using a harness with Ollama
 
-The easiest way is `ollama launch`, which configures and opens the harness already pointing to Ollama. In version 0.40.19, the list of integrations (`ollama launch --help`) includes Claude Code, Codex, Copilot CLI, OpenCode, Hermes Agent, Cline, Qwen Code, and VS Code, among others:
+The easiest way is `ollama launch`, which configures and opens the harness already pointing to Ollama. In the tested version (see the "Test environment" box), the list of integrations (`ollama launch --help`) includes Claude Code, Codex, Copilot CLI, OpenCode, Hermes Agent, Cline, Qwen Code, and VS Code, among others:
 
 ```bash
 ollama launch claude
@@ -228,8 +234,8 @@ I preferred to configure Claude Code manually, to understand what happens. Add t
 # Claude Code using Ollama's local models
 claude-local() {
   local modelo="${OLLAMA_AGENT_MODEL:-qwen3.5:4b}"
-  ANTHROPIC_BASE_URL="http://127.0.0.1:11434" \
-  ANTHROPIC_AUTH_TOKEN="ollama" \
+  ANTHROPIC_BASE_URL="${CLAUDE_LOCAL_URL:-http://127.0.0.1:11434}" \
+  ANTHROPIC_AUTH_TOKEN="${CLAUDE_LOCAL_TOKEN:-ollama}" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_DEFAULT_OPUS_MODEL="$modelo" \
   ANTHROPIC_DEFAULT_SONNET_MODEL="$modelo" \
@@ -242,13 +248,13 @@ claude-local() {
 
 | Variable | Purpose |
 |---|---|
-| `ANTHROPIC_BASE_URL` | Sends requests to local Ollama instead of the Anthropic API |
-| `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_API_KEY` | Any token (local Ollama does not validate it) and an empty key, so an Anthropic key is not used |
+| `ANTHROPIC_BASE_URL` | Sends requests to local Ollama instead of the Anthropic API (the `CLAUDE_LOCAL_URL` variable changes the address, as I do in the [LiteLLM](/en/primeiros-passos-com-litellm/) post) |
+| `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_API_KEY` | Any token (local Ollama does not validate it; the `CLAUDE_LOCAL_TOKEN` variable changes the token) and an empty key, so an Anthropic key is not used |
 | `ANTHROPIC_DEFAULT_*_MODEL` and `CLAUDE_CODE_SUBAGENT_MODEL` | Make the internal aliases (`opus`, `sonnet`, `haiku`) and subagents use the local model |
 | `CLAUDE_CODE_MAX_CONTEXT_TOKENS` | Tells Claude Code the model's real context. Without it, Claude Code does not recognize the model, assumes 1 million tokens, and shows a warning at startup |
 
 {{< alert icon="circle-info" >}}
-**A 64-thousand-token context.** A harness's system prompt is large, so agents need **64 thousand tokens of context or more**. Set `OLLAMA_CONTEXT_LENGTH=65536` on the Ollama server, as I showed in the "Configuring Ollama" section of the [previous post](/en/primeiros-passos-com-ollama/). On my 6 GB GPU, `qwen3.5:4b` with 64 thousand tokens stayed 96% on the GPU, and each simple request took 1 to 4 minutes. It works, but be patient and prefer small tasks.
+**Context for agents.** A harness's system prompt is large, so agents need much more context than the Ollama default. Configure the server with the value in the "Coding agents" row of the [context size](/en/primeiros-passos-com-ollama/#context-size) table. With that context, each simple request took 1 to 4 minutes on my laptop. It works, but be patient and prefer small tasks.
 {{< /alert >}}
 
 Usage:
@@ -403,7 +409,7 @@ uv tool install specify-cli
 specify init meu-projeto --integration claude
 ```
 
-I tested it with version 1.4.5: the command created the `.specify/` folder (templates and the constitution) and nine skills in `.claude/skills/`. Inside the agent, the flow is `/speckit-constitution` → `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`.
+In my test (version in the box at the beginning of the post), the command created the `.specify/` folder (templates and the constitution) and nine skills in `.claude/skills/`. Inside the agent, the flow is `/speckit-constitution` → `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`.
 
 **[OpenSpec](https://github.com/Fission-AI/OpenSpec)**, lighter and designed for existing projects, which requires Node.js 22.20 or newer:
 
@@ -412,7 +418,7 @@ cd meu-projeto
 npx @fission-ai/openspec@2.2.0 init --tools claude,opencode --scope project
 ```
 
-In version 2.2.0, it created the `openspec/` folder and seven skills in `.claude/skills/` (and in `.agents/skills/`, for OpenCode). The flow is `/openspec-propose "sua ideia"` → `/openspec-apply-change` → `/openspec-archive-change`. Telemetry is on by default; to turn it off: `npx @fission-ai/openspec@2.2.0 config set telemetry.enabled false`.
+In my test, it created the `openspec/` folder and seven skills in `.claude/skills/` (and in `.agents/skills/`, for OpenCode). The flow is `/openspec-propose "sua ideia"` → `/openspec-apply-change` → `/openspec-archive-change`. Telemetry is on by default; to turn it off: `npx @fission-ai/openspec@2.2.0 config set telemetry.enabled false`.
 
 ### Why so many agent projects fail
 

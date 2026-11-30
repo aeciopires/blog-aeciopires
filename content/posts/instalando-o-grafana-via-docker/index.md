@@ -11,7 +11,7 @@ wp_id: 1678
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** comandos testados com a imagem `grafana/grafana` (Grafana 13.3.1) por HTTP e por HTTPS, usando um certificado gerado como no post [Configurando o Grafana para funcionar sobre HTTPS](/configurando-o-grafana-para-funcionar-sobre-https/). Nenhuma alteração foi necessária: o `chown 472:472` deste post já garante que o Grafana consiga ler os arquivos.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 Observando as páginas abaixo sobre a documentação da instalação do Grafana via Docker, foi elaborado o seguinte tutorial para instalá-lo.

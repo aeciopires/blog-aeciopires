@@ -7,11 +7,11 @@ draft: false
 categories: ["cluster", "devops", "docker", "go", "kubernetes", "tutoriais"]
 tags: ["docker", "git", "helm", "kubernetes", "linux"]
 description: "Locust is an open source tool used for performance/load testing over HTTP and other protocols."
-sourceHash: "70247f579db63bda"
+sourceHash: "8e35769fafef4571"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 21, 2026:** fixed the description of the `--headless` parameter in the parameters table: it disables the web interface and starts the test immediately (according to the official Locust documentation). On November 20, 2026: Locust 2.47.0 with the `deliveryhero/locust` 0.35.0 chart, tested on a kind cluster (Kubernetes 1.37); fixed the `--csv` option of the command-line run, which generated files with a different name from the one used in `kubectl cp`.
+**Updated on:** November 21, 2026
 {{< /alert >}}
 
 [Locust](https://locust.io/) is an open source tool used for performance/load testing over HTTP and other protocols.

@@ -71,6 +71,7 @@ flowchart LR
 | `data/taxonomia.yaml` | Registro de tags, sinônimos e categorias |
 | `data/comments/<slug>.yaml` | Comentários arquivados (somente leitura, sanitizados) |
 | `data/tecnologias.yaml` + `assets/img/logos/` | Banner de tecnologias (`nome`, `logo`, `url` e `legenda` opcional) |
+| `data/ambiente-teste.json` | Ambiente em que cada post foi testado (data, máquina, versões, modelos), mostrado pelo shortcode `ambiente-teste` nos dois idiomas; `scripts/ambiente-teste.mjs` confere se as versões dos comandos batem (`make check-ambiente`) e troca versões (`make ambiente-versao`) |
 | `content/categories/_index.md`, `content/tags/_index.md` | Título em pt-BR das páginas `/categories/` e `/tags/` (sem eles, o Hugo usa o nome interno em inglês) |
 | `assets/css/custom.css` | Visual T9 (vidro, banner, nuvem, comentários) e leitura no computador (fonte e largura do texto em telas ≥ 1024px) |
 | `assets/js/` | JS próprio (giscus, redirecionamentos legados, ajuste e escape da busca em `busca.js`, ordenação e home leve em `ordenar-home.js`) |

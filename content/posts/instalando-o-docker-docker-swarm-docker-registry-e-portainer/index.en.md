@@ -7,11 +7,11 @@ draft: false
 categories: ["docker", "tutoriais"]
 tags: ["containers", "docker", "portainer"]
 description: "Docker can be installed on Ubuntu by following this tutorial:"
-sourceHash: "498dc110e8ff5e1e"
+sourceHash: "fd8a6b0f25ad8b47"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** commands tested: Docker Registry with the `registry:3` image (3.1.2), pushing an image to the local registry, and Portainer CE `lts` (2.45.4) with the `setup_token` shown in the log. No changes were needed.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 ## Installing Docker

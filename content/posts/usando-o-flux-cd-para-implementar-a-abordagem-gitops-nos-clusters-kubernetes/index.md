@@ -11,11 +11,7 @@ wp_id: 2740
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 21/11/2026:** corrigido o exemplo da variável `GITHUB_REPO` (o `flux bootstrap github --repository` recebe o nome do repositório, não a URL) e o Flux passou a ser descrito como projeto graduado pela CNCF (desde novembro de 2022).
-{{< /alert >}}
-
-{{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** testado com Flux 2.10.1 num cluster kind (Kubernetes 1.37), com o repositório de exemplo oficial: cert-manager 1.21.3, Envoy Gateway e podinfo 6.17.0 instalados, e o `curl` pelo Gateway respondendo. O bootstrap no GitHub não foi testado porque exige token e repositório reais. Atualizado o requisito de versão do Kubernetes (o Flux 2.10 suporta 1.35 a 1.37), os links passaram a apontar para o repositório oficial de exemplo (o fork do autor não existe mais) e a remoção agora apaga o Gateway antes dos namespaces.
+**Atualizado em:** 21/11/2026
 {{< /alert >}}
 
 Em outro [tutorial](/usando-o-argo-cd-para-implementar-a-abordagem-gitops-nos-clusters-kubernetes/), eu falei sobre a abordagem [GitOps](https://www.gitops.tech/) e uso do [ArgoCD](https://argoproj.github.io/argo-cd/)... Recomendo a leitura para entender alguns conceitos antes de partir para o uso da ferramenta que será explicada aqui.

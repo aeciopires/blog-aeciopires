@@ -11,7 +11,7 @@ wp_id: 2972
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** testado com Vault 2.2.2, chart 0.34.1 e kind (Kubernetes 1.37): as duas aplicações recebem os segredos pelo Vault Agent. Correções: os arquivos dos deployments agora são criados com `<<'EOF'` (sem aspas, o shell apagava `$k` e `$v` do template do Vault Agent); aviso para liberar o namespace da aplicação no injector; imagem `hello-kubernetes` 1.11.0, que inicia com `node server.js` (não traz mais o `npm`).
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 Este é o quarto post da série sobre o Vault. Você pode ver os posts anteriores clicando nos links a seguir:

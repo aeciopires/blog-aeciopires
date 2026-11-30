@@ -7,11 +7,11 @@ draft: false
 categories: ["cluster", "devops", "docker", "git", "gitops", "kubernetes"]
 tags: ["docker", "helm", "kubernetes", "linux"]
 description: "This is the first post in a series about the Kubernetes Gateway API."
-sourceHash: "88769127c6771787"
+sourceHash: "82b5f090e06a5d32"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** the specification reference was updated to Gateway API v1.7.0 (released on October 29, 2026). The concepts described here are still valid; what's new is in the [release notes](https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.7.0).
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 This is the first post in a series about the [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io).

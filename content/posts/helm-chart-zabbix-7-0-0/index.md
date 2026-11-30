@@ -12,7 +12,7 @@ bilingue: true
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** a versão mais recente do chart é a 8.x. Veja o post da [versão 8.0.0](/helm-chart-zabbix-8-0-0/) e as notas no [Artifact Hub](https://artifacthub.io/packages/helm/zabbix-community/zabbix). Este anúncio foi mantido como registro histórico.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 [English Version]

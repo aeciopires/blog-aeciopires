@@ -11,7 +11,7 @@ wp_id: 2035
 ---
 
 {{< alert icon="circle-info" >}}
-**Atualizado em 20/11/2026:** comandos testados com a imagem `rabbitmq:4-management` (RabbitMQ 4.4.1 e `rabbitmqadmin` 2.35.0): listagens, criação de exchange, fila e binding, usuários e permissões, exportação e importação de definições, e leitura de mensagens. Nenhuma alteração foi necessária.
+**Atualizado em:** 20/11/2026
 {{< /alert >}}
 
 O [RabbitMQ](https://www.rabbitmq.com/) é um serviço de gerenciamento de filas para recebimento e entrega de mensagens entre aplicações, mesmo que tenham sido desenvolvidas em diferentes linguagens de programação. Ele é gratuito e possui o código-fonte aberto e disponível em: [https://github.com/rabbitmq](https://github.com/rabbitmq).

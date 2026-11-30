@@ -7,11 +7,11 @@ draft: false
 categories: ["docker", "git", "tutoriais"]
 tags: ["containers", "docker", "git", "gitlab"]
 description: "The page https://docs.gitlab.com/install/docker/ has plenty of information about the official GitLab Docker images (a web tool for…"
-sourceHash: "87e44327f89a53c6"
+sourceHash: "286feb4fad3056a6"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** command tested with the `gitlab/gitlab-ce:latest` image (GitLab CE 19.6.1): startup, the message "Thank you for using GitLab Docker Image!" in the log, the login screen, and the initial root password in the `initial_root_password` file. No changes were needed.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 The page [https://docs.gitlab.com/install/docker/](https://docs.gitlab.com/install/docker/) has plenty of information about the official [Docker](http://docker.com) images for [GitLab](https://gitlab.com) (a web tool for version control using Git).

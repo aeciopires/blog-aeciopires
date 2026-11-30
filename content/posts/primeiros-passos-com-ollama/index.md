@@ -2,12 +2,16 @@
 title: "Primeiros passos com Ollama: IA no seu computador (Ubuntu e macOS)"
 slug: "primeiros-passos-com-ollama"
 date: 2026-11-29T09:31:25-03:00
-lastmod: 2026-11-29T09:31:25-03:00
+lastmod: 2026-11-30T02:37:47-03:00
 draft: false
 categories: ["ia", "tutoriais"]
 tags: ["ia", "ollama", "llm", "linux"]
 description: "Como instalar, configurar e usar o Ollama para rodar modelos de IA no Ubuntu e no macOS, escolher o modelo certo e quando vale usar o Ollama Cloud."
 ---
+
+{{< alert icon="circle-info" >}}
+**Atualizado em:** 30/11/2026
+{{< /alert >}}
 
 {{< figure src="feature.png" alt="Terminal do Ubuntu 26.04 com três comandos: ollama -v, que responde ollama version is 0.40.19; ollama run qwen3.5:4b com a opção --think=false, que explica em uma frase, em português, o que é um container; e ollama ps, que mostra o modelo qwen3.5:4b ocupando 3.1 GB e rodando 100% na GPU" caption="Uma conversa com um modelo rodando no meu notebook, sem Internet e sem pagar nada por isso." >}}
 
@@ -18,6 +22,8 @@ Desde que comecei o MBA em Engenharia de Software com IA (comentei sobre ele no 
 Foi assim que comecei a usar o [Ollama](https://ollama.com), uma ferramenta de código aberto (licença MIT) que baixa e executa modelos de linguagem (LLMs) abertos **no seu próprio computador**. Neste post, mostro como instalar, configurar e usar o Ollama no Ubuntu (22.04, 24.04 e 26.04, amd64) e no macOS (Apple Silicon e Intel), como escolher um modelo que caiba na sua máquina e quando vale a pena usar o serviço pago na nuvem.
 
 O post é voltado para quem está começando. Se você já sabe o que é um LLM, pode pular direto para a [instalação](#instalando-no-ubuntu-2204-2404-e-2604).
+
+{{< ambiente-teste >}}
 
 ## Entendendo com analogias
 
@@ -78,7 +84,7 @@ Sem GPU também funciona, só que mais devagar. Para conferir a GPU NVIDIA e a v
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 ```
 
-No meu notebook (Dell G15, RTX 3050 de 6 GB, 32 GB de RAM, Ubuntu 26.04), a saída foi:
+No meu notebook (a máquina está no quadro "Ambiente dos testes", no início do post), a saída foi:
 
 ```text
 name, memory.total [MiB], driver_version
@@ -128,7 +134,7 @@ ollama -v
 systemctl status ollama --no-pager
 ```
 
-A saída esperada do primeiro comando é parecida com `ollama version is 0.40.19` (a versão mais nova quando escrevi este post, publicada em 26/11/2026). O segundo comando deve mostrar o serviço como `active (running)`.
+A saída esperada do primeiro comando é parecida com `ollama version is 0.40.19` (a versão testada, que está no quadro do início do post). O segundo comando deve mostrar o serviço como `active (running)`.
 
 Para fixar uma versão específica (útil para repetir a mesma instalação em várias máquinas), use a variável `OLLAMA_VERSION`:
 
@@ -260,7 +266,15 @@ Por fim, o melhor modelo é aquele que resolve **o seu** problema. Teste dois ou
 
 Este é o ajuste que mais faz diferença. Segundo a [documentação de contexto](https://docs.ollama.com/context-length), o Ollama escolhe o contexto padrão pela VRAM: **4 mil tokens** com menos de 24 GB, 32 mil de 24 a 48 GB e 256 mil com 48 GB ou mais. No meu notebook, o log confirmou: `default_num_ctx=4096`.
 
-Quatro mil tokens bastam para perguntas curtas, mas são pouco para colar um arquivo grande ou usar agentes, que precisam de **64 mil tokens ou mais**. O contexto maior consome memória, como mostrou a imagem do `ollama ps` acima. Estas são as variáveis mais úteis do servidor (o *flash attention* e a quantização do contexto ajudam a economizar memória):
+Qual contexto usar (esta tabela é a referência dos outros posts desta série):
+
+| Uso | Contexto (tokens) | No meu notebook, com o `qwen3.5:4b` |
+|---|---|---|
+| Perguntas curtas e chat | `4096` (o padrão com menos de 24 GB de VRAM) | 100% na GPU |
+| Colar arquivos grandes, conversas longas | `32768` | 100% na GPU |
+| Agentes de código (Claude Code, OpenCode) | `65536` ou mais, como recomenda a [documentação do Ollama](https://docs.ollama.com/integrations/opencode) | 4% na CPU e 96% na GPU, mais lento |
+
+Quatro mil tokens bastam para perguntas curtas, mas são pouco para colar um arquivo grande ou usar agentes. O contexto maior consome memória, como mostrou a imagem do `ollama ps` acima. Estas são as variáveis mais úteis do servidor (o *flash attention* e a quantização do contexto ajudam a economizar memória):
 
 | Variável | Exemplo | O que faz |
 |---|---|---|
@@ -368,7 +382,7 @@ ollama launch
 ollama launch --help
 ```
 
-Agentes precisam de um modelo com a capacidade `tools` e de **contexto de 64 mil tokens ou mais**. O que é um agente (e um *harness*), como escolher um, e como usar skills e MCP com modelos locais ficou para o post [LLMs e harness para iniciantes](/llms-e-harness-para-iniciantes/), onde mostro os testes que fiz com o Claude Code e o Ollama. Depois, escrevi um passo a passo com o [OpenCode](/primeiros-passos-com-opencode/), um agente de código aberto que encontra os modelos do Ollama sozinho.
+Agentes precisam de um modelo com a capacidade `tools` e de bem mais contexto que o padrão (veja a tabela em [Tamanho do contexto](#tamanho-do-contexto)). O que é um agente (e um *harness*), como escolher um, e como usar skills e MCP com modelos locais ficou para o post [LLMs e harness para iniciantes](/llms-e-harness-para-iniciantes/), onde mostro os testes que fiz com o Claude Code e o Ollama. Depois, escrevi um passo a passo com o [OpenCode](/primeiros-passos-com-opencode/), um agente de código aberto que encontra os modelos do Ollama sozinho.
 
 ## Ollama Cloud: quando o seu computador não dá conta
 
@@ -456,7 +470,7 @@ As novidades de cada versão ficam nas [releases do Ollama no GitHub](https://gi
 | `Error: could not connect to ollama server` | O servidor não está rodando: `sudo systemctl start ollama` (Ubuntu) ou abra o aplicativo (macOS) |
 | Respostas muito lentas | O modelo não coube na GPU (veja o `PROCESSOR` no `ollama ps`), o contexto está grande demais ou o raciocínio está ligado. Use um modelo menor, reduza o contexto ou use `--think=false` |
 | O modelo "esquece" o começo da conversa ou de um arquivo | O contexto padrão (4 mil tokens) é pequeno. Aumente o `OLLAMA_CONTEXT_LENGTH` |
-| O agente não edita arquivos nem executa comandos | O modelo não tem a capacidade `tools` ou o contexto é menor que 64 mil tokens |
+| O agente não edita arquivos nem executa comandos | O modelo não tem a capacidade `tools` ou o contexto é pequeno demais para agentes (veja [Tamanho do contexto](#tamanho-do-contexto)) |
 
 ## Desinstalando
 

@@ -7,11 +7,11 @@ draft: false
 categories: ["docker", "tutoriais"]
 tags: ["docker", "mysql", "wordpress"]
 description: "This Docker Hub page has a lot of information about the official WordPress images for Docker."
-sourceHash: "4c1e47596306aaf1"
+sourceHash: "0e31a72a32f1c706"
 ---
 
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** commands tested with `mysql:9.7` and `wordpress:7.1` (WordPress 7.1.5): installation, backup with `mysqldump`, and restore. No changes were needed.
+**Updated on:** November 20, 2026
 {{< /alert >}}
 
 This [Docker Hub](https://hub.docker.com/_/wordpress) page has a lot of information about the official [WordPress](https://br.wordpress.com) images for Docker.

@@ -2,19 +2,19 @@
 title: "Installing Redmine with Docker"
 slug: "redmine-docker"
 date: 2017-08-16T11:11:54-03:00
-lastmod: 2026-11-20T12:00:00-03:00
+lastmod: 2026-11-30T01:15:05-03:00
 draft: false
 categories: ["docker", "tutoriais"]
 tags: ["containers", "docker", "mysql", "redmine"]
 description: "This GitHub repository has a tutorial for running Redmine on Docker."
-sourceHash: "f132ddb94967a6cd"
+sourceHash: "4fc45fcb25e22f3a"
 ---
 
-{{< figure src="/wp-content/uploads/2017/08/redmine_docker.png" alt="redmine_docker" >}}
-
 {{< alert icon="circle-info" >}}
-**Updated on November 20, 2026:** commands tested with `mysql:8` (8.4.13) and `redmine:7` (7.0.3): installation, access to the web interface, backup with `mysqldump`, and restore. No changes were needed.
+**Updated on:** November 30, 2026
 {{< /alert >}}
+
+{{< figure src="/wp-content/uploads/2017/08/redmine_docker.png" alt="redmine_docker" >}}
 
 This [GitHub repository](https://github.com/docker-library/redmine) has a tutorial for running [Redmine](http://www.redmine.org/) on Docker.
 
@@ -47,7 +47,9 @@ sudo chmod -R 775 /docker/redmine;
 3) Start the [MySQL](https://hub.docker.com/_/mysql/) Docker container with the database for Redmine.
 
 ```text
-MYSQL_VERSION="8";docker run -d --name mysql-redmine \
+MYSQL_VERSION="8.4";
+
+docker run -d --name mysql-redmine \
 --restart always \
 -p 3306:3306 \
 -v /docker/redmine/mysql/data:/var/lib/mysql \
@@ -57,7 +59,7 @@ MYSQL_VERSION="8";docker run -d --name mysql-redmine \
 -e MYSQL_USER=redmine \
 -e MYSQL_PASSWORD=redmine \
 -e MYSQL_ROOT_HOST='%' \
-mysql:$MYSQL_VERSION --mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_bin
+mysql:$MYSQL_VERSION --character-set-server=utf8mb4 --collation-server=utf8mb4_bin
 ```
 
 4) Start the [Redmine](https://hub.docker.com/_/redmine/) Docker container, pointing it to the database created in MySQL.
@@ -115,7 +117,7 @@ For more information about Redmine and how to configure it, see the links below.
 If you need to dump all the databases of the MySQL container created earlier, use the command below.
 
 ```bash
-docker exec mysql-redmine sh -c 'exec mysqldump redmine -uroot -p"$MYSQL_ROOT_PASSWORD"' > /home/redmine.sql
+docker exec mysql-redmine sh -c 'exec mysqldump --set-gtid-purged=OFF redmine -uroot -p"$MYSQL_ROOT_PASSWORD"' > /home/redmine.sql
 ```
 
 Keep in mind that the database data is persisted in the **/docker/redmine/mysql/data** directory of the Docker host where the container is running.

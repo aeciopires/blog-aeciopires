@@ -39,6 +39,12 @@ jobs:
       - name: Versão em inglês completa e em dia (traduzida localmente, antes do commit)
         run: make check-i18n
 
+      - name: Aviso de atualização (só a data, no início do post)
+        run: make check-avisos
+
+      - name: Versões dos posts iguais às de data/ambiente-teste.json
+        run: make check-ambiente
+
       - name: Build (com avisos de caminho e deprecations)
         run: |
           hugo --logLevel info --printPathWarnings 2>&1 | tee hugo.log

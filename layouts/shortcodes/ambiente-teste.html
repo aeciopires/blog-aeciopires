@@ -1,0 +1,24 @@
+{{- /*
+  Quadro "Ambiente dos testes": data, sistema, máquina, versões e modelos usados nos testes do post, lidos de
+  data/ambiente-teste.json (uma entrada por slug, a mesma para pt-BR e en). Assim, o texto do post não repete
+  essas informações; os comandos que precisam da versão por extenso são conferidos por make check-ambiente.
+  Mesmas classes do shortcode alert do Blowfish (já compiladas no CSS do tema); ajustes em assets/css/custom.css.
+  Uso: {{< ambiente-teste >}}  ou  {{< ambiente-teste post="outro-slug" >}}
+*/ -}}
+{{- $slug := .Get "post" | default .Page.Params.slug -}}
+{{- $a := index (index hugo.Data "ambiente-teste" | default dict) $slug -}}
+{{- if not $a -}}
+  {{- errorf "ambiente-teste: sem entrada para %q em data/ambiente-teste.json (%s)" $slug .Position -}}
+{{- end -}}
+{{- $quando := time.AsTime $a.data -}}
+<div class="ambiente-teste flex px-4 py-3 rounded-md shadow bg-primary-100 dark:bg-primary-900">
+  <span class="text-primary-400 pe-3 flex items-center">{{ partial "icon.html" "list-check" }}</span>
+  <div class="min-w-0 dark:text-neutral-300">
+    <p><strong>{{ i18n "blog.ambiente_titulo" }}</strong> ({{ $quando | time.Format (i18n "blog.ambiente_formato_data") }})</p>
+    <ul>
+      <li><strong>{{ i18n "blog.ambiente_maquina" }}:</strong> {{ $a.sistema }}, {{ $a.computador }}, {{ $a.gpu }}, {{ i18n "blog.ambiente_ram" (dict "RAM" $a.ram) }}</li>
+      <li><strong>{{ i18n "blog.ambiente_software" }}:</strong> {{ range $i, $s := $a.software }}{{ if $i }}, {{ end }}{{ $s.nome }} {{ $s.versao }}{{ end }}</li>
+      <li><strong>{{ i18n "blog.ambiente_modelos" }}:</strong> {{ range $i, $m := $a.modelos }}{{ if $i }}, {{ end }}<code>{{ $m }}</code>{{ end }}</li>
+    </ul>
+  </div>
+</div>
