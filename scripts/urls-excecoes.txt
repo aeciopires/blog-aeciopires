@@ -1,2 +1,27 @@
 # URLs do WordPress que NÃO são geradas pelo Hugo de propósito (uma por linha, com motivo acima).
 # Ex.: feeds tratados pelas regras R1/R2 do Cloudflare (PLAN.md 11.4).
+
+# Post despublicado a pedido do autor em 30/11/2026 (make unpublish-post PRIVATE=1; cópia em _privado/).
+/jornais-divulgam-sinais-da-vinda-de-jesus/
+
+# Post despublicado a pedido do autor em 30/11/2026 (make unpublish-post PRIVATE=1; cópia em _privado/).
+/parabens-zabbix-br/
+
+# Posts sobre o livro "De A a Zabbix", despublicados a pedido do autor em 30/11/2026 (make unpublish-post PRIVATE=1; cópia em _privado/).
+/livro-de-a-a-zabbix-sera-publicado-pela-novatec/
+/o-livro-ja-esta-sendo-vendido-no-site-da-novatec/
+/entrevista-com-os-autores-do-livro-de-a-a-zabbix/
+/lancamento-do-livro-de-a-a-zabbix-no-ifpb-campus-joao-pessoa/
+
+# Post despublicado a pedido do autor em 30/11/2026 (make unpublish-post PRIVATE=1; cópia em _privado/).
+/novidades-sobre-o-curso-de-a-a-zabbix/
+
+# Post despublicado a pedido do autor em 30/11/2026 (make unpublish-post PRIVATE=1; cópia em _privado/).
+/criando-json-mais-simples-em-shell-script-com-jo/
+
+# Posts sobre os incidentes da AWS (19-20/10/2025) e da GCP (12/06/2025), despublicados a pedido do autor em 30/11/2026 (make unpublish-post PRIVATE=1; cópia em _privado/).
+/detalhes-da-causa-raiz-do-incidente-ocorrido-em-19-a-20-10-2025-na-aws/
+/resumo-da-causa-raiz-do-incidente-global-ocorrido-em-12-06-2025-na-gcp/
+
+# Post despublicado a pedido do autor em 30/11/2026 (make unpublish-post PRIVATE=1; cópia em _privado/).
+/deus-usa-menino-que-liga-para-uma-radio-e-a-sua-licao-se-espalha-pelo-mundo/
