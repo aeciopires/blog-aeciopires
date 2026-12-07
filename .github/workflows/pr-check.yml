@@ -48,7 +48,13 @@ jobs:
       - name: Build (com avisos de caminho e deprecations)
         run: |
           hugo --logLevel info --printPathWarnings 2>&1 | tee hugo.log
-          if grep -E '^(WARN|ERROR)' hugo.log; then echo "::error::corrija os avisos acima"; exit 1; fi
+          # Exceção do autor (docs/MAINTENANCE.md, seção 7): Hugo numa correção (patch) da mesma minor do máximo
+          # do Blowfish gera o WARN "not compatible"; só ele é ignorado, e só nesse caso. Minor nova continua barrada.
+          MAX="$(awk -F'"' '/^\[module.hugoVersion\]/{f=1} f && /^max/{print $2; exit}' themes/blowfish/config.toml)"
+          HV="$(hugo version | sed -E 's/^hugo v([0-9.]+).*/\1/')"
+          IGNORAR='^$'
+          if [ "${HV%.*}" = "${MAX%.*}" ]; then IGNORAR='^WARN  Module "blowfish" is not compatible with this Hugo version'; fi
+          if grep -E '^(WARN|ERROR)' hugo.log | grep -Ev "$IGNORAR"; then echo "::error::corrija os avisos acima"; exit 1; fi
 
       - name: Build de produção + links internos
         run: make build validate-links

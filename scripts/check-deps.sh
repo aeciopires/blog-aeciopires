@@ -77,7 +77,14 @@ else
   if [ -f themes/blowfish/config.toml ]; then
     MIN="$(awk -F'"' '/^\[module.hugoVersion\]/{f=1} f && /^min/{print $2; exit}' themes/blowfish/config.toml)"
     MAX="$(awk -F'"' '/^\[module.hugoVersion\]/{f=1} f && /^max/{print $2; exit}' themes/blowfish/config.toml)"
-    if versao_le "$MIN" "$HNUM" && versao_le "$HNUM" "$MAX"; then ok "hugo $HNUM dentro da faixa do Blowfish ($MIN–$MAX)"; else falta "hugo $HNUM fora da faixa do Blowfish ($MIN–$MAX)"; fi
+    if versao_le "$MIN" "$HNUM" && versao_le "$HNUM" "$MAX"; then
+      ok "hugo $HNUM dentro da faixa do Blowfish ($MIN–$MAX)"
+    elif versao_le "$MIN" "$HNUM" && [ "${HNUM%.*}" = "${MAX%.*}" ]; then
+      # Exceção decidida pelo autor: versão de correção (patch) acima do máximo, na mesma minor (docs/MAINTENANCE.md, seção 7).
+      aviso "hugo $HNUM: correção acima do máximo do Blowfish ($MIN–$MAX); o Hugo avisa 'not compatible' no build"
+    else
+      falta "hugo $HNUM fora da faixa do Blowfish ($MIN–$MAX)"
+    fi
   fi
 fi
 

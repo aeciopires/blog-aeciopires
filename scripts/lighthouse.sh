@@ -18,7 +18,7 @@ if [ "${1:-}" = "--local" ]; then
 fi
 URL="${1:-https://blog.aeciopires.com/}"
 NODE_IMAGE="${NODE_IMAGE:-node:26-bookworm-slim}"
-LIGHTHOUSE_VERSION="${LIGHTHOUSE_VERSION:-13.6.0}"
+LIGHTHOUSE_VERSION="${LIGHTHOUSE_VERSION:-13.7.0}"
 IMAGEM="blog-lighthouse:${LIGHTHOUSE_VERSION}"
 SAIDA="reports/lighthouse"
 

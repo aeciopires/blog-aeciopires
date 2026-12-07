@@ -22,7 +22,7 @@ Atualiza os softwares do blog com segurança, **uma coisa por vez**, sempre numa
    - ferramenta do mise: editar a versão exata no `mise.toml` → `mise install`;
    - Blowfish: `make update-theme TAG=vX.Y.Z` (mostra changelog, diff da skill e faixa de Hugo). Se a faixa mudou, ajuste o Hugo **no mesmo PR**. Revise o diff da skill do Blowfish como código (sem hooks/comandos inesperados) e os overrides listados pelo alvo (inclusive `layouts/partials/recent-articles/cardview.html` da ordenação da home: siga o checklist de `docs/MAINTENANCE.md`, seção 8);
    - imagem do mermaid-cli: `MERMAID_IMAGE` no `Makefile` (e a tabela da política em `docs/MAINTENANCE.md`);
-   - Lighthouse: `LIGHTHOUSE_VERSION`/`NODE_IMAGE` em `scripts/lighthouse.sh` e os `ARG` de `docker/lighthouse/Dockerfile` (Node = LTS do `mise.toml`); apagar a imagem local antiga (`docker rmi blog-lighthouse:<versão antiga>`) e rodar `make lighthouse`.
+   - Lighthouse: `LIGHTHOUSE_VERSION`/`NODE_IMAGE` em `scripts/lighthouse.sh`, `LIGHTHOUSE_VERSION` em `scripts/test-idioma.sh` e os `ARG` de `docker/lighthouse/Dockerfile` (Node = LTS do `mise.toml`); apagar a imagem local antiga (`docker rmi blog-lighthouse:<versão antiga>`) e rodar `make lighthouse`.
 4. **Depois de atualizar o Blowfish, confira também** (checklist completo em `docs/MAINTENANCE.md`, seção 8):
    - `make check-home` verde (home leve: o JSON tem de bater com o card do tema; se falhar, ajustar `$separador`/`$reLinhaMeta`/`$reTermo` no `cardview.html` e os seletores do molde em `assets/js/ordenar-home.js`) e nenhum WARN do `cardview.html` no `hugo --logLevel info`;
    - a busca: o `search.js` do tema ainda usa `new Fuse(...)`, `fuse.search(...)` e os campos `title`/`summary`/`permalink`/`section`/`date`/`externalUrl` (o `busca.js` escapa os resultados); testar uma busca e `/?s=termo`;
@@ -40,7 +40,7 @@ Atualiza os softwares do blog com segurança, **uma coisa por vez**, sempre numa
 
 ## Não faça
 
-- Hugo fora da faixa do Blowfish, mesmo que seja "só uma minor".
+- Hugo fora da faixa do Blowfish, mesmo que seja "só uma minor" (única exceção, decidida pelo autor: correção/patch da mesma minor do máximo, registrada na tabela de `docs/MAINTENANCE.md`, seção 7; não voltar para o máximo exato por causa do WARN).
 - `git submodule update --remote` (vai para o topo da `main`, não para uma release).
 - Atualizar na semana de um post importante ou com a CI vermelha por outro motivo.
 - Commit/push sem pedido explícito do autor.

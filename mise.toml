@@ -3,7 +3,7 @@
 # por compatibilidade. Versões exatas, nunca "latest". Atualização manual e testada.
 
 [tools]
-hugo = "0.170.1"                    # máximo suportado pelo Blowfish v3.11.0 (faixa 0.167.0–0.170.1); sem edição extended desde a 0.170.0
+hugo = "0.171.1"                    # correção da 0.171.0, máximo do Blowfish v3.12.0 (faixa 0.168.0–0.171.0), por decisão do autor; sem edição extended desde a 0.170.0
 actionlint = "1.7.12"               # lint dos workflows
 shellcheck = "0.11.0"               # lint dos scripts (portabilidade)
 oxipng = "10.2.1"                   # otimização de PNG

@@ -5,7 +5,7 @@
   Mesmas classes do shortcode alert do Blowfish (já compiladas no CSS do tema); ajustes em assets/css/custom.css.
   Uso: {{< ambiente-teste >}}  ou  {{< ambiente-teste post="outro-slug" >}}
 */ -}}
-{{- $slug := .Get "post" | default .Page.Params.slug -}}
+{{- $slug := .Get "post" | default .Page.Slug -}}
 {{- $a := index (index hugo.Data "ambiente-teste" | default dict) $slug -}}
 {{- if not $a -}}
   {{- errorf "ambiente-teste: sem entrada para %q em data/ambiente-teste.json (%s)" $slug .Position -}}

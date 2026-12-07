@@ -57,7 +57,7 @@ make serve           # http://localhost:1313
 | | `check-links-online` | `make check-links-online` → `reports/links.md` |
 | | `audit-content` | `make audit-content SLUG=meu-post` → `reports/content-audit.md` |
 | Atualizações | `check-updates` / `outdated` | `make check-updates` → `reports/updates.md` |
-| | `update-theme` | `make update-theme TAG=v3.11.0` |
+| | `update-theme` | `make update-theme TAG=v3.12.0` |
 | | `skill-sync` | `make skill-sync` (ou `COPY=1`) |
 
 ## 3. Conteúdo: tarefas do dia a dia
@@ -131,7 +131,7 @@ Ferramentas mecânicas já tratam os dois idiomas: `make publish-*`/`unpublish-*
 | Peça | Papel |
 |---|---|
 | `params.toml`, `[languageRedirect]` | `enabled = true`; `browserRedirectHomeOnly = true` (só a home redireciona pelo idioma do navegador); `storedLanguageRedirect = true` (a escolha no seletor fica no `localStorage` do leitor, chave `blowfish_preferred_language`, e vale em todas as páginas); sem `fallbackLanguage`: navegador em outro idioma (ex.: espanhol) fica no pt-BR |
-| `layouts/partials/language-redirect.html` | **Override** do partial do tema (v3.10.0; sem mudança no tema até a v3.11.0). O tema escreve a configuração num `<script>` inline que muda em cada página: a CSP (sem `'unsafe-inline'`) bloquearia, e uma exceção por hash não é viável (um hash por página). O override passa a mesma configuração no atributo `data-config` |
+| `layouts/partials/language-redirect.html` | **Override** do partial do tema (v3.10.0; sem mudança no tema até a v3.12.0). O tema escreve a configuração num `<script>` inline que muda em cada página: a CSP (sem `'unsafe-inline'`) bloquearia, e uma exceção por hash não é viável (um hash por página). O override passa a mesma configuração no atributo `data-config` |
 | `assets/js/idioma-config.js` | Concatenado **antes** do `assets/js/language-redirect.js` do tema num só arquivo (`js/idioma.<hash>.js`, SRI, `async`: síncrono, como no tema, bloqueava a renderização e o FCP no celular ia de 1,2 s para 1,4 s): lê o `data-config`, entrega ao código do tema e desliga o redirecionamento para robôs (Googlebot, Bingbot…), Lighthouse e navegadores automatizados, para a home `/` continuar indexada em pt-BR. Só aceita caminhos do próprio site |
 | `layouts/partials/extend-head-uncached.html` | `<link rel="alternate" hreflang="x-default">` para a versão pt-BR (recomendado pelo Google quando há redirecionamento por idioma) |
 | `scripts/check-home.mjs` (`make validate`) | Confere no build: nenhum script inline com a configuração, script com SRI, `data-config` JSON válido com caminhos do site, `x-default` |
@@ -226,14 +226,14 @@ O que olhar no navegador:
 
 | Software | Usada | Motivo da limitação |
 |---|---|---|
-| Hugo | 0.170.1 | Blowfish v3.11.0 declara `hugoVersion` 0.167.0–0.170.1. Desde a 0.170.0 o Hugo tem uma edição só (no `mise.toml`, a ferramenta é `hugo`, não `hugo-extended`) |
-| Blowfish | v3.11.0 | — |
+| Hugo | 0.171.1 | Blowfish v3.12.0 declara `hugoVersion` 0.168.0–0.171.0. **Exceção decidida pelo autor (07/12/2026):** a 0.171.1 só traz correções; o site gerado é idêntico ao da 0.171.0 (só muda a versão no `<meta generator>`), mas todo build mostra `WARN Module "blowfish" is not compatible with this Hugo version`, o `make check-deps` dá AVISO e o `pr-check.yml` ignora só esse WARN (qualquer outro continua barrando). Vale só para correção (patch) da mesma minor do máximo; minor nova continua fora. Desde a 0.170.0 o Hugo tem uma edição só (no `mise.toml`, a ferramenta é `hugo`, não `hugo-extended`) |
+| Blowfish | v3.12.0 | — |
 | lychee · actionlint · shellcheck · oxipng | 0.24.2 · 1.7.12 · 0.11.0 · 10.2.1 | — |
 | Node.js | 26.13.1 (LTS) | LTS mais novo |
 | markdownlint-cli2 | 0.24.1 | — |
 | Imagem do Hugo | `ghcr.io/gohugoio/hugo:v<versão do mise.toml>` | Segue o `mise.toml` |
 | mermaid-cli | `minlag/mermaid-cli:12.0.1` | Imagem mais nova publicada no Docker Hub |
-| Lighthouse (`make lighthouse`) | `lighthouse@13.6.0` sobre `node:26-bookworm-slim` | `LIGHTHOUSE_VERSION`/`NODE_IMAGE` em `scripts/lighthouse.sh` e nos `ARG` de `docker/lighthouse/Dockerfile`; ao mudar, apagar a imagem local `blog-lighthouse:<versão antiga>` |
+| Lighthouse (`make lighthouse`) | `lighthouse@13.7.0` sobre `node:26-bookworm-slim` | `LIGHTHOUSE_VERSION`/`NODE_IMAGE` em `scripts/lighthouse.sh` (e `LIGHTHOUSE_VERSION` em `scripts/test-idioma.sh`) e nos `ARG` de `docker/lighthouse/Dockerfile`; ao mudar, apagar a imagem local `blog-lighthouse:<versão antiga>` |
 | GitHub Actions | ver `.github/workflows/` (SHA + versão) | Dependabot |
 
 - **Ver o que há de novo:** `make check-updates` (versão atual, a mais nova e a mais nova *permitida*).
@@ -241,7 +241,7 @@ O que olhar no navegador:
 - **Blowfish:** `make update-theme TAG=vX.Y.Z` (mostra changelog, diff da skill e faixa de Hugo; roda `make validate`). Se a faixa mudou, ajustar o Hugo no `mise.toml` **no mesmo PR**. Revisar `layouts/tags/terms.html` (override do tema) e o visual nos modos claro e escuro e no celular.
 - **Hugo:** só dentro da faixa do Blowfish; ler as notas de versão e rodar `hugo --logLevel info` para ver *deprecations*.
 - **GitHub Actions:** merge dos PRs do Dependabot depois de ler o changelog.
-- **Quando NÃO atualizar:** versão alpha/beta/RC; Hugo fora da faixa do tema; semana de publicação importante; CI vermelha por outro motivo.
+- **Quando NÃO atualizar:** versão alpha/beta/RC; Hugo fora da faixa do tema (única exceção, decidida pelo autor: correção da mesma minor do máximo, ver a tabela); semana de publicação importante; CI vermelha por outro motivo.
 - **Desfazer:** `git revert` do PR, ou `make update-theme TAG=<anterior>`.
 - Mudou `Makefile`, scripts ou `mise.toml`? Testar em pelo menos um Ubuntu e um macOS.
 
@@ -265,7 +265,7 @@ O que olhar no navegador:
 | Links dentro de avisos (`alert`) | `assets/css/custom.css`, bloco "Links dentro do shortcode alert": `primary-800` no claro e `primary-200` no escuro (contraste ≥ 7). Depende da classe `bg-primary-100` do alert do tema: conferir a cada atualização |
 | Rótulos das setas nos diagramas Mermaid | `assets/css/custom.css`, bloco "Rótulos das setas nos diagramas Mermaid": `neutral-800` sobre `neutral-100` no claro e o inverso no escuro (contraste ~14). O tema "dark" do Mermaid usava `#ccc` sobre `#585858` (4.43, abaixo do mínimo 4.5), e o Lighthouse dava Acessibilidade 97 nos posts com diagrama. Usa `!important` porque o Mermaid grava o CSS dentro do SVG com seletor de id; depende das classes `edgeLabel` e `labelBkg`: conferir a cada atualização do Blowfish |
 | Foto do autor | `imageQuality` em `[author]` de `config/_default/params.toml` (85; com 96 a imagem da home tinha o dobro do tamanho sem diferença visível) |
-| Acessibilidade do cabeçalho (nomes para leitores de tela) | Os botões de tema e busca usam `footer.dark_appearance`/`footer.light_appearance` e `search.open_button_title`, já traduzidos pelo tema. O botão do menu do celular, o fechar menu e as áreas de navegação usam `nav.main_menu`, `nav.mobile_menu`, `nav.close_menu`, `nav.footer_menu` e `nav.toggle_submenu`, que o Blowfish v3.10.0 **não traduz** para pt-BR (sem elas, o hambúrguer fica sem nome e o Lighthouse reprova). Estão em `i18n/pt-BR.yaml` (e `nav.toggle_submenu` em `i18n/en.yaml`). O `make check-i18n` compara as chaves usadas nos layouts com as do tema e do projeto, nos dois idiomas, e falha se faltar alguma; conferir também no celular (DevTools → Elements → Accessibility) que os botões do cabeçalho têm nome |
+| Acessibilidade do cabeçalho (nomes para leitores de tela) | Os botões de tema e busca usam `footer.dark_appearance`/`footer.light_appearance` e `search.open_button_title`, já traduzidos pelo tema. O botão do menu do celular, o fechar menu e as áreas de navegação usam `nav.main_menu`, `nav.mobile_menu`, `nav.close_menu`, `nav.footer_menu` e `nav.toggle_submenu`, que o Blowfish (até a v3.12.0) **não traduz** para pt-BR (sem elas, o hambúrguer fica sem nome e o Lighthouse reprova). Estão em `i18n/pt-BR.yaml` (e `nav.toggle_submenu` em `i18n/en.yaml`). O `make check-i18n` compara as chaves usadas nos layouts com as do tema e do projeto, nos dois idiomas, e falha se faltar alguma; conferir também no celular (DevTools → Elements → Accessibility) que os botões do cabeçalho têm nome |
 | Novo serviço de terceiros | Avaliar privacidade e segurança → CSP → [cloudflare.md](cloudflare.md) → página Privacidade → `CLAUDE.md` se virar regra |
 | Mudança de arquitetura | [ARCHITECTURE.md](ARCHITECTURE.md) (diagramas) + registro da decisão em `PLANS/<nome>/` |
 
@@ -275,7 +275,7 @@ O Blowfish não tem ordenação escolhida pelo leitor: só `list.orderByWeight`,
 
 | Peça | Papel |
 |---|---|
-| `layouts/partials/recent-articles/cardview.html` | **Override** do tema (v3.10.0; sem mudança no tema até a v3.11.0). **Home leve:** o HTML traz só os `homepage.showRecentItems` posts mais recentes (cards do tema), os botões e um `<template data-card-molde>` com um card renderizado pelo tema. Os dados de todos os posts vão para `js/posts-home.<hash>.json` (fingerprint + integridade nos atributos `data-json`/`data-json-integridade`). O JSON é extraído da **saída dos partials do tema** (`article-link/card.html` para a imagem, `article-meta/basic.html` para metadados e chips), então acompanha a configuração e as versões do Blowfish; se a extração falhar, o build emite WARN. Mantém o `.Paginate` do tema para não sumir com `/page/N/` |
+| `layouts/partials/recent-articles/cardview.html` | **Override** do tema (v3.10.0; sem mudança no tema até a v3.12.0). **Home leve:** o HTML traz só os `homepage.showRecentItems` posts mais recentes (cards do tema), os botões e um `<template data-card-molde>` com um card renderizado pelo tema. Os dados de todos os posts vão para `js/posts-home.<hash>.json` (fingerprint + integridade nos atributos `data-json`/`data-json-integridade`). O JSON é extraído da **saída dos partials do tema** (`article-link/card.html` para a imagem, `article-meta/basic.html` para metadados e chips), então acompanha a configuração e as versões do Blowfish; se a extração falhar, o build emite WARN. Mantém o `.Paginate` do tema para não sumir com `/page/N/` |
 | `assets/js/ordenar-home.js` | Na ordem padrão não baixa nada. Ao escolher outra ordem, baixa o JSON uma vez (`fetch` com `integrity`), valida e monta os cards que faltam **clonando o molde** e preenchendo só com `textContent` e URLs validadas. Ativa um botão por vez (`aria-pressed`), troca o título da seção e lembra a escolha (`localStorage`). Falha no JSON (rede, integridade, dados inválidos) → volta para "Mais recentes". Sem JavaScript, os botões não aparecem e a home fica como no tema |
 | `scripts/check-home.mjs` + `make check-home` | Roda no `make validate`, no `pr-check` e no deploy: confere os cards da home, o molde, o SRI do JSON, as URLs e compara título, imagem, metadados e chips do JSON com o card do tema em `/posts/` (todos os posts). É o alarme para mudanças do Blowfish |
 | `assets/css/custom.css` (bloco "Ordenação dos posts da home") | Visual dos botões nos modos claro e escuro; o rótulo "Ordenar:" é preto no claro e branco no escuro (contraste máximo, exigido pelo Lighthouse). O título da seção ("Mais recentes") vem de `shortcode.recent_articles` em `i18n/pt-BR.yaml` e acompanha o botão escolhido |
