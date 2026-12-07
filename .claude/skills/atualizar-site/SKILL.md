@@ -40,7 +40,7 @@ Atualiza os softwares do blog com segurança, **uma coisa por vez**, sempre numa
 
 ## Não faça
 
-- Hugo fora da faixa do Blowfish, mesmo que seja "só uma minor".
+- Hugo fora da faixa do Blowfish, mesmo que seja "só uma minor" (única exceção, decidida pelo autor: correção/patch da mesma minor do máximo, registrada na tabela de `docs/MAINTENANCE.md`, seção 7; não voltar para o máximo exato por causa do WARN).
 - `git submodule update --remote` (vai para o topo da `main`, não para uma release).
 - Atualizar na semana de um post importante ou com a CI vermelha por outro motivo.
 - Commit/push sem pedido explícito do autor.

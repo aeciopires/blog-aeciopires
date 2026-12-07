@@ -141,7 +141,7 @@
 ## Atualizações e ajustes
 
 - Política: a versão estável mais nova possível, limitada só por compatibilidade
-  (ex.: Hugo dentro de `[module.hugoVersion]` do Blowfish); sem alpha/beta/RC; Node = LTS mais novo.
+  (ex.: Hugo dentro de `[module.hugoVersion]` do Blowfish; exceção do autor: correção da mesma minor do máximo, `docs/MAINTENANCE.md` seção 7); sem alpha/beta/RC; Node = LTS mais novo.
 - Versões exatas em `mise.toml` (nunca `latest`); Blowfish = tag do submódulo; atualização sob demanda, testada localmente.
 - Uma atualização por PR; ler changelog/notas de migração; `make lint-md validate` verde; revisar claro/escuro/celular.
 - Scripts e Makefile: Ubuntu 22.04/24.04/26.04 (amd64) e macOS (amd64/arm64);
@@ -159,7 +159,8 @@
   (contraste no tema "dark" do Mermaid): conferir a cada atualização.
   A busca é ajustada por `assets/js/busca.js` (envolve `window.Fuse` com opções extras e entrega ao `search.js` do
   tema resultados com escape, porque ele usa `innerHTML`; não copiar o `search.js` do tema).
-  Links externos em nova aba dependem de `render-link.html` do tema (`article.externalLinkForceNewTab`).
+  Links externos em nova aba dependem de `render-link.html` do tema (`article.externalLinkForceNewTab`; desde a v3.12.0
+  ele também anuncia "abre em uma nova aba" a leitores de tela, via `data-new-tab-note` e i18n do tema).
   O `make update-theme` lista o diff do tema em todos esses arquivos.
   Multilíngue: seletor de idioma, hreflang e sitemap são os do tema (sem override). Redirecionamento pelo idioma do
   navegador LIGADO, com override `layouts/partials/language-redirect.html` + `assets/js/idioma-config.js` (config em
@@ -173,7 +174,7 @@
   no `<head>` com `async`/`defer`; todo botão/link precisa de nome acessível (texto visível contido no `aria-label`).
   Versões do Lighthouse: `scripts/lighthouse.sh` e `docker/lighthouse/Dockerfile` (o `make check-updates` avisa).
   Mudança de layout/conteúdo: comparar pt-BR e en com `make lighthouse-local` antes do commit (notas não podem cair).
-- Acessibilidade: o Blowfish (até a v3.11.0) não traduz as chaves `nav.*` para pt-BR (nome do botão do menu do celular e das
+- Acessibilidade: o Blowfish (até a v3.12.0) não traduz as chaves `nav.*` para pt-BR (nome do botão do menu do celular e das
   áreas de navegação); ficam em `i18n/pt-BR.yaml`. Conferir chaves novas sem tradução a cada atualização do tema.
 - Corrigir avisos de `hugo --logLevel info`; não usar funções deprecated (ex.: `hugo.Data`, não `site.Data`).
 - `make build`/`lighthouse-local` rodam `mise exec -- env HUGO_ENVIRONMENT=production hugo` (o `[env]` do mise venceria).
