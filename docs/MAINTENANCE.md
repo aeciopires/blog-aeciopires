@@ -226,7 +226,7 @@ O que olhar no navegador:
 
 | Software | Usada | Motivo da limitação |
 |---|---|---|
-| Hugo | 0.171.1 | Blowfish v3.12.0 declara `hugoVersion` 0.168.0–0.171.0. **Exceção decidida pelo autor (07/12/2026):** a 0.171.1 só traz correções; o site gerado é idêntico ao da 0.171.0 (só muda a versão no `<meta generator>`), mas todo build mostra `WARN Module "blowfish" is not compatible with this Hugo version`, e o `make check-deps` dá AVISO. Vale só para correção (patch) da mesma minor do máximo; minor nova continua fora. Desde a 0.170.0 o Hugo tem uma edição só (no `mise.toml`, a ferramenta é `hugo`, não `hugo-extended`) |
+| Hugo | 0.171.1 | Blowfish v3.12.0 declara `hugoVersion` 0.168.0–0.171.0. **Exceção decidida pelo autor (07/12/2026):** a 0.171.1 só traz correções; o site gerado é idêntico ao da 0.171.0 (só muda a versão no `<meta generator>`), mas todo build mostra `WARN Module "blowfish" is not compatible with this Hugo version`, o `make check-deps` dá AVISO e o `pr-check.yml` ignora só esse WARN (qualquer outro continua barrando). Vale só para correção (patch) da mesma minor do máximo; minor nova continua fora. Desde a 0.170.0 o Hugo tem uma edição só (no `mise.toml`, a ferramenta é `hugo`, não `hugo-extended`) |
 | Blowfish | v3.12.0 | — |
 | lychee · actionlint · shellcheck · oxipng | 0.24.2 · 1.7.12 · 0.11.0 · 10.2.1 | — |
 | Node.js | 26.13.1 (LTS) | LTS mais novo |
