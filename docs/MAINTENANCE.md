@@ -233,7 +233,7 @@ O que olhar no navegador:
 | markdownlint-cli2 | 0.24.1 | — |
 | Imagem do Hugo | `ghcr.io/gohugoio/hugo:v<versão do mise.toml>` | Segue o `mise.toml` |
 | mermaid-cli | `minlag/mermaid-cli:12.0.1` | Imagem mais nova publicada no Docker Hub |
-| Lighthouse (`make lighthouse`) | `lighthouse@13.6.0` sobre `node:26-bookworm-slim` | `LIGHTHOUSE_VERSION`/`NODE_IMAGE` em `scripts/lighthouse.sh` e nos `ARG` de `docker/lighthouse/Dockerfile`; ao mudar, apagar a imagem local `blog-lighthouse:<versão antiga>` |
+| Lighthouse (`make lighthouse`) | `lighthouse@13.7.0` sobre `node:26-bookworm-slim` | `LIGHTHOUSE_VERSION`/`NODE_IMAGE` em `scripts/lighthouse.sh` (e `LIGHTHOUSE_VERSION` em `scripts/test-idioma.sh`) e nos `ARG` de `docker/lighthouse/Dockerfile`; ao mudar, apagar a imagem local `blog-lighthouse:<versão antiga>` |
 | GitHub Actions | ver `.github/workflows/` (SHA + versão) | Dependabot |
 
 - **Ver o que há de novo:** `make check-updates` (versão atual, a mais nova e a mais nova *permitida*).
