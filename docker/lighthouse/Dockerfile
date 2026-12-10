@@ -3,7 +3,7 @@
 # Atualizar: NODE_IMAGE (LTS do mise.toml) e LIGHTHOUSE_VERSION em scripts/lighthouse.sh e scripts/test-idioma.sh; o build usa os ARGs abaixo.
 ARG NODE_IMAGE=node:26-bookworm-slim
 FROM ${NODE_IMAGE}
-ARG LIGHTHOUSE_VERSION=13.7.0
+ARG LIGHTHOUSE_VERSION=13.8.0
 RUN apt-get update -qq \
  && apt-get install -y -qq --no-install-recommends chromium fonts-dejavu-core ca-certificates >/dev/null \
  && rm -rf /var/lib/apt/lists/* \

@@ -8,7 +8,7 @@
 set -euo pipefail
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$RAIZ"
-LIGHTHOUSE_VERSION="${LIGHTHOUSE_VERSION:-13.7.0}"
+LIGHTHOUSE_VERSION="${LIGHTHOUSE_VERSION:-13.8.0}"
 IMAGEM="blog-lighthouse:${LIGHTHOUSE_VERSION}"
 command -v docker >/dev/null 2>&1 || { echo "ERRO: Docker não encontrado (no macOS, inicie o Colima)" >&2; exit 1; }
 docker image inspect "$IMAGEM" >/dev/null 2>&1 || { echo "ERRO: imagem $IMAGEM ausente; rode make lighthouse-local uma vez" >&2; exit 1; }
@@ -20,7 +20,7 @@ CSP="$(grep -m1 -E "^[[:space:]]*default-src 'self'; script-src" docs/cloudflare
 
 URL="${1:-}"
 if [ -n "$URL" ]; then
-  printf '%s' "$URL" | grep -Eq '^https://[^[:space:]]+$' || { echo "uso: make test-idioma [URL=https://…]" >&2; exit 1; }
+  grep -Eq '^https://[^[:space:]]+$' <<<"$URL" || { echo "uso: make test-idioma [URL=https://…]" >&2; exit 1; }
   docker run --rm --name blog-test-idioma --entrypoint node -e BASE="$URL" \
     -v "$RAIZ/docker/lighthouse/idioma.mjs:/home/node/idioma.mjs:ro" "$IMAGEM" /home/node/idioma.mjs
   exit $?

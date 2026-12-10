@@ -6,7 +6,7 @@ set -euo pipefail
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$RAIZ"
 TAG="${1:-}"
-printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "uso: make update-theme TAG=vX.Y.Z" >&2; exit 1; }
+grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' <<<"$TAG" || { echo "uso: make update-theme TAG=vX.Y.Z" >&2; exit 1; }
 [ -z "$(git status --porcelain -- themes/blowfish)" ] || { echo "ERRO: themes/blowfish com alterações locais" >&2; exit 1; }
 
 ANTIGA="$(git -C themes/blowfish describe --tags --exact-match 2>/dev/null || git -C themes/blowfish rev-parse --short HEAD)"
