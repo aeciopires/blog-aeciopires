@@ -204,7 +204,8 @@ forgejoDefaultServer = "https://codeberg.org"
 # Widget flutuante do Buy Me a Coffee em todas as páginas, carregado por layouts/partials/buymeacoffee.html
 # (chamado no rodapé). globalWidget do tema fica DESLIGADO: ele omite data-message vazio, e aí o widget grava
 # o cookie "visited" no blog; a descrição dele também é fixa em inglês (aqui vem do i18n "blog.bmc_descricao").
-# CSP: cdnjs.buymeacoffee.com (script-src), cdn.buymeacoffee.com (font-src), www.buymeacoffee.com (frame-src).
+# CSP: cdnjs.buymeacoffee.com (script-src), cdn.buymeacoffee.com (font-src), www.buymeacoffee.com e buymeacoffee.com (frame-src;
+# o www redireciona para o domínio sem www).
 [buymeacoffee]
   identifier = "aeciopires"
   globalWidget = false
