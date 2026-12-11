@@ -200,6 +200,8 @@ Conferido contra todas as URLs do build e de `static/wp-content/` (nenhuma casa 
 
 **Status (20/11/2026):** regra aplicada; securityheaders.com nota **A**. HSTS em `max-age=31536000` desde 20/11/2026 (passo 7).
 
+**CSP com o Buy Me a Coffee aplicada em 11/12/2026** pelo autor (`https://cdnjs.buymeacoffee.com` em `script-src`, `https://cdn.buymeacoffee.com` em `font-src`, `https://www.buymeacoffee.com` em `frame-src`). `curl -sI` no site publicado: header `content-security-policy` idêntico a esta seção. Teste do widget no navegador: depois do deploy (ver a nota do Buy Me a Coffee abaixo da tabela).
+
 **CSP aplicada em 21/11/2026** (header renomeado para `Content-Security-Policy` pelo autor). Teste no site publicado, com o Chrome, logo depois: home, ordenação, busca, `/?p=`, `/?s=`, `/tags/`, `/creditos/` sem violações, mas **duas violações reais**, que a fase *Report-Only* não pegou:
 
 1. **Contato quebrado:** o script do Jotform (`form.jotformz.com`) abre o formulário num iframe de **`https://form.jotform.com`** (sem "z"), que não estava em `frame-src`. O iframe aparecia como página de erro. O reCAPTCHA (`www.google.com`) fica dentro do iframe do Jotform e segue a CSP do Jotform, não a do blog.
@@ -214,16 +216,16 @@ Conferido contra todas as URLs do build e de `static/wp-content/` (nenhuma casa 
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` |
 | `X-Frame-Options` | `DENY` |
-| `Content-Security-Policy` | abaixo (primeiro como `Content-Security-Policy-Report-Only` por 1–2 semanas) |
+| `Content-Security-Policy` | abaixo (valor atual, desde 11/12/2026; o primeiro passou 1–2 semanas como `Content-Security-Policy-Report-Only`) |
 
 ```text
 default-src 'self';
-script-src 'self' https://static.cloudflareinsights.com https://form.jotformz.com https://cdn.jotfor.ms https://giscus.app;
+script-src 'self' https://static.cloudflareinsights.com https://form.jotformz.com https://cdn.jotfor.ms https://giscus.app https://cdnjs.buymeacoffee.com;
 style-src 'self' 'unsafe-inline' https://giscus.app;
 img-src 'self' data: https:;
-font-src 'self';
+font-src 'self' https://cdn.buymeacoffee.com;
 connect-src 'self' https://cloudflareinsights.com;
-frame-src https://form.jotformz.com https://form.jotform.com https://giscus.app https://www.youtube-nocookie.com https://www.youtube.com;
+frame-src https://form.jotformz.com https://form.jotform.com https://giscus.app https://www.youtube-nocookie.com https://www.youtube.com https://www.buymeacoffee.com;
 frame-ancestors 'none';
 form-action 'self';
 base-uri 'self';
@@ -231,10 +233,17 @@ object-src 'none';
 upgrade-insecure-requests
 ```
 
+O mesmo valor em uma linha só, como vai no painel:
+
+```text
+default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://form.jotformz.com https://cdn.jotfor.ms https://giscus.app https://cdnjs.buymeacoffee.com; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' data: https:; font-src 'self' https://cdn.buymeacoffee.com; connect-src 'self' https://cloudflareinsights.com; frame-src https://form.jotformz.com https://form.jotform.com https://giscus.app https://www.youtube-nocookie.com https://www.youtube.com https://www.buymeacoffee.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+```
+
 - O Blowfish aplica o modo escuro com JS do bundle (`assets/js/appearance.js`), sem script inline; confirmar na fase *Report-Only*. Se aparecer script inline, usar *hashes* `'sha256-…'`, nunca `'unsafe-inline'` em `script-src`.
 - `style-src 'unsafe-inline'`: o tema e a nuvem de tags usam atributos `style`.
 - giscus: `client.js` de `giscus.app` cria um iframe do mesmo domínio e injeta `https://giscus.app/default.css` na página do blog (por isso `giscus.app` em `style-src`); as folhas de tema (`/giscus/t9-*.css`) são lidas pelo iframe.
 - Jotform (embed por script): `form.jotformz.com` e `cdn.jotfor.ms` em `script-src`; o formulário abre num iframe de `form.jotform.com` (`frame-src`). O que roda dentro desse iframe (reCAPTCHA do Google, CDN do Jotform) segue a CSP do Jotform, não a do blog. Se o Jotform mudar de domínio, o contato quebra em silêncio: testar `/contato/` depois de qualquer mudança na CSP.
+- Buy Me a Coffee (widget flutuante em todas as páginas, `layouts/partials/buymeacoffee.html`; pedido do autor em 11/12/2026): o script vem de `cdnjs.buymeacoffee.com` (`script-src`); ele carrega uma fonte de `cdn.buymeacoffee.com` (`font-src`) e imagens do mesmo domínio (já cobertas por `img-src https:`); ao clicar no botão, abre um iframe de `www.buymeacoffee.com/widget/page/aeciopires` (`frame-src`). O que roda dentro do iframe (Stripe, por exemplo) segue a CSP do Buy Me a Coffee. Sem SRI (o arquivo `1.0.0` muda no mesmo endereço). Teste: o botão aparece no canto inferior direito, o "voltar ao topo" fica acima dele e, ao clicar, o painel de apoio abre sem `Refused to …` no Console.
 - Todo novo embed/serviço: atualizar esta CSP **antes** de publicar o conteúdo.
 
 ### Passo a passo no painel
@@ -243,11 +252,7 @@ Fazer **depois** de um deploy já com o domínio (HTML sem o prefixo `/blog-aeci
 
 1. [x] Cloudflare → `aeciopires.com` → **Rules → Overview → Create rule → Response Header Transform Rule**.
 2. [x] Nome `Headers de segurança do blog`; *Custom filter expression*: `http.host eq "blog.aeciopires.com"`.
-3. [x] Em **Then → Modify response header**, um **Set static** por header da tabela acima, com HSTS em `max-age=300` e a CSP com o nome `Content-Security-Policy-Report-Only`. A CSP vai em uma linha só:
-
-   ```text
-   default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://form.jotformz.com https://cdn.jotfor.ms https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://form.jotformz.com https://form.jotform.com https://giscus.app https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
-   ```
+3. [x] Em **Then → Modify response header**, um **Set static** por header da tabela acima, com HSTS em `max-age=300` e a CSP com o nome `Content-Security-Policy-Report-Only`, em uma linha só. O valor daquela época não tinha `form.jotform.com`, o `giscus.app` em `style-src` nem o Buy Me a Coffee; o atual é o da tabela acima.
 
 4. [x] **Deploy** e conferir:
 
@@ -261,13 +266,23 @@ Fazer **depois** de um deploy já com o domínio (HTML sem o prefixo `/blog-aeci
 7. [x] Estável por alguns dias: HSTS para `max-age=31536000` (**sem** `includeSubDomains`/`preload`).
 8. [x] <https://securityheaders.com/?q=blog.aeciopires.com> com nota A; marcar o item na seção 9.
 
+### Atualizar a CSP numa regra que já existe
+
+Para qualquer mudança no valor, como a do Buy Me a Coffee em 11/12/2026:
+
+1. Primeiro, um PR mudando a tabela e o valor em uma linha desta seção. Se o valor novo só **acrescenta** domínios, pode ir ao painel antes do deploy, sem quebrar o site publicado; se **remove** algum, aplicar só depois do deploy que deixou de usar esse domínio.
+2. Cloudflare → `aeciopires.com` → **Rules → Overview** → regra **`Headers de segurança do blog`** → **Edit**.
+3. Em **Then → Modify response header**, na linha **Set static** `Content-Security-Policy`, trocar o valor inteiro pelo valor em uma linha desta seção. Não mexer nos outros headers; conferir que o nome continua sem `-Report-Only`.
+4. **Save/Deploy**: vale em segundos, sem limpar o cache (o header é aplicado na borda a cada resposta).
+5. Seguir "Testar a CSP" abaixo e anotar a data e o resultado no início desta seção.
+
 **Testar a CSP** (depois de qualquer mudança no valor ou de um serviço novo):
 
 1. `curl -sI https://blog.aeciopires.com/ | grep -i content-security`: deve aparecer `content-security-policy:` (sem `-report-only`) com o valor desta seção.
-2. Navegador com DevTools → Console, numa janela anônima: home (trocar a ordenação), busca (`Ctrl K` e `/?s=docker`), `/?p=1010`, um post com comentários (giscus), um post com vídeo do YouTube, `/contato/` (o formulário precisa aparecer com o reCAPTCHA), `/tags/` e `/creditos/`. Nenhuma mensagem `Refused to …` / `violates the following Content Security Policy directive`.
+2. Navegador com DevTools → Console, numa janela anônima: home (trocar a ordenação), busca (`Ctrl K` e `/?s=docker`), `/?p=1010`, um post com comentários (giscus), um post com vídeo do YouTube, `/contato/` (o formulário precisa aparecer com o reCAPTCHA), `/tags/` e `/creditos/`. Em qualquer página, nos modos claro e escuro: o botão do Buy Me a Coffee no canto inferior direito, o "voltar ao topo" acima dele, o painel de apoio abrindo ao clicar e nenhum cookie `visited` (DevTools → Application → Cookies). Nenhuma mensagem `Refused to …` / `violates the following Content Security Policy directive`.
 3. Para testar um valor **antes** de aplicar: extensões de troca de header ou a sobrescrita de headers do DevTools (*Network → Override headers*) na página publicada.
 
-**Se algo quebrar:** desativar a regra (efeito imediato) ou voltar só a CSP para `-Report-Only`. O HSTS já enviado continua no navegador do leitor até expirar; por isso começar com `max-age=300`.
+**Se algo quebrar:** voltar o valor anterior da CSP (histórico do git deste arquivo), desativar a regra (efeito imediato) ou voltar só a CSP para `-Report-Only`. O HSTS já enviado continua no navegador do leitor até expirar; por isso começar com `max-age=300`.
 
 ## 6. Acesso direto à origem — risco aceito
 

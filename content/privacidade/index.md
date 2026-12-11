@@ -36,6 +36,10 @@ Os comentários feitos no blog antigo (WordPress) aparecem como texto, somente l
 
 A página [Contato]({{< relref "/contato" >}}) usa um formulário do [Jotform](https://www.jotform.com). Os dados que você digitar são enviados ao Jotform e entregues a mim. Veja a [política de privacidade do Jotform](https://www.jotform.com/privacy/).
 
+## Apoio: Buy Me a Coffee
+
+Todas as páginas mostram, no canto inferior direito, um botão do [Buy Me a Coffee](https://buymeacoffee.com/aeciopires) para quem quiser apoiar o blog. O botão é carregado dos servidores do Buy Me a Coffee, que recebem dados técnicos da conexão, como o endereço IP, mas ele não grava cookies no blog. O painel de apoio só abre quando você clica no botão; o que você informar nele (nome, mensagem e pagamento) é tratado pelo Buy Me a Coffee e pelo processador de pagamentos dele. Veja a [política de privacidade do Buy Me a Coffee](https://buymeacoffee.com/privacy-policy).
+
 ## Vídeos incorporados
 
 Alguns posts incorporam vídeos do YouTube pelo domínio `youtube-nocookie.com`. O vídeo só é carregado quando você clica nele.

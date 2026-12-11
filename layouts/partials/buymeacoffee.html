@@ -1,0 +1,20 @@
+{{- /*
+  Widget flutuante do Buy Me a Coffee (botão no canto, abre um iframe de www.buymeacoffee.com ao clicar).
+  Config em [buymeacoffee] de config/_default/params.toml; o globalWidget do tema fica desligado (ver comentário lá).
+  - data-message="" (vazio, mas presente): sem balão de boas-vindas e SEM o cookie "visited" que o widget grava
+    quando o atributo falta.
+  - Script síncrono no rodapé (sem async/defer): o widget só se monta no DOMContentLoaded.
+  - Sem SRI: o arquivo 1.0.0 é atualizado pelo Buy Me a Coffee no mesmo endereço, e um hash fixo o quebraria.
+  - O botão "voltar ao topo" do tema sobe para não ficar embaixo do widget (assets/css/custom.css, #scroll-to-top).
+  CSP (docs/cloudflare.md, seção 5): https://cdnjs.buymeacoffee.com em script-src, https://cdn.buymeacoffee.com
+  em font-src (imagens já entram por img-src https:) e https://www.buymeacoffee.com em frame-src.
+  Cacheado pelo tema por idioma (partialCached com .Site, via extend-footer.html): não depende da página.
+*/ -}}
+{{- with site.Params.buymeacoffee }}
+  {{- if and .identifier (not .globalWidget) }}
+    <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
+      data-id="{{ .identifier }}" data-description="{{ i18n "blog.bmc_descricao" }}" data-message=""
+      data-color="{{ .globalWidgetColor | default "#E8590C" }}" data-position="{{ .globalWidgetPosition | default "Right" }}"
+      data-x_margin="18" data-y_margin="18"></script>
+  {{- end }}
+{{- end }}

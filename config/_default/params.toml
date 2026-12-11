@@ -201,12 +201,16 @@ forgejoDefaultServer = "https://codeberg.org"
   # token = "XXXXXX"
   # enableTrackEvent = true
 
+# Widget flutuante do Buy Me a Coffee em todas as páginas, carregado por layouts/partials/buymeacoffee.html
+# (chamado no rodapé). globalWidget do tema fica DESLIGADO: ele omite data-message vazio, e aí o widget grava
+# o cookie "visited" no blog; a descrição dele também é fixa em inglês (aqui vem do i18n "blog.bmc_descricao").
+# CSP: cdnjs.buymeacoffee.com (script-src), cdn.buymeacoffee.com (font-src), www.buymeacoffee.com (frame-src).
 [buymeacoffee]
-  # identifier = ""
-  # globalWidget = true
-  # globalWidgetMessage = "Hello"
-  # globalWidgetColor = "#FFDD00"
-  # globalWidgetPosition = "right"
+  identifier = "aeciopires"
+  globalWidget = false
+  # #E8590C: contraste >= 3:1 (WCAG 1.4.11) nos fundos claro e escuro; o #FF813F do gerador dava 2,1 no claro.
+  globalWidgetColor = "#E8590C"
+  globalWidgetPosition = "Right"
 
 [kofi]
   # identifier = ""

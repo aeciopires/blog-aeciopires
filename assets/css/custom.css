@@ -695,3 +695,10 @@ html.dark .ordenar-home__botao[aria-pressed="true"] {
 .ordenar-home__item[hidden] {
   display: none;
 }
+
+/* ---------- Buy Me a Coffee ---------- */
+/* O widget (layouts/partials/buymeacoffee.html) ocupa o canto inferior direito (64 px + 18 px de margem):
+   o "voltar ao topo" do tema sobe para 6rem, como o próprio Blowfish faz com o globalWidget dele. */
+#scroll-to-top {
+  bottom: 6rem;
+}
