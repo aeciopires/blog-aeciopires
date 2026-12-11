@@ -32,7 +32,7 @@ validar_tipo() {
 validar_slug() {
   local slug="${1:-}"
   [ -n "$slug" ] || erro "informe SLUG=<slug> (minúsculas, números e hífens)"
-  if ! printf '%s' "$slug" | grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$'; then
+  if ! grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$' <<<"$slug"; then
     erro "SLUG inválido '$slug': use só minúsculas, números e hífens (ex.: meu-post)"
   fi
 }

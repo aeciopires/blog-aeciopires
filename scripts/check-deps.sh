@@ -52,8 +52,8 @@ done
 echo "mise e ferramentas (mise.toml)"
 if tem mise; then
   ok "mise $(mise --version 2>/dev/null | awk '{print $1}')"
-  if mise doctor 2>/dev/null | grep -qi 'activated: yes'; then ok "mise ativado no shell"; else aviso "mise não parece ativado no shell: eval \"\$(mise activate bash)\" (ou zsh)"; fi
-  if mise trust --show 2>/dev/null | grep -q "mise.toml.*trusted\|^$RAIZ.*trusted"; then
+  if grep -qi 'activated: yes' < <(mise doctor 2>/dev/null); then ok "mise ativado no shell"; else aviso "mise não parece ativado no shell: eval \"\$(mise activate bash)\" (ou zsh)"; fi
+  if grep -q "mise.toml.*trusted\|^$RAIZ.*trusted" < <(mise trust --show 2>/dev/null); then
     ok "mise.toml confiável"
   elif mise ls --current >/dev/null 2>&1; then
     ok "mise.toml confiável"

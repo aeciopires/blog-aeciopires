@@ -226,14 +226,14 @@ O que olhar no navegador:
 
 | Software | Usada | Motivo da limitação |
 |---|---|---|
-| Hugo | 0.171.1 | Blowfish v3.12.0 declara `hugoVersion` 0.168.0–0.171.0. **Exceção decidida pelo autor (07/12/2026):** a 0.171.1 só traz correções; o site gerado é idêntico ao da 0.171.0 (só muda a versão no `<meta generator>`), mas todo build mostra `WARN Module "blowfish" is not compatible with this Hugo version`, o `make check-deps` dá AVISO e o `pr-check.yml` ignora só esse WARN (qualquer outro continua barrando). Vale só para correção (patch) da mesma minor do máximo; minor nova continua fora. Desde a 0.170.0 o Hugo tem uma edição só (no `mise.toml`, a ferramenta é `hugo`, não `hugo-extended`) |
+| Hugo | 0.171.2 | Blowfish v3.12.0 declara `hugoVersion` 0.168.0–0.171.0. **Exceção decidida pelo autor (07/12/2026):** a 0.171.2 só traz correções; o site gerado é idêntico ao da 0.171.0 (só muda a versão no `<meta generator>`), mas todo build mostra `WARN Module "blowfish" is not compatible with this Hugo version`, o `make check-deps` dá AVISO e o `pr-check.yml` ignora só esse WARN (qualquer outro continua barrando). Vale só para correção (patch) da mesma minor do máximo; minor nova continua fora. Desde a 0.170.0 o Hugo tem uma edição só (no `mise.toml`, a ferramenta é `hugo`, não `hugo-extended`) |
 | Blowfish | v3.12.0 | — |
-| lychee · actionlint · shellcheck · oxipng | 0.24.2 · 1.7.12 · 0.11.0 · 10.2.1 | — |
-| Node.js | 26.13.1 (LTS) | LTS mais novo |
-| markdownlint-cli2 | 0.24.1 | — |
+| lychee · actionlint · shellcheck · oxipng | 0.24.2 · 1.7.12 · 0.12.0 · 10.2.1 | — |
+| Node.js | 26.15.0 (LTS) | LTS mais novo |
+| markdownlint-cli2 | 0.24.2 | — |
 | Imagem do Hugo | `ghcr.io/gohugoio/hugo:v<versão do mise.toml>` | Segue o `mise.toml` |
 | mermaid-cli | `minlag/mermaid-cli:12.0.1` | Imagem mais nova publicada no Docker Hub |
-| Lighthouse (`make lighthouse`) | `lighthouse@13.7.0` sobre `node:26-bookworm-slim` | `LIGHTHOUSE_VERSION`/`NODE_IMAGE` em `scripts/lighthouse.sh` (e `LIGHTHOUSE_VERSION` em `scripts/test-idioma.sh`) e nos `ARG` de `docker/lighthouse/Dockerfile`; ao mudar, apagar a imagem local `blog-lighthouse:<versão antiga>` |
+| Lighthouse (`make lighthouse`) | `lighthouse@13.8.0` sobre `node:26-bookworm-slim` | `LIGHTHOUSE_VERSION`/`NODE_IMAGE` em `scripts/lighthouse.sh` (e `LIGHTHOUSE_VERSION` em `scripts/test-idioma.sh`) e nos `ARG` de `docker/lighthouse/Dockerfile`; ao mudar, apagar a imagem local `blog-lighthouse:<versão antiga>` |
 | GitHub Actions | ver `.github/workflows/` (SHA + versão) | Dependabot |
 
 - **Ver o que há de novo:** `make check-updates` (versão atual, a mais nova e a mais nova *permitida*).

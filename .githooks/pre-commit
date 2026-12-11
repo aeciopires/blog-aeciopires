@@ -58,7 +58,7 @@ if [ -n "$emails" ]; then
   while IFS= read -r email; do
     [ -n "$email" ] || continue
     case "$email" in *users.noreply.github.com) continue ;; esac
-    if printf '%s\n' "$adicionadas" | grep -qiF -- "$email"; then
+    if grep -qiF -- "$email" <<<"$adicionadas"; then
       bloquear "o e-mail do autor ($email) aparece nas linhas adicionadas. Use o formulário de contato (Jotform)."
     fi
   done <<EOF

@@ -18,7 +18,7 @@ if [ "${1:-}" = "--local" ]; then
 fi
 URL="${1:-https://blog.aeciopires.com/}"
 NODE_IMAGE="${NODE_IMAGE:-node:26-bookworm-slim}"
-LIGHTHOUSE_VERSION="${LIGHTHOUSE_VERSION:-13.7.0}"
+LIGHTHOUSE_VERSION="${LIGHTHOUSE_VERSION:-13.8.0}"
 IMAGEM="blog-lighthouse:${LIGHTHOUSE_VERSION}"
 SAIDA="reports/lighthouse"
 
@@ -26,10 +26,10 @@ command -v docker >/dev/null 2>&1 || { echo "ERRO: Docker não encontrado (no ma
 if [ -n "$LOCAL" ]; then
   PAGINAS="${1:-/ /en/ /primeiros-passos-com-docker/ /en/primeiros-passos-com-docker/}"
   for p in $PAGINAS; do
-    printf '%s' "$p" | grep -Eq '^/[A-Za-z0-9/._-]*$' || { echo "ERRO: caminho inválido '$p' (use /slug/ ou /en/slug/)" >&2; exit 1; }
+    grep -Eq '^/[A-Za-z0-9/._-]*$' <<<"$p" || { echo "ERRO: caminho inválido '$p' (use /slug/ ou /en/slug/)" >&2; exit 1; }
   done
 else
-  printf '%s' "$URL" | grep -Eq '^https?://[^[:space:]]+$' || { echo "uso: make lighthouse URL=https://…" >&2; exit 1; }
+  grep -Eq '^https?://[^[:space:]]+$' <<<"$URL" || { echo "uso: make lighthouse URL=https://…" >&2; exit 1; }
 fi
 
 if ! docker image inspect "$IMAGEM" >/dev/null 2>&1; then
