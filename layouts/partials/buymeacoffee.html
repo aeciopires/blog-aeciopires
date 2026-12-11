@@ -7,7 +7,8 @@
   - Sem SRI: o arquivo 1.0.0 é atualizado pelo Buy Me a Coffee no mesmo endereço, e um hash fixo o quebraria.
   - O botão "voltar ao topo" do tema sobe para não ficar embaixo do widget (assets/css/custom.css, #scroll-to-top).
   CSP (docs/cloudflare.md, seção 5): https://cdnjs.buymeacoffee.com em script-src, https://cdn.buymeacoffee.com
-  em font-src (imagens já entram por img-src https:) e https://www.buymeacoffee.com em frame-src.
+  em font-src (imagens já entram por img-src https:) e https://www.buymeacoffee.com + https://buymeacoffee.com em frame-src
+  (o www redireciona para o domínio sem www, e a CSP confere o destino do redirecionamento).
   Cacheado pelo tema por idioma (partialCached com .Site, via extend-footer.html): não depende da página.
 */ -}}
 {{- with site.Params.buymeacoffee }}
