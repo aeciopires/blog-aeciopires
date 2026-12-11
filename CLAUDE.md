@@ -116,7 +116,8 @@
   `insertAdjacentHTML`/`eval` com dados: texto por `textContent`; URLs vindas de dados só do próprio site (validadas);
   JSON só com dados do build (nunca de visitantes ou terceiros), na mesma origem (CSP inalterada).
 - CSP: aplicada desde 21/11/2026 (`content-security-policy:`, não `-report-only`). Valor oficial em `docs/cloudflare.md`,
-  seção 5, incluindo `form.jotform.com` (iframe do contato) e `giscus.app` em `style-src`. Qualquer mudança na CSP ou
+  seção 5, incluindo `form.jotform.com` (iframe do contato), `giscus.app` em `style-src` e o Buy Me a Coffee
+  (`layouts/partials/buymeacoffee.html`; `globalWidget` do tema desligado porque, sem `data-message`, o widget grava cookie). Qualquer mudança na CSP ou
   serviço novo: seguir "Testar a CSP" dessa seção, sempre conferindo `/contato/` (formulário com reCAPTCHA).
 - `security` do Hugo em `hugo.toml`: não ampliar `exec.allow`, `funcs.getenv` nem `http.urls`.
 - Actions fixadas por SHA, `permissions` mínimas; não ampliar permissões de workflows.

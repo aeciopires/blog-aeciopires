@@ -24,6 +24,7 @@ blog:
   comentarios_arquivados: "Archived comments from the old blog (read-only, in Portuguese)"
   rodape_tema: "Blowfish theme © 2022 Nuno Coração, MIT license"
   creditos: "Credits and licenses"
+  bmc_descricao: "Support me on Buy me a coffee!"
   explorar: "Explore"
   tags_mais_usadas: "Most used tags"
   ver_todas_tags: "See all tags →"

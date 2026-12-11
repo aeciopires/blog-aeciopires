@@ -28,6 +28,7 @@ flowchart LR
   end
   JF["Jotform<br/>(formulário de contato)"]
   GS["giscus<br/>(comentários)"]
+  BMC["Buy Me a Coffee<br/>(widget de apoio)"]
   DI[("GitHub Discussions")]
   U["Leitor"]
   E -- "git push" --> R
@@ -40,6 +41,7 @@ flowchart LR
   U -. "beacon" .-> WA
   U -. "script" .-> JF
   U -. "iframe + login GitHub" .-> GS
+  U -. "script + iframe ao clicar" .-> BMC
   GS --> DI
 ```
 
@@ -59,6 +61,7 @@ flowchart LR
 | Cloudflare Free | DNS, TLS de borda, WAF, rate limit, redirects, cache, headers, Web Analytics | painel; documentado em [cloudflare.md](cloudflare.md) |
 | giscus | Comentários novos no GitHub Discussions | `config/_default/params.toml` (`[giscus]`), `layouts/partials/comments.html` |
 | Jotform | Formulário de contato | `params.toml` (`[jotform]`), shortcode `jotform` |
+| Buy Me a Coffee | Botão flutuante de apoio em todas as páginas (sem cookie: `data-message=""`) | `params.toml` (`[buymeacoffee]`, `globalWidget = false`), `layouts/partials/buymeacoffee.html` (chamado em `extend-footer.html`) |
 
 ### Estrutura do repositório
 
@@ -221,4 +224,5 @@ flowchart TD
 - **GitHub Pages:** repositório até 1 GB, site publicado até 1 GB, banda *soft* de 100 GB/mês, ~10 builds/hora. Sem headers customizados (por isso ficam no Cloudflare). Sem allowlist de IP: a origem responde direto (`185.199.108–111.153`).
 - **Cloudflare Free:** 5 regras WAF custom, 1 de rate limiting, 10 Single Redirects, 10 Cache Rules, 10 Transform Rules por tipo (conferir no painel).
 - **giscus:** depende de giscus.app e do GitHub; se cair, só a área de comentários deixa de carregar.
+- **Buy Me a Coffee:** script síncrono de terceiro no rodapé de todas as páginas, sem SRI; se o domínio cair ou a CSP o bloquear, só o botão some.
 - **Modo claro/escuro:** como no blowfish.page, a primeira visita abre escura; o modo claro é escolhido no botão e fica lembrado no navegador.

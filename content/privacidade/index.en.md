@@ -8,7 +8,7 @@ showReadingTime: false
 showWordCount: false
 showComments: false
 showAuthor: false
-sourceHash: "23fa47669555ef14"
+sourceHash: "af54e81ee9272f7d"
 ---
 
 This blog is a static site: it has no login, no database, and no form of its own, and it **does not use cookies**. The only third-party services are the ones listed below.
@@ -36,6 +36,10 @@ Comments made on the old blog (WordPress) appear as read-only text. Only the nam
 ## Contact form: Jotform
 
 The [Contact]({{< relref "/contato" >}}) page uses a [Jotform](https://www.jotform.com) form. The data you enter is sent to Jotform and delivered to me. See the [Jotform privacy policy](https://www.jotform.com/privacy/).
+
+## Support: Buy Me a Coffee
+
+Every page shows a [Buy Me a Coffee](https://buymeacoffee.com/aeciopires) button in the bottom-right corner for anyone who wants to support the blog. The button is loaded from Buy Me a Coffee's servers, which receive technical connection data, such as the IP address, but it does not set cookies on the blog. The support panel only opens when you click the button; what you enter there (name, message, and payment) is handled by Buy Me a Coffee and its payment processor. See the [Buy Me a Coffee privacy policy](https://buymeacoffee.com/privacy-policy).
 
 ## Embedded videos
 

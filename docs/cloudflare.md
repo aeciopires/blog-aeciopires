@@ -200,6 +200,8 @@ Conferido contra todas as URLs do build e de `static/wp-content/` (nenhuma casa 
 
 **Status (20/11/2026):** regra aplicada; securityheaders.com nota **A**. HSTS em `max-age=31536000` desde 20/11/2026 (passo 7).
 
+**CSP com o Buy Me a Coffee aplicada em 11/12/2026** pelo autor (`https://cdnjs.buymeacoffee.com` em `script-src`, `https://cdn.buymeacoffee.com` em `font-src`, `https://www.buymeacoffee.com` em `frame-src`). `curl -sI` no site publicado: header `content-security-policy` idêntico a esta seção. Teste do widget no navegador: depois do deploy (ver a nota do Buy Me a Coffee abaixo da tabela).
+
 **CSP aplicada em 21/11/2026** (header renomeado para `Content-Security-Policy` pelo autor). Teste no site publicado, com o Chrome, logo depois: home, ordenação, busca, `/?p=`, `/?s=`, `/tags/`, `/creditos/` sem violações, mas **duas violações reais**, que a fase *Report-Only* não pegou:
 
 1. **Contato quebrado:** o script do Jotform (`form.jotformz.com`) abre o formulário num iframe de **`https://form.jotform.com`** (sem "z"), que não estava em `frame-src`. O iframe aparecia como página de erro. O reCAPTCHA (`www.google.com`) fica dentro do iframe do Jotform e segue a CSP do Jotform, não a do blog.
@@ -218,12 +220,12 @@ Conferido contra todas as URLs do build e de `static/wp-content/` (nenhuma casa 
 
 ```text
 default-src 'self';
-script-src 'self' https://static.cloudflareinsights.com https://form.jotformz.com https://cdn.jotfor.ms https://giscus.app;
+script-src 'self' https://static.cloudflareinsights.com https://form.jotformz.com https://cdn.jotfor.ms https://giscus.app https://cdnjs.buymeacoffee.com;
 style-src 'self' 'unsafe-inline' https://giscus.app;
 img-src 'self' data: https:;
-font-src 'self';
+font-src 'self' https://cdn.buymeacoffee.com;
 connect-src 'self' https://cloudflareinsights.com;
-frame-src https://form.jotformz.com https://form.jotform.com https://giscus.app https://www.youtube-nocookie.com https://www.youtube.com;
+frame-src https://form.jotformz.com https://form.jotform.com https://giscus.app https://www.youtube-nocookie.com https://www.youtube.com https://www.buymeacoffee.com;
 frame-ancestors 'none';
 form-action 'self';
 base-uri 'self';
@@ -235,6 +237,7 @@ upgrade-insecure-requests
 - `style-src 'unsafe-inline'`: o tema e a nuvem de tags usam atributos `style`.
 - giscus: `client.js` de `giscus.app` cria um iframe do mesmo domínio e injeta `https://giscus.app/default.css` na página do blog (por isso `giscus.app` em `style-src`); as folhas de tema (`/giscus/t9-*.css`) são lidas pelo iframe.
 - Jotform (embed por script): `form.jotformz.com` e `cdn.jotfor.ms` em `script-src`; o formulário abre num iframe de `form.jotform.com` (`frame-src`). O que roda dentro desse iframe (reCAPTCHA do Google, CDN do Jotform) segue a CSP do Jotform, não a do blog. Se o Jotform mudar de domínio, o contato quebra em silêncio: testar `/contato/` depois de qualquer mudança na CSP.
+- Buy Me a Coffee (widget flutuante em todas as páginas, `layouts/partials/buymeacoffee.html`; pedido do autor em 11/12/2026): o script vem de `cdnjs.buymeacoffee.com` (`script-src`); ele carrega uma fonte de `cdn.buymeacoffee.com` (`font-src`) e imagens do mesmo domínio (já cobertas por `img-src https:`); ao clicar no botão, abre um iframe de `www.buymeacoffee.com/widget/page/aeciopires` (`frame-src`). O que roda dentro do iframe (Stripe, por exemplo) segue a CSP do Buy Me a Coffee. Sem SRI (o arquivo `1.0.0` muda no mesmo endereço). Teste: o botão aparece no canto inferior direito, o "voltar ao topo" fica acima dele e, ao clicar, o painel de apoio abre sem `Refused to …` no Console.
 - Todo novo embed/serviço: atualizar esta CSP **antes** de publicar o conteúdo.
 
 ### Passo a passo no painel
@@ -246,7 +249,7 @@ Fazer **depois** de um deploy já com o domínio (HTML sem o prefixo `/blog-aeci
 3. [x] Em **Then → Modify response header**, um **Set static** por header da tabela acima, com HSTS em `max-age=300` e a CSP com o nome `Content-Security-Policy-Report-Only`. A CSP vai em uma linha só:
 
    ```text
-   default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://form.jotformz.com https://cdn.jotfor.ms https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://form.jotformz.com https://form.jotform.com https://giscus.app https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+   default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://form.jotformz.com https://cdn.jotfor.ms https://giscus.app https://cdnjs.buymeacoffee.com; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' data: https:; font-src 'self' https://cdn.buymeacoffee.com; connect-src 'self' https://cloudflareinsights.com; frame-src https://form.jotformz.com https://form.jotform.com https://giscus.app https://www.youtube-nocookie.com https://www.youtube.com https://www.buymeacoffee.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
    ```
 
 4. [x] **Deploy** e conferir:
