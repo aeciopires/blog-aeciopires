@@ -2,13 +2,17 @@
 title: "Revelation: the revelation of Jesus Christ"
 slug: "apocalipse-revelacao-de-jesus-cristo"
 date: 2026-12-23T22:36:24-03:00
-lastmod: 2026-12-23T22:36:24-03:00
+lastmod: 2026-12-24T09:00:51-03:00
 draft: false
 categories: []
 tags: ["fe"]
 description: "Revelation speaks of hope, not panic. Tips for reading the book without fear and a selection of videos, studies, and books to go deeper."
-sourceHash: "dd7d28474870d529"
+sourceHash: "348be546094a6ae5"
 ---
+
+{{< alert icon="circle-info" >}}
+**Updated on:** December 24, 2026
+{{< /alert >}}
 
 Many people are afraid of the book of Revelation. Dragons, beasts, seals, trumpets, and mysterious numbers make
 it seem like the last book of the Bible was written to scare us. Others simply avoid reading it because they
@@ -128,15 +132,49 @@ Revelation of John in an accessible way, with historical context:
 
 {{< youtubeLite id="NooYVBIXKso" label="Watch the video: The Revelation of John, Rodrigo Silva, Inteligência Ltda. Podcast #1187" >}}
 
+## Written studies
+
+For those who prefer to read, here are two studies that explain the book in a simple, organized way (both in
+Portuguese):
+
+- [Simplificando o estudo de Apocalipse](https://www.prlucinho.com.br/simplificando-o-estudo-de-apocalipse/)
+  (*Simplifying the study of Revelation*), by Lucinho Barreto.
+- [Estudo bíblico sobre o Apocalipse](https://www.respostas.com.br/estudo-do-apocalipse/)
+  (*Bible study on Revelation: how to understand its meaning*), from the Respostas Bíblicas website, which also
+  has [other articles about Revelation](https://www.respostas.com.br/?s=apocalipse) (search results for
+  "apocalipse").
+
 ## Questions and answers: GotQuestions.org
 
-GotQuestions.org answers, in short articles, many common questions about the book and about the end times:
+GotQuestions.org answers, in short articles, many common questions about the book, the end times, and
+salvation. All the articles below are in Portuguese.
 
-- [What is the Apocalypse? (in Portuguese)](https://www.gotquestions.org/Portugues/apocalipse.html)
-- [How can I overcome my fear of the end times? (in Portuguese)](https://www.gotquestions.org/Portugues/fim-dos-dias.html)
-- [What are the seven seals and the seven trumpets in the book of Revelation? (in Portuguese)](https://www.gotquestions.org/Portugues/sete-selos-trombetas-tacas.html)
-- [All of the site's articles about Revelation (in Portuguese)](https://www.gotquestions.org/Portugues/pesquisar-resultados.html?zoom_sort=0&q=apocalipse#gsc.tab=0&gsc.q=apocalipse&gsc.page=1)
-  (search results for "apocalipse")
+**About the book:**
+
+- [What is the Apocalypse?](https://www.gotquestions.org/Portugues/apocalipse.html)
+- [What do the seven churches of Revelation mean?](https://www.gotquestions.org/Portugues/sete-igrejas-Apocalipse.html)
+- [What are the seven seals and the seven trumpets in the book of Revelation?](https://www.gotquestions.org/Portugues/sete-selos-trombetas-tacas.html)
+- [What is the Great White Throne Judgment?](https://www.gotquestions.org/Portugues/julgamento-grande-trono-branco.html)
+- [Can a person's name be blotted out of the Book of Life?](https://www.gotquestions.org/Portugues/apagado-livro-vida.html)
+
+**About fear:**
+
+- [How can I overcome my fear of the end times?](https://www.gotquestions.org/Portugues/fim-dos-dias.html)
+- [How can I overcome the fear of death?](https://www.gotquestions.org/Portugues/medo-da-morte.html)
+
+**About salvation and eternal life:**
+
+- [Going to heaven: how can I be sure of my eternal destiny?](https://www.gotquestions.org/Portugues/Ir-ao-ceu.html)
+- [How can I avoid going to hell?](https://www.gotquestions.org/Portugues/nao-ir-ao-inferno.html)
+- [How can I be ready for the rapture?](https://www.gotquestions.org/Portugues/pronto-arrebatamento.html)
+- [What if I don't feel saved?](https://www.gotquestions.org/Portugues/sentir-se-salvo.html)
+- [If our salvation is eternally secure, why does the Bible warn so strongly against apostasy?](https://www.gotquestions.org/Portugues/apostasia-salvacao.html)
+- [Is a backslidden Christian still saved?](https://www.gotquestions.org/Portugues/crente-cristao-desviado.html)
+- [What is the enemy within?](https://www.gotquestions.org/Portugues/o-inimigo-interno.html)
+- [What does the Bible say about a deathbed conversion?](https://www.gotquestions.org/Portugues/conversao-no-leito-de-morte.html)
+- [Will we see and recognize our friends and family in heaven?](https://www.gotquestions.org/Portugues/conhecer-familia-ceu.html)
+
+See also [all of the site's articles about Revelation](https://www.gotquestions.org/Portugues/pesquisar-resultados.html?zoom_sort=0&q=apocalipse#gsc.tab=0&gsc.q=apocalipse&gsc.page=1) (search results for "apocalipse").
 
 ## Books to go deeper
 
