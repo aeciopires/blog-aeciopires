@@ -2,12 +2,16 @@
 title: "Apocalipse: revelação de Jesus Cristo"
 slug: "apocalipse-revelacao-de-jesus-cristo"
 date: 2026-12-23T22:36:24-03:00
-lastmod: 2026-12-23T22:36:24-03:00
+lastmod: 2026-12-24T09:00:51-03:00
 draft: false
 categories: []
 tags: ["fe"]
 description: "O Apocalipse fala de esperança, não de pânico. Dicas para ler o livro sem medo e uma seleção de vídeos, estudos e livros para ir mais fundo."
 ---
+
+{{< alert icon="circle-info" >}}
+**Atualizado em:** 24/12/2026
+{{< /alert >}}
 
 Muita gente tem medo do livro de Apocalipse. Dragões, bestas, selos, trombetas e números misteriosos fazem
 parecer que o último livro da Bíblia foi escrito para assustar. Outros simplesmente evitam a leitura porque
@@ -126,15 +130,49 @@ de João de forma acessível, com contexto histórico:
 
 {{< youtubeLite id="NooYVBIXKso" label="Assistir ao vídeo: O Apocalipse de João, Rodrigo Silva, Inteligência Ltda. Podcast #1187" >}}
 
+## Estudos escritos
+
+Para quem prefere ler, dois estudos que explicam o livro de forma simples e organizada:
+
+- [Simplificando o estudo de Apocalipse](https://www.prlucinho.com.br/simplificando-o-estudo-de-apocalipse/),
+  de Lucinho Barreto.
+- [Estudo bíblico sobre o Apocalipse (como entender o seu significado)](https://www.respostas.com.br/estudo-do-apocalipse/),
+  do site Respostas Bíblicas, que também tem
+  [outros artigos sobre o Apocalipse](https://www.respostas.com.br/?s=apocalipse) (resultado da busca por
+  "apocalipse").
+
 ## Perguntas e respostas: GotQuestions.org
 
-O GotQuestions.org responde, em textos curtos, a muitas dúvidas comuns sobre o livro e sobre o fim dos tempos:
+O GotQuestions.org responde, em textos curtos, a muitas dúvidas comuns sobre o livro, o fim dos tempos e a
+salvação.
+
+**Sobre o livro:**
 
 - [O que é o Apocalipse?](https://www.gotquestions.org/Portugues/apocalipse.html)
-- [Como posso superar meu medo do fim dos dias?](https://www.gotquestions.org/Portugues/fim-dos-dias.html)
+- [O que significam as sete igrejas do Apocalipse?](https://www.gotquestions.org/Portugues/sete-igrejas-Apocalipse.html)
 - [O que são os sete selos e as sete trombetas do livro de Apocalipse?](https://www.gotquestions.org/Portugues/sete-selos-trombetas-tacas.html)
-- [Todos os artigos do site sobre o Apocalipse](https://www.gotquestions.org/Portugues/pesquisar-resultados.html?zoom_sort=0&q=apocalipse#gsc.tab=0&gsc.q=apocalipse&gsc.page=1)
-  (resultado da busca por "apocalipse")
+- [O que é o Julgamento do Grande Trono Branco?](https://www.gotquestions.org/Portugues/julgamento-grande-trono-branco.html)
+- [É possível que o nome de uma pessoa seja apagado do Livro da Vida?](https://www.gotquestions.org/Portugues/apagado-livro-vida.html)
+
+**Sobre o medo:**
+
+- [Como posso superar meu medo do fim dos dias?](https://www.gotquestions.org/Portugues/fim-dos-dias.html)
+- [Como posso superar o medo da morte?](https://www.gotquestions.org/Portugues/medo-da-morte.html)
+
+**Sobre a salvação e a vida eterna:**
+
+- [Ir ao céu: como posso garantir o meu destino eterno?](https://www.gotquestions.org/Portugues/Ir-ao-ceu.html)
+- [Como posso não ir ao inferno?](https://www.gotquestions.org/Portugues/nao-ir-ao-inferno.html)
+- [Como posso estar pronto para ser arrebatado?](https://www.gotquestions.org/Portugues/pronto-arrebatamento.html)
+- [E se eu não me sentir salvo?](https://www.gotquestions.org/Portugues/sentir-se-salvo.html)
+- [Se a nossa salvação é eternamente segura, por que a Bíblia adverte tão fortemente contra a apostasia?](https://www.gotquestions.org/Portugues/apostasia-salvacao.html)
+- [Um cristão desviado ainda é salvo?](https://www.gotquestions.org/Portugues/crente-cristao-desviado.html)
+- [Qual é o inimigo interno?](https://www.gotquestions.org/Portugues/o-inimigo-interno.html)
+- [O que a Bíblia diz sobre uma conversão no leito de morte?](https://www.gotquestions.org/Portugues/conversao-no-leito-de-morte.html)
+- [Poderemos ver e reconhecer nossos amigos e familiares no Céu?](https://www.gotquestions.org/Portugues/conhecer-familia-ceu.html)
+
+Veja também [todos os artigos do site sobre o Apocalipse](https://www.gotquestions.org/Portugues/pesquisar-resultados.html?zoom_sort=0&q=apocalipse#gsc.tab=0&gsc.q=apocalipse&gsc.page=1) (resultado da busca por
+"apocalipse").
 
 ## Livros para ir mais fundo
 
