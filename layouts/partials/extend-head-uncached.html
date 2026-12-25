@@ -13,6 +13,12 @@
     {{- end }}
   {{- end }}
 {{- end }}
+{{- /* Vídeos no celular e no Safari (assets/js/youtube-lite.js). Sem async/defer de propósito: roda logo
+       depois do script do tema (vendor.html) e antes de o navegador montar o primeiro vídeo. */}}
+{{- if .HasShortcode "youtubeLite" }}
+  {{- $video := resources.Get "js/youtube-lite.js" | resources.Minify | resources.Fingerprint (site.Params.fingerprintAlgorithm | default "sha512") }}
+  <script src="{{ $video.RelPermalink }}" integrity="{{ $video.Data.Integrity }}"></script>
+{{- end }}
 {{- if .IsHome }}
   {{- $mapa := dict -}}
   {{- range site.Pages }}
