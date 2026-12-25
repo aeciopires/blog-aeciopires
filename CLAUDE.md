@@ -160,6 +160,8 @@
   (contraste no tema "dark" do Mermaid): conferir a cada atualização.
   A busca é ajustada por `assets/js/busca.js` (envolve `window.Fuse` com opções extras e entrega ao `search.js` do
   tema resultados com escape, porque ele usa `innerHTML`; não copiar o `search.js` do tema).
+  Os vídeos usam `assets/js/youtube-lite.js` (troca dois métodos do `lite-yt-embed.js` do tema, que no celular e no
+  Safari dependem de `youtube.com/iframe_api`, bloqueado pela CSP; sem `async`/`defer` de propósito; não liberar `youtube.com` em `script-src`).
   Links externos em nova aba dependem de `render-link.html` do tema (`article.externalLinkForceNewTab`; desde a v3.12.0
   ele também anuncia "abre em uma nova aba" a leitores de tela, via `data-new-tab-note` e i18n do tema).
   O `make update-theme` lista o diff do tema em todos esses arquivos.
